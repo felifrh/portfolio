@@ -367,37 +367,35 @@ ul, ol { list-style: none; }
 }
 
 /* ---------- About und Contact ---------- */
-/* Foto in zwei Ebenen: Nebel hinten, Feli freigestellt davor. about.js setzt --look-x und --look-y
-   (-1 bis 1); die Ebenen verschieben sich gegenläufig, das wirkt räumlich. Beide sind etwas größer
-   als der Rahmen, damit beim Verschieben kein Rand sichtbar wird. */
-.portrait {
-  --look-x: 0; --look-y: 0;
-  position: relative; overflow: hidden; aspect-ratio: 1800 / 1193; max-height: 92svh; width: 100%;
-}
-.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 55% 60%; }
-.portrait__fog { transform: translate(calc(var(--look-x) * 0.6%), calc(var(--look-y) * 0.6%)) scale(1.05); }
-.portrait__feli { transform: translate(calc(var(--look-x) * -1.2%), calc(var(--look-y) * -0.8%)) scale(1.05); }
+/* Foto: ein einzelnes Bild ohne Effekt. Über dem Bild wird der Mauszeiger groß wie bei den Projektbildern
+   (data-cursor in about_page, cursor.js). */
+.portrait { position: relative; overflow: hidden; aspect-ratio: 2 / 3; max-height: 92svh; width: 100%; }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 30%; }
 
 .about__text { padding: 4rem var(--pad) 2rem; display: grid; gap: 1.2em; max-width: 62rem; }
 .about__text p { font-size: clamp(1.25rem, 2.1vw, 1.9rem); line-height: 1.35; letter-spacing: -0.005em; }
 .about__text .about__cv { font-family: var(--font-mono); font-size: var(--mono); letter-spacing: 0.01em; margin-top: 1rem; }
-.about__cv a { display: inline-block; padding: 0.75rem 0; }
+.about__cv a { display: inline-block; padding: 0.75rem 0; text-decoration: underline; text-underline-offset: 0.25em; }
 
-/* Die Liste: links die Überschrift in Mono, rechts die Einträge */
+/* Die Liste: links die Überschrift, rechts die Einträge. Je Eintrag links die Zeitangabe (oder das Label)
+   in Mono, rechts der Titel und der Text. Keine Linien. */
 .cv { padding: 3rem var(--pad) 6rem; }
-.cv__block { display: grid; gap: 1rem var(--pad); padding: 1.5rem 0; border-top: 1px solid currentColor; }
-.cv__block h2, .cv__meta, .contact__label, .contact__links {
+.cv__block { display: grid; gap: 1rem var(--pad); padding: 2rem 0; }
+.cv__block h2 { font-family: var(--font-sans); font-weight: 400; font-size: clamp(1.75rem, 2.8vw, 2.6rem); line-height: 1.1; letter-spacing: -0.01em; margin: 0; }
+.cv__meta, .cv__li--label .cv__lead, .contact__label, .contact__links {
   font-family: var(--font-mono); font-size: var(--mono); line-height: 1.5; letter-spacing: 0.01em;
 }
 .cv__block li { display: grid; gap: 0.1rem 1.5rem; padding: 0.55rem 0; }
-.cv__lead { font-size: 1.0625rem; line-height: 1.4; }
+.cv__lead { font-size: 1.0625rem; line-height: 1.4; font-weight: 600; }
 .cv__meta { opacity: 0.6; }
-.cv__text { font-size: 1rem; line-height: 1.45; opacity: 0.75; max-width: 46em; }
+.cv__li--label .cv__lead { font-weight: 400; opacity: 0.6; }
+.cv__text { font-size: 1rem; line-height: 1.45; opacity: 0.8; max-width: 46em; }
 @media (min-width: 900px) {
   .cv__block { grid-template-columns: 3fr 9fr; }
-  .cv__block li { grid-template-columns: 1fr 14rem; }
-  .cv__meta { grid-column: 2; grid-row: 1; text-align: right; }
-  .cv__text { grid-column: 1; }
+  .cv__block li { grid-template-columns: 11rem minmax(0, 1fr); }
+  .cv__meta, .cv__li--label .cv__lead { grid-column: 1; grid-row: 1 / span 2; }
+  .cv__block li:not(.cv__li--label) .cv__lead { grid-column: 2; grid-row: 1; }
+  .cv__text { grid-column: 2; grid-row: 2; }
 }
 
 /* Contact: schwarzer Abschluss wie auf den Projektseiten, darin die sehr große Adresse */
@@ -435,7 +433,7 @@ ul, ol { list-style: none; }
    Ab 900 px Fensterbreite; darunter (Handy, schmale Fenster) steht das Foto oben und der Text darunter. */
 @media (min-width: 900px) {
   .page-about main.about { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 6rem); align-items: start; }
-  .page-about .portrait { grid-column: 2; grid-row: 1; width: auto; aspect-ratio: 4 / 5; max-height: calc(100svh - var(--nav-height) - 3rem);
+  .page-about .portrait { grid-column: 2; grid-row: 1; width: auto; aspect-ratio: 2 / 3; max-height: calc(100svh - var(--nav-height) - 3rem);
     margin: calc(var(--nav-height) + 1rem) var(--pad) 0 0; }
   .page-about .about__text { grid-column: 1; grid-row: 1; padding: calc(var(--nav-height) + 3rem) 0 2rem var(--pad); align-self: center; }
   .page-about .about__text p { font-size: clamp(1.1rem, 1.55vw, 1.55rem); }
