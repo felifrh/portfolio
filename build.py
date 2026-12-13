@@ -277,14 +277,16 @@ def home_page(projects):
 def about_page():
     """About und Contact auf einer Seite. Der Inhalt steht in content/about.json."""
     about = json.loads((ROOT / "content/about.json").read_text(encoding="utf-8"))
+    contact_cv = about["contact"]
     paragraphs = "\n".join(f"        <p>{e(p)}</p>" for p in about["text"])
     blocks = []
     for section in about["sections"]:
         items = []
         for item in section["items"]:
-            line = f'          <li><span class="cv__lead">{e(item["lead"])}</span>'
             if item["meta"]:
-                line += f'<span class="cv__meta">{e(item["meta"])}</span>'
+                line = f'          <li><span class="cv__meta">{e(item["meta"])}</span><span class="cv__lead">{e(item["lead"])}</span>'
+            else:
+                line = f'          <li class="cv__li--label"><span class="cv__lead">{e(item["lead"])}</span>'
             if item["text"]:
                 line += f'<span class="cv__text">{e(item["text"])}</span>'
             items.append(line + "</li>")
@@ -300,15 +302,13 @@ def about_page():
     media = "{root}assets/media/about"
     body = f"""  <main id="main" class="about">
     <h1 class="visually-hidden">About {e(SITE["name"])}</h1>
-    <figure class="portrait">
-      <img class="portrait__fog" src="{media}/fog-1800.webp" srcset="{media}/fog-900.webp 900w, {media}/fog-1800.webp 1800w"
-           sizes="100vw" width="1800" height="1193" alt="{e(about["photoAlt"])}" fetchpriority="high">
-      <img class="portrait__feli" src="{media}/feli-1800.webp" srcset="{media}/feli-900.webp 900w, {media}/feli-1800.webp 1800w"
-           sizes="100vw" width="1800" height="1193" alt="" aria-hidden="true">
+    <figure class="portrait" data-cursor="">
+      <img src="{media}/portrait-1600.webp" srcset="{media}/portrait-900.webp 900w, {media}/portrait-1600.webp 1600w"
+           sizes="(min-width: 900px) 45vw, 100vw" width="1600" height="2400" alt="{e(about["photoAlt"])}" fetchpriority="high">
     </figure>
     <div class="about__text">
 {paragraphs}
-      <p class="about__cv"><a href="{{root}}assets/{e(about["cv"]["file"])}">{e(about["cv"]["label"])}</a></p>
+      <p class="about__cv"><a class="cv-request" href="#contact" data-user="{e(contact_cv["emailUser"])}" data-domain="{e(contact_cv["emailDomain"])}">{e(about["cv"]["label"])}</a></p>
     </div>
     <div class="cv">
 {chr(10).join(blocks)}

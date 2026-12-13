@@ -1,11 +1,9 @@
-// about.js: die zwei Bewegungen der About-Seite.
+// about.js: die Bewegung der About-Seite und der Mail-Link zum Lebenslauf.
 //
-// 1. Foto: Feli ist vom Nebel freigestellt und liegt als eigene Ebene über dem Hintergrund.
-//    Beide verschieben sich leicht gegeneinander, mit der Maus (pointer.js).
-// 2. E-Mail-Adresse: Die Buchstaben weichen der Bewegung der Maus ein wenig aus und kommen zur Ruhe,
+// 1. E-Mail-Adresse: Die Buchstaben weichen der Bewegung der Maus ein wenig aus und kommen zur Ruhe,
 //    sobald die Maus stillsteht. Auf dem Handy reagieren sie auf die Neigung.
 //
-// Außerdem setzt dieses Skript die Adresse erst im Browser zusammen (Schutz vor Spam-Sammlern)
+// Außerdem setzt dieses Skript die Adresse (auch im Link "PDF CV upon request") erst im Browser zusammen (Schutz vor Spam-Sammlern)
 // und macht sie zum Link, der das Mail-Programm öffnet. Bei reduzierter Bewegung steht alles still.
 
 import { tilt } from "./pointer.js";
@@ -25,23 +23,20 @@ mail.replaceChildren(...[...address].map((letter) => {
   span.setAttribute("aria-hidden", "true");
   return span;
 }));
+// Link "PDF CV upon request": öffnet eine Mail an dieselbe Adresse, mit Betreff
+const cvRequest = document.querySelector(".cv-request");
+if (cvRequest) {
+  cvRequest.href = `mailto:${cvRequest.dataset.user}@${cvRequest.dataset.domain}?subject=${encodeURIComponent("PDF CV request")}`;
+}
 const letters = [...mail.children].map((element) => ({ element, x: 0, y: 0 }));
 
 if (!calm) {
-  const photo = document.querySelector(".portrait");
-  let lookX = 0, lookY = 0;                          // geglättete Neigung für das Foto
   let mouse = { x: -9999, y: -9999 }, before = { x: 0, y: 0, tiltX: 0, tiltY: 0 };
   let pushX = 0, pushY = 0;                          // aktuelle Bewegung der Maus (oder des Handys)
 
   window.addEventListener("mousemove", (event) => (mouse = { x: event.clientX, y: event.clientY }));
 
   function frame() {
-    // Foto: Hintergrund und Person verschieben sich gegenläufig (CSS liest --look-x und --look-y)
-    lookX += (tilt.x - lookX) * 0.06;
-    lookY += (tilt.y - lookY) * 0.06;
-    photo.style.setProperty("--look-x", lookX.toFixed(4));
-    photo.style.setProperty("--look-y", lookY.toFixed(4));
-
     // Buchstaben: Wie schnell bewegt sich die Maus gerade? Steht sie still, wird das zu null.
     const moved = mouse.x > -9999
       ? { x: mouse.x - before.x, y: mouse.y - before.y }

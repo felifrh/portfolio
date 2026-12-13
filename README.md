@@ -61,7 +61,6 @@ Instrument Sans (SIL Open Font License, siehe `assets/fonts/InstrumentSans-OFL.t
 DM Mono (SIL Open Font License) als Platzhalter, bis die Webfont-Lizenz von Aether Mono geklärt ist.
 
 ## About, Contact, CV (Phase 5)
-- `content/about.json`: Text, CV-Abschnitte, Kontakt. Einzige Quelle für About-Seite und CV-PDF.
-- `cv.py`: erzeugt `assets/Felicitas-Ferch-CV.pdf` (ReportLab) aus `about.json` und den Projektdateien. Nach Textänderungen neu laufen lassen.
-- `assets/js/about.js`: Foto-Parallax, E-Mail-Adresse aus Datenattributen (Spam-Schutz) mit ausweichenden Buchstaben, Navigationsfarbe über dem schwarzen Contact-Block.
-- `assets/media/about/`: Foto in zwei Ebenen (`fog` Hintergrund, `feli` freigestellt).
+- `content/about.json`: Text, CV-Abschnitte, Kontakt. Einzige Quelle für die About-Seite. Den CV gibt es nur auf Anfrage per Mail (Link „PDF CV upon request“), kein PDF-Download.
+- `assets/js/about.js`: E-Mail-Adresse und CV-Anfrage-Link aus Datenattributen (Spam-Schutz) mit ausweichenden Buchstaben, Navigationsfarbe über dem schwarzen Contact-Block.
+- `assets/media/about/`: Porträtfoto (`portrait-900`, `portrait-1600`), ohne Metadaten.
