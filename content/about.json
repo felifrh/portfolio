@@ -185,12 +185,12 @@
       ]
     },
     {
-      "title": "Workshops & teaching",
+      "title": "Other activities",
       "items": [
         {
           "lead": "Clay 3D printing, course Generative Objects, Pforzheim University",
           "meta": "September 2026",
-          "text": ""
+          "text": "taught as academic assistant"
         },
         {
           "lead": "Ceramics workshop on hand-building techniques for ten participants at bg_raum",
@@ -198,14 +198,24 @@
           "text": ""
         },
         {
-          "lead": "TouchDesigner workshop with Jannis Schmidl, followed by an exhibition event",
-          "meta": "October / November 2025",
-          "text": ""
+          "lead": "TouchDesigner workshop, taught with Jannis Schmidl",
+          "meta": "October – November 2025",
+          "text": "two-day workshop, followed by an exhibition event"
         },
         {
           "lead": "Jury member, Designer in Lab 2025 (Fraunhofer network, Berlin)",
-          "meta": "2025",
+          "meta": "March 2025",
           "text": ""
+        },
+        {
+          "lead": "Panel speaker, Festival der Zukunft, Deutsches Museum, Munich",
+          "meta": "June 2024",
+          "text": "panel on AI and the museum of the future"
+        },
+        {
+          "lead": "Head team, student magazine Luv & Lee, Würzburg",
+          "meta": "2020 – 2022",
+          "text": "art direction and print production, three issues"
         }
       ]
     }
