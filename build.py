@@ -55,7 +55,7 @@ def video(slug, item):
     base = f"{{root}}assets/media/{slug}/{info['name']}"
     loop = " muted loop" if item["mode"] == "loop" else ""
     return (f'<video data-mode="{item["mode"]}" controls playsinline preload="none"{loop} '
-            f'poster="{base}-poster.webp" width="{info["w"]}" height="{info["h"]}" '
+            f'poster="{base}-poster.webp" width="{info["w"]}" height="{info["h"]}" style="--ratio:{info["w"] / info["h"]:.4f}" '
             f'aria-label="{e(item["alt"])}"><source src="{base}.mp4" type="video/mp4"></video>')
 
 

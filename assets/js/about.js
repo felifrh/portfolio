@@ -62,14 +62,13 @@ if (!calm) {
   requestAnimationFrame(frame);
 }
 
-/* Nav-Farbe: hell, sobald der schwarze Contact-Block unter der Navigation liegt. */
-{
-  const nav = document.querySelector(".nav");
-  const contact = document.getElementById("contact");
-  if (nav && contact && "IntersectionObserver" in window) {
-    const h = nav.offsetHeight || 56;
-    new IntersectionObserver(([e]) => nav.classList.toggle("nav--on-dark", e.isIntersecting), {
-      rootMargin: `0px 0px -${innerHeight - h}px 0px`,
-    }).observe(contact);
-  }
-}
+// ---------- Farbe der Navigation ----------
+// Hell, solange eine dunkle Fläche unter ihr liegt: der schwarze Contact-Block oder das Foto.
+// (Am Desktop steht das Foto unterhalb der Navigation, dort bleibt sie dunkel.)
+const nav = document.querySelector(".nav");
+const dark = new Set();
+const underNav = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) isIntersecting ? dark.add(target) : dark.delete(target);
+  nav.classList.toggle("nav--on-dark", dark.size > 0);
+}, { rootMargin: "-3% 0px -96% 0px" });   // es zählt nur ein schmaler Streifen auf Höhe der Navigation
+document.querySelectorAll(".portrait, .contact").forEach((area) => underNav.observe(area));

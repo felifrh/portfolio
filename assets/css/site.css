@@ -97,7 +97,7 @@ ul, ol { list-style: none; }
 .intro__line { font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.3; max-width: 28em; }
 .facts { display: grid; gap: 0.75rem var(--pad); margin-top: 1rem; max-width: 72rem; }
 /* Eckdaten bewusst klein und zurückgenommen: Sie sind Beschriftung, nicht Inhalt. */
-.facts dt { margin-bottom: 0.25rem; opacity: 0.55; }
+.facts dt { margin-bottom: 0.25rem; opacity: 0.6; }   /* 0.6 ist die Grenze für genug Kontrast (4,5:1) */
 .facts dd { font-family: var(--font-mono); font-size: var(--mono); line-height: 1.5; }
 @media (min-width: 900px) {
   .intro__line { grid-column: 1 / 8; }
@@ -175,6 +175,9 @@ ul, ol { list-style: none; }
   display: block; width: 100%; height: auto; max-height: 86svh;
   object-fit: contain; object-position: left top;
 }
+/* Videos genau so breit wie ihr Bild, sonst ragt die Bedienleiste bei Hochformaten über das Video hinaus.
+   --ratio (Breite durch Höhe) schreibt build.py an jedes Video. */
+.layer__media video { width: min(100%, calc(86svh * var(--ratio))); }
 /* Schaltfläche von video.js: stumme Schleifen lassen sich anhalten */
 .video-toggle {
   font: inherit; font-family: var(--font-mono); font-size: var(--mono); color: inherit;
@@ -425,18 +428,27 @@ ul, ol { list-style: none; }
   * { transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* About: das Foto ist mittelgrau, 'difference' wäre dort unlesbar. Dunkle Schrift, über dem schwarzen Contact-Block hell. */
+/* About: 'difference' wäre auf dem Foto unlesbar. Dunkle Schrift, über dunklen Flächen hell (about.js):
+   über dem schwarzen Contact-Block und auf dem Handy über dem Foto. */
 .page-about .nav { mix-blend-mode: normal; color: #0e0e10; transition: transform 0.35s ease, color 0.25s ease; }
+.page-about .nav:not(.nav--on-dark) { background: var(--white); }   /* beim Hochscrollen läuft sonst Text durch die Navigation */
 .page-about .nav.nav--on-dark { color: #fff; }
+/* Handy: Das Foto liegt unter der Navigation und wird dort oben leicht abgedunkelt, damit die Schrift sicher lesbar ist. */
+@media (max-width: 899px) {
+  .portrait::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 7rem; pointer-events: none;
+    background: linear-gradient(to bottom, rgb(14 14 16 / 0.6), transparent); }
+}
 
 /* Desktop: Text links, Foto rechts daneben. Darunter laufen Lebenslauf und Contact wieder über die volle Breite.
    Ab 900 px Fensterbreite; darunter (Handy, schmale Fenster) steht das Foto oben und der Text darunter. */
 @media (min-width: 900px) {
   .page-about main.about { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 6rem); align-items: start; }
-  .page-about .portrait { grid-column: 2; grid-row: 1; width: auto; aspect-ratio: 2 / 3; max-height: calc(100svh - var(--nav-height) - 3rem);
+  /* So hoch, wie das Fenster erlaubt, und immer bündig mit dem rechten Rand der Navigation */
+  .page-about .portrait { grid-column: 2; grid-row: 1; aspect-ratio: 2 / 3; max-height: none; justify-self: end;
+    width: min(calc(100% - var(--pad)), calc((100svh - var(--nav-height) - 3rem) * 2 / 3));
     margin: calc(var(--nav-height) + 1rem) var(--pad) 0 0; }
   .page-about .about__text { grid-column: 1; grid-row: 1; padding: calc(var(--nav-height) + 3rem) 0 2rem var(--pad); align-self: center; }
-  .page-about .about__text p { font-size: clamp(1.1rem, 1.55vw, 1.55rem); }
+  .page-about .about__text p:not(.about__cv) { font-size: clamp(1.1rem, 1.55vw, 1.55rem); }
   .page-about .cv, .page-about .contact { grid-column: 1 / -1; }
 }
 
@@ -454,9 +466,9 @@ ul, ol { list-style: none; }
   font-family: var(--font-mono, "DM Mono", monospace); font-size: 0.8125rem; font-weight: 400; line-height: 1.65; letter-spacing: 0; }
 .legal-doc h1 { margin: 0 0 0.5rem; }
 .legal-doc h2 { margin: 3rem 0 0; padding-top: 1rem; border-top: 1px solid currentColor; scroll-margin-top: calc(var(--nav-height) + 1rem); }
-.legal-doc h3 { margin: 1.5rem 0 0.25rem; opacity: 0.55; }
+.legal-doc h3 { margin: 1.5rem 0 0.25rem; opacity: 0.6; }
 .legal-doc p { margin: 0; max-width: 40rem; }
 .legal-doc a { text-decoration: underline; text-underline-offset: 0.2em; }
 .legal-doc p.legal-doc__toc { margin-bottom: 0; }
-.legal-doc p.legal-doc__date { margin-top: 2rem; opacity: 0.55; }
+.legal-doc p.legal-doc__date { margin-top: 2rem; opacity: 0.6; }
 .legal-doc .footer { padding-inline: 0; }

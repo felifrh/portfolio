@@ -12,7 +12,7 @@ if (mouse) {
   preview.setAttribute("aria-hidden", "true");
   document.body.append(preview);
 
-  let targetX = 0, targetY = 0, x = 0, y = 0;
+  let targetX = 0, targetY = 0, x = null, y = null;
 
   for (const row of document.querySelectorAll(".row")) {
     row.addEventListener("mouseenter", () => {
@@ -23,16 +23,22 @@ if (mouse) {
   }
 
   window.addEventListener("mousemove", (event) => {
-    targetX = event.clientX + 24;
-    targetY = event.clientY - 120;
+    // Rechts neben der Maus; reicht dort der Platz nicht, links von ihr. Nie über den Fensterrand hinaus.
+    const width = preview.offsetWidth, height = width * 3 / 4, edge = 16;
+    const right = event.clientX + 24;
+    targetX = right + width + edge > window.innerWidth ? event.clientX - 24 - width : right;
+    targetY = Math.max(edge, Math.min(window.innerHeight - height - edge, event.clientY - 120));
+    if (x === null) { x = targetX; y = targetY; }      // beim ersten Mal nicht aus der Ecke heranfliegen
   });
 
   // Das Bild zieht weich nach. Bei reduzierter Bewegung sitzt es direkt an der Maus.
   function follow() {
     const ease = calm ? 1 : 0.14;
-    x += (targetX - x) * ease;
-    y += (targetY - y) * ease;
-    preview.style.transform = `translate(${x}px, ${y}px)`;
+    if (x !== null) {
+      x += (targetX - x) * ease;
+      y += (targetY - y) * ease;
+      preview.style.transform = `translate(${x}px, ${y}px)`;
+    }
     requestAnimationFrame(follow);
   }
   follow();
