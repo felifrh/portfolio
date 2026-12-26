@@ -4,7 +4,7 @@ og.py: erzeugt die Vorschaubilder zum Teilen (1200 x 630) und das Favicon.
 
 Aufruf:   python3 og.py
 Eingabe:  content/projects/*.json (Cover und Fokusbereich), assets/media/ (die größten WebP-Dateien)
-Ausgabe:  assets/og/<slug>.jpg, assets/og/default.jpg, favicon.svg, favicon-32.png, apple-touch-icon.png
+Ausgabe:  assets/og/<slug>.jpg, assets/og/default.jpg, favicon.svg, favicon.ico, favicon-32.png, apple-touch-icon.png
 Braucht Pillow und cairosvg. Läuft nur, wenn sich ein Cover ändert. Das Web-Icon entsteht mit in favicon().
 """
 import json
@@ -46,6 +46,9 @@ def favicon():
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -67 882 882">{paths}</svg>'
     (ROOT / "favicon.svg").write_text(svg, encoding="utf-8")
     cairosvg.svg2png(svg.encode(), write_to=str(ROOT / "favicon-32.png"), output_width=32, output_height=32)
+    # favicon.ico im Hauptordner: Danach fragen Browser auch ohne Verweis, vor allem Safari und ältere
+    small = [Image.open(io.BytesIO(cairosvg.svg2png(svg.encode(), output_width=n, output_height=n))).convert("RGBA") for n in (48, 32, 16)]
+    small[0].save(ROOT / "favicon.ico", sizes=[(48, 48), (32, 32), (16, 16)], append_images=small[1:])
     # iPhone und iPad runden das Symbol selbst ab und zeigen keine Durchsicht: weißer Grund mit etwas Rand
     cat = Image.open(io.BytesIO(cairosvg.svg2png(svg.encode(), output_width=144, output_height=144))).convert("RGBA")
     tile = Image.new("RGB", (180, 180), "#ffffff"); tile.paste(cat, (18, 18), cat); tile.save(ROOT / "apple-touch-icon.png")

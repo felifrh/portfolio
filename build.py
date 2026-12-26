@@ -12,6 +12,7 @@ Warum so: Navigation, Fußzeile und Seitenkopf stehen nur hier, einmal. Ein neue
 ist eine neue Datei in content/projects/. Das Skript braucht nur Python, keine Pakete.
 Die erzeugten Dateien werden mit committet, GitHub Pages liefert sie ohne Bauschritt aus.
 """
+import hashlib
 import json
 from html import escape as e
 from pathlib import Path
@@ -21,6 +22,8 @@ SITE = json.loads((ROOT / "content/site.json").read_text(encoding="utf-8"))
 MEDIA = json.loads((ROOT / "assets/media/manifest.json").read_text(encoding="utf-8"))
 ABOUT = json.loads((ROOT / "content/about.json").read_text(encoding="utf-8"))
 PROGRESS = json.loads((ROOT / "content/progress.json").read_text(encoding="utf-8"))
+# Eigener Stempel für das Web-Icon: Er ändert sich nur mit dem Icon, sonst laden Browser es nach jeder Änderung neu
+ICON = hashlib.sha256((ROOT / "favicon.svg").read_bytes()).hexdigest()[:8]
 TAGS = {tag["id"]: tag["label"] for tag in SITE["tags"]}
 
 
@@ -125,7 +128,6 @@ def asset_version():
     Browser nach jeder Änderung die neuen Dateien holt und nichts Altes aus dem Zwischenspeicher nimmt
     (GitHub Pages erlaubt bis zu 10 Minuten Zwischenspeicher). Die Dateien, die andere Skripte laden
     (z. B. pointer.js), ändern sich selten und haben keinen eigenen Stempel."""
-    import hashlib
     digest = hashlib.sha1()
     for path in sorted((ROOT / "assets").glob("css/*.css")) + sorted((ROOT / "assets").glob("js/*.js")):
         digest.update(path.read_bytes())
@@ -158,9 +160,10 @@ def page(root, title, description, body, body_class="", scripts=(), early_script
   <meta name="description" content="{e(description)}">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-{share}  <link rel="icon" href="{root}favicon.svg?v={v}" type="image/svg+xml">
-  <link rel="icon" href="{root}favicon-32.png?v={v}" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="{root}apple-touch-icon.png?v={v}">
+{share}  <link rel="icon" href="{root}favicon.ico?v={ICON}" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="{root}favicon.svg?v={ICON}" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="{root}favicon-32.png?v={ICON}" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="{root}apple-touch-icon.png?v={ICON}">
   <link rel="preload" href="{root}assets/fonts/InstrumentSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{root}assets/css/site.css?v={v}">
   <link rel="stylesheet" href="{root}assets/css/covers.css?v={v}">
