@@ -158,9 +158,9 @@ def page(root, title, description, body, body_class="", scripts=(), early_script
   <meta name="description" content="{e(description)}">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-{share}  <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="{root}favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
+{share}  <link rel="icon" href="{root}favicon.svg?v={v}" type="image/svg+xml">
+  <link rel="icon" href="{root}favicon-32.png?v={v}" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="{root}apple-touch-icon.png?v={v}">
   <link rel="preload" href="{root}assets/fonts/InstrumentSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{root}assets/css/site.css?v={v}">
   <link rel="stylesheet" href="{root}assets/css/covers.css?v={v}">

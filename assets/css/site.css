@@ -404,14 +404,13 @@ ul, ol { list-style: none; }
 .glimpse .glimpse__inner > [hidden] { display: none; }
 .glimpse .glimpse__inner { grid-template-columns: 5fr 6fr; inset: 14svh max(13vw, calc(50vw - 520px)); }
 .glimpse .glimpse__text { font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.38; }
-.glimpse__inner > .glimpse__media { display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory; height: 50svh; justify-items: initial; }
+.glimpse__inner > .glimpse__media { display: flex; gap: 0.75rem; overflow: hidden; height: 50svh; touch-action: pan-y pinch-zoom; justify-items: initial; }
 .glimpse__inner > .glimpse__tag { display: grid; place-items: center; justify-items: center; }
 .glimpse__tag .tag { width: min(100%, 22rem); }
 .glimpse .glimpse__inner .glimpse__tag img { display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; }
 /* Fotos: unbeschnitten, die Reihe läuft bis an den Rand der Blase */
 .has-photos .glimpse__inner { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); inset: 12svh 0 12svh max(13vw, calc(50vw - 560px)); }
-.glimpse.has-photos .glimpse__inner > .glimpse__media { height: 60svh; padding-right: max(13vw, calc(50vw - 560px)); scroll-snap-type: none; scrollbar-width: none; user-select: none; }
-.has-photos .glimpse__media::-webkit-scrollbar { display: none; }
+.glimpse.has-photos .glimpse__inner > .glimpse__media { height: 60svh; padding-right: max(13vw, calc(50vw - 560px)); user-select: none; }
 .glimpse.has-photos .glimpse__media :is(img, video) { display: block; flex: none; width: auto; max-width: none; height: 100%; object-fit: contain; }
 /* Querformat-Videos ganz zeigen, statt sie an der Blase abzuschneiden */
 .glimpse.has-photos .glimpse__media video.is-wide { width: min(44vw, 640px); height: auto; align-self: center; }
@@ -421,6 +420,7 @@ ul, ol { list-style: none; }
 .glimpse__count { font-family: var(--font-mono); font-size: var(--mono); }
 .has-one.has-photos .glimpse__inner { grid-template-columns: 1fr 1fr; gap: 6vw; inset: 12svh max(15vw, calc(50vw - 520px)); }
 .glimpse.has-photos.has-one .glimpse__inner > .glimpse__media { padding: 0; justify-content: center; }
+.glimpse.has-photos.has-one .glimpse__media img { max-width: 100%; }   /* ein einzelnes Bild bleibt auch auf sehr großen Monitoren ganz */
 .has-glimpse { overflow: hidden; }
 .has-glimpse:not(.js-home) { scrollbar-gutter: stable; }   /* About hat eine Scrollleiste: Ihr Platz bleibt frei, damit nichts springt */
 @media (max-width: 899px) {
@@ -537,6 +537,8 @@ ul, ol { list-style: none; }
 /* Contact: schwarzer Abschluss wie auf den Projektseiten, darin die sehr große Adresse */
 .contact { --bg: var(--black); color: var(--white); padding: calc(var(--edge) + 5rem) var(--pad) 0; display: flex; flex-direction: column; overflow-x: clip; }
 .contact::before, .contact::after { z-index: -1; }
+/* Der Link "Contact" springt bis ans Seitenende, damit auch die Katze ganz zu sehen ist: Das Ziel liegt tiefer, als die Seite reicht. */
+.contact { scroll-margin-top: -100vh; }
 .contact__ground { position: absolute; inset: calc(var(--edge) * 0.5) 0 0; pointer-events: none; }   /* ab hier ist die Navigation hell (about.js) */
 .contact__label { opacity: 0.6; margin-bottom: 1rem; }
 .contact__text { font-size: clamp(1.25rem, 2.1vw, 1.9rem); line-height: 1.35; max-width: 24em; }

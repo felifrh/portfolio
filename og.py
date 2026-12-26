@@ -5,11 +5,11 @@ og.py: erzeugt die Vorschaubilder zum Teilen (1200 x 630) und das Favicon.
 Aufruf:   python3 og.py
 Eingabe:  content/projects/*.json (Cover und Fokusbereich), assets/media/ (die größten WebP-Dateien)
 Ausgabe:  assets/og/<slug>.jpg, assets/og/default.jpg, favicon.svg, favicon-32.png, apple-touch-icon.png
-Braucht Pillow. Läuft nur, wenn sich ein Cover oder das Favicon ändert.
+Braucht Pillow und cairosvg. Läuft nur, wenn sich ein Cover ändert. Das Web-Icon entsteht mit in favicon().
 """
 import json
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image
 
 ROOT = Path(__file__).parent
 MEDIA = json.loads((ROOT / "assets/media/manifest.json").read_text(encoding="utf-8"))
@@ -39,25 +39,16 @@ def og_image(project):
 
 
 def favicon():
-    """Milchglas-Scheibe wie der Mauszeiger: Flieder auf Weiß."""
-    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-           ''
-           '<defs><radialGradient id="g" cx="35%" cy="30%" r="80%">'
-           '<stop offset="0" stop-color="#d9deff"/><stop offset="1" stop-color="#a9b2ff"/></radialGradient></defs>'
-           '<circle cx="32" cy="32" r="17" fill="url(#g)"/></svg>')
+    """Felis Katze, gefüllt wie der Mauszeiger (assets/cursor.svg), quadratisch gerahmt. Die PNGs brauchen cairosvg."""
+    import cairosvg, io
+    drawing = (ROOT / "assets/cursor.svg").read_text(encoding="utf-8")
+    paths = drawing[drawing.index("<path"):drawing.index("</svg>")]
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -67 882 882">{paths}</svg>'
     (ROOT / "favicon.svg").write_text(svg, encoding="utf-8")
-    for size, name in ((32, "favicon-32.png"), (180, "apple-touch-icon.png")):
-        S = size * 4
-        im = Image.new("RGB", (S, S), "#ffffff")
-        r = S * 17 / 64
-        disc = Image.new("RGB", (S, S), "#a9b2ff")
-        hi = Image.new("L", (S, S), 0)
-        ImageDraw.Draw(hi).ellipse([S * .22, S * .17, S * .62, S * .57], fill=110)
-        disc.paste(Image.new("RGB", (S, S), "#d9deff"), mask=hi.filter(ImageFilter.GaussianBlur(S * .08)))
-        mask = Image.new("L", (S, S), 0)
-        ImageDraw.Draw(mask).ellipse([S / 2 - r, S / 2 - r, S / 2 + r, S / 2 + r], fill=255)
-        im.paste(disc, mask=mask)
-        im.resize((size, size), Image.LANCZOS).save(ROOT / name)
+    cairosvg.svg2png(svg.encode(), write_to=str(ROOT / "favicon-32.png"), output_width=32, output_height=32)
+    # iPhone und iPad runden das Symbol selbst ab und zeigen keine Durchsicht: weißer Grund mit etwas Rand
+    cat = Image.open(io.BytesIO(cairosvg.svg2png(svg.encode(), output_width=144, output_height=144))).convert("RGBA")
+    tile = Image.new("RGB", (180, 180), "#ffffff"); tile.paste(cat, (18, 18), cat); tile.save(ROOT / "apple-touch-icon.png")
 
 
 if __name__ == "__main__":
