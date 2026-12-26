@@ -1,0 +1,118 @@
+[
+  {
+    "title": "Gestured Matter",
+    "state": "Master's thesis, in progress",
+    "text": "I'm currently working on my master's thesis, asking: How can a language of craft-informed hand gestures change how we work with a digital machine, and how does the material influence the process?",
+    "photos": [
+      {
+        "src": "progress/butter.webp",
+        "w": 840,
+        "h": 1120,
+        "alt": "A clay printer nozzle lays a looping yellow strand onto a round printed form."
+      },
+      {
+        "src": "progress/tower.webp",
+        "w": 840,
+        "h": 1120,
+        "alt": "A printed clay vessel whose layers swell and ripple in the middle."
+      },
+      {
+        "src": "progress/tangle.webp",
+        "w": 840,
+        "h": 1120,
+        "alt": "A printed clay ring with loose, looping strands, seen from above."
+      },
+      {
+        "src": "progress/pair.webp",
+        "w": 1493,
+        "h": 1120,
+        "alt": "A regular ribbed clay vase next to a collapsed, tangled one."
+      }
+    ],
+    "thumb": "progress/butter-s.webp"
+  },
+  {
+    "title": "Own clay printer",
+    "state": "Part of my thesis, being built",
+    "text": "As part of my thesis, I am currently building my own clay 3D printer, with an interface for real-time data.",
+    "photos": [
+      {
+        "src": "progress/printer.webp",
+        "w": 840,
+        "h": 1120,
+        "alt": "The half-built printer on a workbench: an aluminium frame with motors, tools and screws around it."
+      },
+      {
+        "src": "progress/profiles.webp",
+        "w": 840,
+        "h": 1120,
+        "alt": "Aluminium profiles laid out as a frame, each labelled with its length on tape."
+      },
+      {
+        "src": "progress/rail.webp",
+        "w": 840,
+        "h": 1120,
+        "alt": "Hands hold an aluminium plate against a linear rail."
+      },
+      {
+        "src": "progress/template.webp",
+        "w": 840,
+        "h": 1120,
+        "alt": "Metal brackets on a paper drilling template."
+      }
+    ],
+    "thumb": "progress/printer-s.webp"
+  },
+  {
+    "title": "Custom 3D Design Tool",
+    "state": "In development, co-designed with AI",
+    "text": "After a successful print in two materials, clay and porcelain, on the Lutum clay printer, I want to make this workflow easier with a tool of my own. I also use this project to explore the possibilities of AI, as I am not programming the tool but co-designing it. The openness to design with AI will probably matter more and more in the future.",
+    "photos": [
+      {
+        "src": "progress/cup.webp",
+        "w": 840,
+        "h": 1120,
+        "alt": "A printed cup with alternating stripes of brown clay and light porcelain."
+      },
+      {
+        "src": "progress/tool-paint.webp",
+        "w": 816,
+        "h": 1004,
+        "alt": "Screen recording: a second, light material and a texture are painted onto a green vase.",
+        "video": "progress/tool-paint.mp4"
+      },
+      {
+        "src": "progress/nozzles.webp",
+        "w": 840,
+        "h": 1120,
+        "alt": "Two nozzles side by side, one with a strand of brown clay, one with light porcelain."
+      },
+      {
+        "src": "progress/ring.webp",
+        "w": 840,
+        "h": 1120,
+        "alt": "A printed ring with alternating layers of brown clay and light porcelain."
+      },
+      {
+        "src": "progress/tool-form.webp",
+        "w": 1280,
+        "h": 732,
+        "alt": "Screen recording: the outline of a vase is drawn by hand and changes in 3D.",
+        "video": "progress/tool-form.mp4"
+      },
+      {
+        "src": "progress/lutum.webp",
+        "w": 872,
+        "h": 1120,
+        "alt": "A clay 3D printer with two cartridges in a workshop."
+      },
+      {
+        "src": "progress/dual.webp",
+        "w": 840,
+        "h": 1120,
+        "alt": "Close view of the two extruders of the clay printer."
+      }
+    ],
+    "thumb": "progress/cup-s.webp"
+  }
+]

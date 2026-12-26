@@ -21,11 +21,11 @@
   <link rel="icon" href="./favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="preload" href="./assets/fonts/InstrumentSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/css/site.css?v=0fa9d917">
-  <link rel="stylesheet" href="./assets/css/covers.css?v=0fa9d917">
-  <script type="module" src="./assets/js/nav.js?v=0fa9d917"></script>
-  <script type="module" src="./assets/js/cursor.js?v=0fa9d917"></script>
-  <script type="module" src="./assets/js/home.js?v=0fa9d917"></script>
+  <link rel="stylesheet" href="./assets/css/site.css?v=0bb45444">
+  <link rel="stylesheet" href="./assets/css/covers.css?v=0bb45444">
+  <script type="module" src="./assets/js/nav.js?v=0bb45444"></script>
+  <script type="module" src="./assets/js/cursor.js?v=0bb45444"></script>
+  <script type="module" src="./assets/js/home.js?v=0bb45444"></script>
 </head>
 <body class="page-home">
   <a class="skip" href="#main">Skip to content</a>
@@ -130,6 +130,15 @@
         </a>
       </li>
       </ol>
+      <section class="progress" aria-labelledby="progress-title">
+        <h2 id="progress-title">In progress</h2>
+        <ul>
+          <li><h3>Gestured Matter</h3><p class="progress__state">Master&#x27;s thesis, in progress</p><p>I&#x27;m currently working on my master&#x27;s thesis, asking: How can a language of craft-informed hand gestures change how we work with a digital machine, and how does the material influence the process?</p></li>
+          <li><h3>Own clay printer</h3><p class="progress__state">Part of my thesis, being built</p><p>As part of my thesis, I am currently building my own clay 3D printer, with an interface for real-time data.</p></li>
+          <li><h3>Custom 3D Design Tool</h3><p class="progress__state">In development, co-designed with AI</p><p>After a successful print in two materials, clay and porcelain, on the Lutum clay printer, I want to make this workflow easier with a tool of my own. I also use this project to explore the possibilities of AI, as I am not programming the tool but co-designing it. The openness to design with AI will probably matter more and more in the future.</p></li>
+        </ul>
+      </section>
+      <div class="sats"><button type="button" class="sat" data-item="0"><span class="sat__body"><img src="./assets/media/progress/butter-s.webp" alt=""></span><svg aria-hidden="true"><path/></svg><span class="sat__label">Gestured Matter</span></button><button type="button" class="sat" data-item="1"><span class="sat__body"><img src="./assets/media/progress/printer-s.webp" alt=""></span><svg aria-hidden="true"><path/></svg><span class="sat__label">Own clay printer</span></button><button type="button" class="sat" data-item="2"><span class="sat__body"><img src="./assets/media/progress/cup-s.webp" alt=""></span><svg aria-hidden="true"><path/></svg><span class="sat__label">Custom 3D Design Tool</span></button></div>
       <p class="home__label" aria-hidden="true"></p>
     </div>
     <footer class="footer">
@@ -137,5 +146,12 @@
       <a href="./legal/">Legal</a>
     </footer>
   </main>
+  <div class="glimpse" role="dialog" aria-modal="true" aria-labelledby="glimpse-title" hidden>
+    <div class="glimpse__inner">
+      <div><p class="glimpse__state"></p><h2 id="glimpse-title"></h2><p class="glimpse__text"></p><p class="glimpse__count" hidden></p><button type="button">Close</button></div>
+      <div class="glimpse__media" role="group" aria-label="Pictures" tabindex="0" hidden></div>
+    </div>
+  </div>
+<script type="application/json" id="progress">[{"title": "Gestured Matter", "state": "Master's thesis, in progress", "text": "I'm currently working on my master's thesis, asking: How can a language of craft-informed hand gestures change how we work with a digital machine, and how does the material influence the process?", "photos": [{"src": "./assets/media/progress/butter.webp", "w": 840, "h": 1120, "alt": "A clay printer nozzle lays a looping yellow strand onto a round printed form."}, {"src": "./assets/media/progress/tower.webp", "w": 840, "h": 1120, "alt": "A printed clay vessel whose layers swell and ripple in the middle."}, {"src": "./assets/media/progress/tangle.webp", "w": 840, "h": 1120, "alt": "A printed clay ring with loose, looping strands, seen from above."}, {"src": "./assets/media/progress/pair.webp", "w": 1493, "h": 1120, "alt": "A regular ribbed clay vase next to a collapsed, tangled one."}], "thumb": "./assets/media/progress/butter-s.webp"}, {"title": "Own clay printer", "state": "Part of my thesis, being built", "text": "As part of my thesis, I am currently building my own clay 3D printer, with an interface for real-time data.", "photos": [{"src": "./assets/media/progress/printer.webp", "w": 840, "h": 1120, "alt": "The half-built printer on a workbench: an aluminium frame with motors, tools and screws around it."}, {"src": "./assets/media/progress/profiles.webp", "w": 840, "h": 1120, "alt": "Aluminium profiles laid out as a frame, each labelled with its length on tape."}, {"src": "./assets/media/progress/rail.webp", "w": 840, "h": 1120, "alt": "Hands hold an aluminium plate against a linear rail."}, {"src": "./assets/media/progress/template.webp", "w": 840, "h": 1120, "alt": "Metal brackets on a paper drilling template."}], "thumb": "./assets/media/progress/printer-s.webp"}, {"title": "Custom 3D Design Tool", "state": "In development, co-designed with AI", "text": "After a successful print in two materials, clay and porcelain, on the Lutum clay printer, I want to make this workflow easier with a tool of my own. I also use this project to explore the possibilities of AI, as I am not programming the tool but co-designing it. The openness to design with AI will probably matter more and more in the future.", "photos": [{"src": "./assets/media/progress/cup.webp", "w": 840, "h": 1120, "alt": "A printed cup with alternating stripes of brown clay and light porcelain."}, {"src": "./assets/media/progress/tool-paint.webp", "w": 816, "h": 1004, "alt": "Screen recording: a second, light material and a texture are painted onto a green vase.", "video": "./assets/media/progress/tool-paint.mp4"}, {"src": "./assets/media/progress/nozzles.webp", "w": 840, "h": 1120, "alt": "Two nozzles side by side, one with a strand of brown clay, one with light porcelain."}, {"src": "./assets/media/progress/ring.webp", "w": 840, "h": 1120, "alt": "A printed ring with alternating layers of brown clay and light porcelain."}, {"src": "./assets/media/progress/tool-form.webp", "w": 1280, "h": 732, "alt": "Screen recording: the outline of a vase is drawn by hand and changes in 3D.", "video": "./assets/media/progress/tool-form.mp4"}, {"src": "./assets/media/progress/lutum.webp", "w": 872, "h": 1120, "alt": "A clay 3D printer with two cartridges in a workshop."}, {"src": "./assets/media/progress/dual.webp", "w": 840, "h": 1120, "alt": "Close view of the two extruders of the clay printer."}], "thumb": "./assets/media/progress/cup-s.webp"}]</script>
 </body>
 </html>

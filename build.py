@@ -20,6 +20,7 @@ ROOT = Path(__file__).parent
 SITE = json.loads((ROOT / "content/site.json").read_text(encoding="utf-8"))
 MEDIA = json.loads((ROOT / "assets/media/manifest.json").read_text(encoding="utf-8"))
 ABOUT = json.loads((ROOT / "content/about.json").read_text(encoding="utf-8"))
+PROGRESS = json.loads((ROOT / "content/progress.json").read_text(encoding="utf-8"))
 TAGS = {tag["id"]: tag["label"] for tag in SITE["tags"]}
 
 
@@ -286,71 +287,115 @@ def index_page(projects):
                 scripts=["filter.js", "preview.js"], path="/index/")
 
 
+def json_block(name, items):
+    """Inhalte für ein Skript, als Datenblock in der Seite. Bildpfade bekommen dabei den Weg zu assets/media/
+    und werden geprüft, damit kein Bild fehlt."""
+    def place(value):
+        if isinstance(value, dict):
+            return {k: place(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [place(v) for v in value]
+        if isinstance(value, str) and value.startswith(("personal/", "progress/")):
+            assert (ROOT / "assets/media" / value).exists(), f"{name}: {value} fehlt in assets/media"
+            return "{root}assets/media/" + value
+        return value
+    data = json.dumps(place(items), ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/json" id="{name}">{data}</script>'
+
+
+def glimpse_panel(tag=False):
+    """Leeres Gerüst für den Einblick, glimpse.js füllt es. Mit 'tag' gehört Felis Tag dazu (nur About)."""
+    cat = ('<div class="glimpse__tag" hidden><button type="button" class="tag" aria-label="My tag: a cat in a cup on a skateboard. '
+           'Press to let it roll."><img src="{root}assets/tag/tag.svg" width="870" height="748" alt=""></button></div>') if tag else ""
+    return f"""  <div class="glimpse" role="dialog" aria-modal="true" aria-labelledby="glimpse-title" hidden>
+    <div class="glimpse__inner">
+      <div><p class="glimpse__state"></p><h2 id="glimpse-title"></h2><p class="glimpse__text"></p><p class="glimpse__count" hidden></p><button type="button">Close</button></div>
+      <div class="glimpse__media" role="group" aria-label="Pictures" tabindex="0" hidden></div>{cat}
+    </div>
+  </div>"""
+
+
 def home_page(projects):
     """Home ist dieselbe Liste wie der Index, sortiert nach 'homeOrder'. home.js legt die Listenpunkte
-    auf einen Kreisbogen; ohne JavaScript und bei reduzierter Bewegung bleibt es die Liste."""
+    auf einen Kreisbogen; ohne JavaScript und bei reduzierter Bewegung bleibt es die Liste.
+    Projekte in Arbeit (content/progress.json) sind dort Blasen, in der Liste ein eigener Abschnitt mit Text."""
     ordered = sorted(projects, key=lambda p: p.get("homeOrder", 99))
+    bubbles = "".join(f'<button type="button" class="sat" data-item="{i}"><span class="sat__body"><img src="{{root}}assets/media/{item["thumb"]}" alt=""></span>'
+                      f'<svg aria-hidden="true"><path/></svg><span class="sat__label">{e(item["title"])}</span></button>' for i, item in enumerate(PROGRESS))
+    plain = "\n".join(f'          <li><h3>{e(item["title"])}</h3><p class="progress__state">{e(item["state"])}</p><p>{e(item["text"])}</p></li>' for item in PROGRESS)
     body = f"""  <main id="main" class="index home">
     <h1 class="visually-hidden">{e(SITE["name"])}</h1>
     <div class="home__stage">
       <ol class="rows">
 {project_rows(ordered, "(min-width: 900px) 50vw, 80vw", cursor_label=True)}
       </ol>
+      <section class="progress" aria-labelledby="progress-title">
+        <h2 id="progress-title">In progress</h2>
+        <ul>
+{plain}
+        </ul>
+      </section>
+      <div class="sats">{bubbles}</div>
       <p class="home__label" aria-hidden="true"></p>
     </div>
     {FOOTER}
-  </main>"""
+  </main>
+{glimpse_panel()}
+{json_block("progress", PROGRESS)}"""
     return page("./", SITE["name"], SITE["description"], body, "page-home", scripts=["home.js"], path="/")
 
 
 def about_page():
-    """About und Contact auf einer Seite. Der Inhalt steht in content/about.json."""
-    about = json.loads((ROOT / "content/about.json").read_text(encoding="utf-8"))
-    contact_cv = about["contact"]
-    paragraphs = "\n".join(f"        <p>{e(p)}</p>" for p in about["text"])
+    """About und Contact auf einer Seite. Der Inhalt steht in content/about.json. Oben das Porträt aus sechs Teilen
+    (portrait.js, Inhalt unter "pieces"), darunter der Lebenslauf zum Aufklappen, dann Contact."""
+    contact = ABOUT["contact"]
+    data = f'data-user="{e(contact["emailUser"])}" data-domain="{e(contact["emailDomain"])}"'
+    paragraphs = "\n".join(f"        <p>{e(p)}</p>" for p in ABOUT["text"])
     blocks = []
-    for section in about["sections"]:
+    for section in ABOUT["sections"]:
         items = []
         for item in section["items"]:
-            if item["meta"]:
-                line = f'          <li><span class="cv__meta">{e(item["meta"])}</span><span class="cv__lead">{e(item["lead"])}</span>'
-            else:
-                line = f'          <li class="cv__li--label"><span class="cv__lead">{e(item["lead"])}</span>'
-            if item["text"]:
-                line += f'<span class="cv__text">{e(item["text"])}</span>'
-            items.append(line + "</li>")
+            meta = item["meta"] or item["lead"]                    # ohne Zeitangabe steht das Thema links
+            lead = f'<span class="cv__lead">{e(item["lead"])}</span> ' if item["meta"] else ""
+            text = f'<span class="cv__text">{e(item["text"])}</span>' if item["text"] else ""
+            items.append(f'          <li><span class="cv__meta">{e(meta)}</span><span>{lead}{text}</span></li>')
         items = "\n".join(items)
-        blocks.append(f"""      <section class="cv__block">
-        <h2>{e(section["title"])}</h2>
+        blocks.append(f"""      <details>
+        <summary><h2>{e(section["title"])}</h2><span aria-hidden="true">{len(section["items"]):02d}</span></summary>
         <ul>
 {items}
         </ul>
-      </section>""")
-    contact = about["contact"]
+      </details>""")
     links = "".join(f'<li><a href="{e(l["url"])}" rel="noopener">{e(l["label"])}</a></li>' for l in contact["links"])
-    media = "{root}assets/media/about"
     body = f"""  <main id="main" class="about">
     <h1 class="visually-hidden">About {e(SITE["name"])}</h1>
-    <figure class="portrait">
-      <img src="{media}/portrait-1600.webp" srcset="{media}/portrait-900.webp 900w, {media}/portrait-1600.webp 1600w"
-           sizes="(min-width: 900px) 45vw, 100vw" width="1600" height="2400" alt="{e(about["photoAlt"])}" fetchpriority="high">
-    </figure>
-    <div class="about__text">
+    <div class="hello">
+      <p class="hello__line">{e(ABOUT["headline"])}</p>
+      <figure class="portrait">
+        <div class="portrait__pieces"><img src="{{root}}assets/media/about/portrait-wide.webp" width="1442" height="1680" alt="{e(ABOUT["photoAlt"])}" fetchpriority="high"></div>
+        <figcaption>Pick a piece</figcaption>
+      </figure>
+      <div class="hello__text">
 {paragraphs}
-      <p class="about__cv"><a class="cv-request" href="#contact" data-user="{e(contact_cv["emailUser"])}" data-domain="{e(contact_cv["emailDomain"])}">{e(about["cv"]["label"])}</a></p>
+      </div>
     </div>
     <div class="cv">
 {chr(10).join(blocks)}
+      <p><a class="cv-request" href="#contact" {data}>{e(ABOUT["cv"]["label"])}</a></p>
     </div>
     <section class="contact" id="contact" aria-labelledby="contact-title">
+      <span class="contact__ground" aria-hidden="true"></span>
       <h2 class="contact__label" id="contact-title">Contact</h2>
       <p class="contact__text">{e(contact["text"])}</p>
-      <a class="mail" href="#contact" data-user="{e(contact["emailUser"])}" data-domain="{e(contact["emailDomain"])}">{e(contact["emailUser"])} [at] {e(contact["emailDomain"])}</a>
+      <a class="mail" href="#contact" {data}>{e(contact["emailUser"])} [at] {e(contact["emailDomain"])}</a>
       <ul class="contact__links">{links}</ul>
+      <div class="lane"><button type="button" class="skater" aria-pressed="false" aria-label="My tag, a cat in a cup, skates past. Press to stop or start it."><img src="{{root}}assets/tag/tag.svg" width="870" height="748" alt=""></button></div>
     {FOOTER}
     </section>
-  </main>"""
-    return page("../", f'About – {SITE["name"]}', SITE["description"], body, "page-about", scripts=["about.js"], path="/about/")
+  </main>
+{glimpse_panel(tag=True)}
+{json_block("pieces", ABOUT["pieces"])}"""
+    return page("../", f'About – {SITE["name"]}', SITE["description"], body, "page-about", scripts=["about.js", "portrait.js", "tag.js"], path="/about/")
 
 
 def mail_entities():

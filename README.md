@@ -16,7 +16,10 @@ so ausgeliefert, wie sie hier liegen.
 | `assets/css/site.css` | Die ganze Gestaltung. Farben, Schriften, Abstände stehen oben als Variablen. |
 | `assets/css/covers.css` | Erzeugt. Bildausschnitte der Cover. Nicht von Hand ändern. |
 | `assets/js/nav.js` | Navigation verschwindet beim Herunterscrollen, kommt beim Hochscrollen zurück. |
-| `assets/js/home.js` | Home: Projekte auf dem endlosen Kreisbogen, Treiben, Klick-Übergang. Stellschrauben stehen oben im Skript. |
+| `assets/js/home.js` | Home: Projekte auf dem endlosen Kreisbogen, Treiben, Klick-Übergang, dazu die Projekte in Arbeit als Blasen. Stellschrauben stehen oben im Skript. |
+| `assets/js/glimpse.js` | Weiche Umrisse und der Einblick (Text und Bilderreihe), der sich aus einer Blase auf Home oder einem Teil des Porträts öffnet. |
+| `assets/js/portrait.js` | About: das Porträt aus Teilen, jedes steht für eine Sache neben dem Design. |
+| `assets/js/tag.js` | About: Felis Tag zeichnet sich im Einblick „The cat“ selbst. |
 | `assets/js/enter.js` | Projektseite: zweiter Teil des Übergangs von Home (Bild gleitet an seinen Platz). |
 | `assets/js/cursor.js` | Eigener Mauszeiger: Felis Tag in Flieder (`assets/cursor.svg`), über Projektbildern groß mit dem Einzeiler des Projekts. |
 | `assets/js/pointer.js` | Gemeinsame Neigung aus der Mausposition für die räumlichen Effekte. Kein Handysensor. |
@@ -62,6 +65,7 @@ Instrument Sans (SIL Open Font License, siehe `assets/fonts/InstrumentSans-OFL.t
 DM Mono (SIL Open Font License) als Platzhalter, bis die Webfont-Lizenz von Aether Mono geklärt ist.
 
 ## About, Contact, CV (Phase 5)
-- `content/about.json`: Text, CV-Abschnitte, Kontakt. Einzige Quelle für die About-Seite. Den CV gibt es nur auf Anfrage per Mail (Link „PDF CV upon request“), kein PDF-Download.
-- `assets/js/about.js`: E-Mail-Adresse und CV-Anfrage-Link aus Datenattributen (Spam-Schutz) mit ausweichenden Buchstaben, Navigationsfarbe über dem schwarzen Contact-Block.
-- `assets/media/about/`: Porträtfoto (`portrait-900`, `portrait-1600`), ohne Metadaten.
+- `content/progress.json`: Projekte in Arbeit (Blasen auf Home). Ein Eintrag mehr oder weniger genügt, Bilder liegen in `assets/media/progress/`.
+- `content/about.json`: Aussage, Text, Teile des Porträts (`pieces`, Reihenfolge fest: links groß, oben, rechts, rechts unten, unten, links unten), CV-Abschnitte, Kontakt. Bilder der Teile liegen in `assets/media/personal/`; Gesichter von Fremden und ein Kennzeichen sind darin unkenntlich gemacht. Einzige Quelle für die About-Seite. Den CV gibt es nur auf Anfrage per Mail (Link „PDF CV upon request“), kein PDF-Download.
+- `assets/js/about.js`: E-Mail-Adresse und CV-Anfrage-Link aus Datenattributen (Spam-Schutz) mit ausweichenden Buchstaben, skatende Katze (Klick hält sie an), Navigationsfarbe über dem schwarzen Contact-Bereich.
+- `assets/media/about/`: Porträtfoto (`portrait-wide`, Hintergrund links und rechts verlängert), ohne Metadaten.

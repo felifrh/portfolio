@@ -1,7 +1,9 @@
-// about.js: die Bewegung der About-Seite und der Mail-Link zum Lebenslauf.
+// about.js: Contact-Bereich der About-Seite und Farbe der Navigation. (Das Porträt steckt in portrait.js.)
 //
 // 1. E-Mail-Adresse: Die Buchstaben weichen der Bewegung der Maus ein wenig aus und kommen zur Ruhe,
 //    sobald die Maus stillsteht. Auf dem Handy reagieren sie auf die Neigung.
+//
+// 2. Die Katze skatet dauerhaft durch den Contact-Bereich (Bewegung im CSS), ein Klick hält sie an.
 //
 // Außerdem setzt dieses Skript die Adresse (auch im Link "PDF CV upon request") erst im Browser zusammen (Schutz vor Spam-Sammlern)
 // und macht sie zum Link, der das Mail-Programm öffnet. Bei reduzierter Bewegung steht alles still.
@@ -62,13 +64,13 @@ if (!calm) {
   requestAnimationFrame(frame);
 }
 
+// ---------- Die skatende Katze ----------
+const skater = document.querySelector(".skater");
+skater.addEventListener("click", () => skater.setAttribute("aria-pressed", String(skater.getAttribute("aria-pressed") !== "true")));
+
 // ---------- Farbe der Navigation ----------
-// Hell, solange eine dunkle Fläche unter ihr liegt: der schwarze Contact-Block oder das Foto.
-// (Am Desktop steht das Foto unterhalb der Navigation, dort bleibt sie dunkel.)
+// Hell, sobald der schwarze Contact-Bereich unter ihr liegt. Er beginnt mit einem weichen Verlauf, deshalb zählt
+// nicht seine Oberkante, sondern ".contact__ground": die Fläche ab der Stelle, an der es dunkel genug ist.
 const nav = document.querySelector(".nav");
-const dark = new Set();
-const underNav = new IntersectionObserver((entries) => {
-  for (const { target, isIntersecting } of entries) isIntersecting ? dark.add(target) : dark.delete(target);
-  nav.classList.toggle("nav--on-dark", dark.size > 0);
-}, { rootMargin: "-3% 0px -96% 0px" });   // es zählt nur ein schmaler Streifen auf Höhe der Navigation
-document.querySelectorAll(".portrait, .contact").forEach((area) => underNav.observe(area));
+new IntersectionObserver(([entry]) => nav.classList.toggle("nav--on-dark", entry.isIntersecting),
+  { rootMargin: "-3% 0px -96% 0px" }).observe(document.querySelector(".contact__ground"));   // nur ein schmaler Streifen auf Höhe der Navigation

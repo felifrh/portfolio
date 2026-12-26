@@ -1,10 +1,263 @@
 {
-  "photoAlt": "Portrait of Felicitas Ferch, smiling, with long dark hair and a black turtleneck, standing in a concrete doorway.",
+  "headline": "I like to build things people can touch, shape and communicate with.",
+  "photoAlt": "Felicitas Ferch, smiling, with long dark hair and a black turtleneck, in front of a concrete wall.",
   "text": [
-    "Hi! I'm Feli, a designer and researcher working between the analog and the digital. I like to build things people can touch, shape and talk to: a clay 3D printer controlled by hand gestures, an installation in which visitors shape objects by touching water, a system for conversing with an AI by lifting stones. What keeps me going are emotional experiences, aesthetics and experimental ways of designing, and the question of how technology can feel less complex and more like a tool you can experience.",
+    "Hi! I'm Feli, a designer and researcher working between the analog and the digital.",
     "Touch is the first sense we have, before we perceive anything else. I want it to stay part of how we use technology, and I'm interested in how translating the digital into the physical can enrich the tools we use.",
-    "I studied Communication Design in Würzburg and am now finishing my M.A. in Design & Future Making at Pforzheim University. I learn best by making and by working with people from other disciplines, which is how research became part of my work: first at a design research center in Würzburg, then on Human AI with Fraunhofer IIS, which won Designer in Lab 2023.",
-    "Alongside my studies I work as graphic design support at Fraunhofer IAPT and take on freelance design projects. In 2026 I spent a semester at Hongik University in South Korea. In September I supported the course Generative Objects at Pforzheim University as an academic assistant, introducing students to clay 3D printing."
+    "What keeps me going are emotional experiences, aesthetics and experimental ways of designing, and the question of how technology can feel less complex and more like a tool you can experience."
+  ],
+  "pieces": [
+    {
+      "title": "Analog photos",
+      "state": "35mm, point and shoot",
+      "text": "Nothing gives me more joy than taking analog pictures and having them developed. The surprise of the final result is always the best part. I only have a very cheap point and shoot. For me it is not the camera that makes a picture, it is the moment and how it feels. I usually shoot Kodak Gold 200. Right now I am trying Lucky C200.",
+      "quirk": "film",
+      "film": [
+        "personal/analog-train-s.webp",
+        "personal/analog-boat-s.webp",
+        "personal/analog-window-s.webp",
+        "personal/analog-palms-s.webp",
+        "personal/analog-roof-s.webp"
+      ],
+      "photos": [
+        {
+          "src": "personal/analog-wedding.webp",
+          "w": 744,
+          "h": 1120,
+          "alt": "A couple in white holding hands in front of white hydrangeas, she wears a short veil and carries a colourful bouquet."
+        },
+        {
+          "src": "personal/analog-train.webp",
+          "w": 1689,
+          "h": 1120,
+          "alt": "A yellow and orange train and a green train on either side of a platform, with a green tiled column in the middle."
+        },
+        {
+          "src": "personal/analog-window.webp",
+          "w": 747,
+          "h": 1120,
+          "alt": "Low sun over a city skyline, seen through a window covered in handwriting."
+        },
+        {
+          "src": "personal/analog-beach.webp",
+          "w": 743,
+          "h": 1120,
+          "alt": "Black and white: a woman crouches on a wide beach and picks something up, misty hills behind her."
+        },
+        {
+          "src": "personal/analog-boat.webp",
+          "w": 756,
+          "h": 1120,
+          "alt": "A small covered boat on calm turquoise water under a high bank of clouds."
+        },
+        {
+          "src": "personal/analog-party.webp",
+          "w": 743,
+          "h": 1120,
+          "alt": "Black and white: people in dotted party hats at night, one of them holds a birthday balloon."
+        },
+        {
+          "src": "personal/analog-street.webp",
+          "w": 747,
+          "h": 1120,
+          "alt": "A cyclist rides towards low sunlight in a street lined with parked cars."
+        },
+        {
+          "src": "personal/analog-palms.webp",
+          "w": 756,
+          "h": 1120,
+          "alt": "Dusk in pink and blue between dark leaves, a street lamp and white houses."
+        },
+        {
+          "src": "personal/analog-roof.webp",
+          "w": 756,
+          "h": 1120,
+          "alt": "A white house against a blue sky, two cacti in pots on the wall."
+        }
+      ]
+    },
+    {
+      "title": "Coffee",
+      "state": "Essential",
+      "text": "I am coffee obsessed. And spoiled. Good beans are simply essential for my survival.",
+      "quirk": "fill",
+      "video": {
+        "src": "personal/coffee-cup.mp4",
+        "poster": "personal/coffee-cup-s.webp",
+        "tone": "dark"
+      },
+      "photos": [
+        {
+          "src": "personal/coffee-cup.webp",
+          "w": 875,
+          "h": 1120,
+          "alt": "A cup of coffee with latte art, close up, on a wooden block."
+        }
+      ]
+    },
+    {
+      "title": "Drawing",
+      "state": "Sketchbooks",
+      "text": "Drawing helps me make ideas visible quickly in my projects, and it simply brings me joy. Here are a few pages from my sketchbooks.",
+      "video": {
+        "src": "personal/drawing-pen-s.mp4",
+        "poster": "personal/drawing-pen-s.webp",
+        "tone": "light"
+      },
+      "photos": [
+        {
+          "src": "personal/drawing-walk.webp",
+          "w": 1280,
+          "h": 720,
+          "alt": "Feli laughs and draws in a sketchbook on a pier by the sea.",
+          "video": "personal/drawing-walk.mp4"
+        },
+        {
+          "src": "personal/drawing-city.webp",
+          "w": 813,
+          "h": 1200,
+          "alt": "Ink drawing: a towering city on two cliffs, joined by a bridge above a river with a small boat."
+        },
+        {
+          "src": "personal/drawing-red.webp",
+          "w": 898,
+          "h": 1200,
+          "alt": "Red crayon drawing of flowing shapes, stars, small hearts and a vase in a window."
+        },
+        {
+          "src": "personal/drawing-pastel.webp",
+          "w": 841,
+          "h": 1200,
+          "alt": "Oil pastel drawing: branching shapes in green, blue and purple on pale yellow."
+        },
+        {
+          "src": "personal/drawing-clouds.webp",
+          "w": 850,
+          "h": 1200,
+          "alt": "Red pencil drawing of a soft looping form between stars, over pale blue shapes."
+        },
+        {
+          "src": "personal/drawing-map.webp",
+          "w": 829,
+          "h": 1200,
+          "alt": "Black marker drawing of wobbly outlines that fit together like stones or fields."
+        },
+        {
+          "src": "personal/drawing-pen.webp",
+          "w": 720,
+          "h": 1280,
+          "alt": "A hand traces a pencil sketch with a fine pen.",
+          "video": "personal/drawing-pen.mp4"
+        }
+      ]
+    },
+    {
+      "title": "Skating",
+      "state": "Skateboarding, figure skating",
+      "text": "I am currently learning skateboarding and figure skating, even though I have no balance at all. Figure skating is my current rabbit hole (ask me anything).",
+      "quirk": "pair",
+      "film": [
+        "personal/skating-board-s.webp",
+        "personal/skating-ice-s.webp"
+      ],
+      "photos": [
+        {
+          "src": "personal/skating-board.webp",
+          "w": 750,
+          "h": 1120,
+          "alt": "A green skateboard in the grass, painted with silver lines and a cat in a cup on a skateboard."
+        },
+        {
+          "src": "personal/skating-me.webp",
+          "w": 750,
+          "h": 1120,
+          "alt": "Feli stands on a pavement in evening sun, one hand on her green skateboard."
+        },
+        {
+          "src": "personal/skating-ice.webp",
+          "w": 685,
+          "h": 1120,
+          "alt": "Feli glides over an ice rink with both arms stretched out, laughing."
+        },
+        {
+          "src": "personal/skating-rink.webp",
+          "w": 576,
+          "h": 1024,
+          "alt": "A large indoor ice rink under a glass dome, with many small skaters.",
+          "video": "personal/skating-rink.mp4"
+        },
+        {
+          "src": "personal/skating-hockey.webp",
+          "w": 1689,
+          "h": 1120,
+          "alt": "Black and white: ice hockey players in a dim hall under rows of small lamps."
+        }
+      ]
+    },
+    {
+      "title": "Music",
+      "state": "Live and on vinyl",
+      "text": "There are few genres I don't listen to. I love the feeling music leaves behind, and the mood, the community and the letting go at concerts and festivals. And I love my turntable. Playing a record feels like listening in 4D.",
+      "quirk": "film",
+      "film": [
+        "personal/music-hands-s.webp",
+        "personal/music-bass-s.webp",
+        "personal/music-fire-s.webp",
+        "personal/music-concert-s.webp",
+        "personal/music-sparks-s.webp"
+      ],
+      "photos": [
+        {
+          "src": "personal/music-hands.webp",
+          "w": 756,
+          "h": 1120,
+          "alt": "Raised hands in a crowd in front of a stage in red light."
+        },
+        {
+          "src": "personal/music-bass.webp",
+          "w": 739,
+          "h": 1120,
+          "alt": "A big screen at an open-air concert shows hands playing a bass guitar."
+        },
+        {
+          "src": "personal/music-fire.webp",
+          "w": 750,
+          "h": 1120,
+          "alt": "Red flares rise from a stage at night, seen over the heads of the crowd."
+        },
+        {
+          "src": "personal/analog-concert.webp",
+          "w": 750,
+          "h": 1120,
+          "alt": "A crowd in motion, blurred, with one raised arm and green light."
+        },
+        {
+          "src": "personal/music-singer.webp",
+          "w": 756,
+          "h": 1120,
+          "alt": "A singer shouts into the microphone in the middle of the crowd at a festival."
+        },
+        {
+          "src": "personal/music-duo.webp",
+          "w": 750,
+          "h": 1120,
+          "alt": "Two performers in the dark under red and white beams of light."
+        },
+        {
+          "src": "personal/music-sparks.webp",
+          "w": 1689,
+          "h": 1120,
+          "alt": "Fountains of sparks on a dark stage, many phones held up in the crowd."
+        }
+      ]
+    },
+    {
+      "title": "The cat",
+      "state": "My tag",
+      "text": "The cat you are pointing with is my tag. I have been drawing it everywhere for years, so if you ever come across one, you know where it comes from. I love cats.",
+      "textTouch": "This cat is my tag. I have been drawing it everywhere for years, so if you ever come across one, you know where it comes from. I love cats.",
+      "tag": true
+    }
   ],
   "cv": {
     "label": "PDF CV upon request"

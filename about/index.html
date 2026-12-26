@@ -21,11 +21,13 @@
   <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/InstrumentSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/site.css?v=0fa9d917">
-  <link rel="stylesheet" href="../assets/css/covers.css?v=0fa9d917">
-  <script type="module" src="../assets/js/nav.js?v=0fa9d917"></script>
-  <script type="module" src="../assets/js/cursor.js?v=0fa9d917"></script>
-  <script type="module" src="../assets/js/about.js?v=0fa9d917"></script>
+  <link rel="stylesheet" href="../assets/css/site.css?v=0bb45444">
+  <link rel="stylesheet" href="../assets/css/covers.css?v=0bb45444">
+  <script type="module" src="../assets/js/nav.js?v=0bb45444"></script>
+  <script type="module" src="../assets/js/cursor.js?v=0bb45444"></script>
+  <script type="module" src="../assets/js/about.js?v=0bb45444"></script>
+  <script type="module" src="../assets/js/portrait.js?v=0bb45444"></script>
+  <script type="module" src="../assets/js/tag.js?v=0bb45444"></script>
 </head>
 <body class="page-about">
   <a class="skip" href="#main">Skip to content</a>
@@ -39,95 +41,106 @@
   </header>
   <main id="main" class="about">
     <h1 class="visually-hidden">About Felicitas Ferch</h1>
-    <figure class="portrait">
-      <img src="../assets/media/about/portrait-1600.webp" srcset="../assets/media/about/portrait-900.webp 900w, ../assets/media/about/portrait-1600.webp 1600w"
-           sizes="(min-width: 900px) 45vw, 100vw" width="1600" height="2400" alt="Portrait of Felicitas Ferch, smiling, with long dark hair and a black turtleneck, standing in a concrete doorway." fetchpriority="high">
-    </figure>
-    <div class="about__text">
-        <p>Hi! I&#x27;m Feli, a designer and researcher working between the analog and the digital. I like to build things people can touch, shape and talk to: a clay 3D printer controlled by hand gestures, an installation in which visitors shape objects by touching water, a system for conversing with an AI by lifting stones. What keeps me going are emotional experiences, aesthetics and experimental ways of designing, and the question of how technology can feel less complex and more like a tool you can experience.</p>
+    <div class="hello">
+      <p class="hello__line">I like to build things people can touch, shape and communicate with.</p>
+      <figure class="portrait">
+        <div class="portrait__pieces"><img src="../assets/media/about/portrait-wide.webp" width="1442" height="1680" alt="Felicitas Ferch, smiling, with long dark hair and a black turtleneck, in front of a concrete wall." fetchpriority="high"></div>
+        <figcaption>Pick a piece</figcaption>
+      </figure>
+      <div class="hello__text">
+        <p>Hi! I&#x27;m Feli, a designer and researcher working between the analog and the digital.</p>
         <p>Touch is the first sense we have, before we perceive anything else. I want it to stay part of how we use technology, and I&#x27;m interested in how translating the digital into the physical can enrich the tools we use.</p>
-        <p>I studied Communication Design in Würzburg and am now finishing my M.A. in Design &amp; Future Making at Pforzheim University. I learn best by making and by working with people from other disciplines, which is how research became part of my work: first at a design research center in Würzburg, then on Human AI with Fraunhofer IIS, which won Designer in Lab 2023.</p>
-        <p>Alongside my studies I work as graphic design support at Fraunhofer IAPT and take on freelance design projects. In 2026 I spent a semester at Hongik University in South Korea. In September I supported the course Generative Objects at Pforzheim University as an academic assistant, introducing students to clay 3D printing.</p>
-      <p class="about__cv"><a class="cv-request" href="#contact" data-user="feliferch" data-domain="gmail.com">PDF CV upon request</a></p>
+        <p>What keeps me going are emotional experiences, aesthetics and experimental ways of designing, and the question of how technology can feel less complex and more like a tool you can experience.</p>
+      </div>
     </div>
     <div class="cv">
-      <section class="cv__block">
-        <h2>Experience</h2>
+      <details>
+        <summary><h2>Experience</h2><span aria-hidden="true">06</span></summary>
         <ul>
-          <li><span class="cv__meta">since 2018</span><span class="cv__lead">Freelance designer</span><span class="cv__text">graphic design, corporate identity development, animation, social media for clients, mainly small brands and Fraunhofer</span></li>
-          <li><span class="cv__meta">September 2026</span><span class="cv__lead">Academic assistant, Pforzheim University</span><span class="cv__text">course Generative Objects, clay 3D printing</span></li>
-          <li><span class="cv__meta">since May 2024</span><span class="cv__lead">Working student, Fraunhofer IAPT</span><span class="cv__text">graphic design and communication (editing, mostly in English, social media, posters, flyers, animation, trade fair support)</span></li>
-          <li><span class="cv__meta">September 2022 – May 2025</span><span class="cv__lead">Freelance researcher and designer, Fraunhofer IIS, Human Centered Innovations</span><span class="cv__text">research project Human AI, winner of Designer in Lab 2023; animations for the KIBA study on AI in medical contexts; jury member of Designer in Lab 2025</span></li>
-          <li><span class="cv__meta">March 2022 – September 2023</span><span class="cv__lead">Full-time intern, then working student, Steinbeis Research Center Design and Systems, Würzburg</span><span class="cv__text">concept, UI/UX design and development; projects for Mercedes-Benz (under NDA) and Koenig &amp; Bauer (website and marketing concepts for the app Smill)</span></li>
-          <li><span class="cv__meta">October 2017 – October 2018</span><span class="cv__lead">Year abroad in New Zealand</span><span class="cv__text">alongside freelance graphic design work</span></li>
+          <li><span class="cv__meta">since 2018</span><span><span class="cv__lead">Freelance designer</span> <span class="cv__text">graphic design, corporate identity development, animation, social media for clients, mainly small brands and Fraunhofer</span></span></li>
+          <li><span class="cv__meta">September 2026</span><span><span class="cv__lead">Academic assistant, Pforzheim University</span> <span class="cv__text">course Generative Objects, clay 3D printing</span></span></li>
+          <li><span class="cv__meta">since May 2024</span><span><span class="cv__lead">Working student, Fraunhofer IAPT</span> <span class="cv__text">graphic design and communication (editing, mostly in English, social media, posters, flyers, animation, trade fair support)</span></span></li>
+          <li><span class="cv__meta">September 2022 – May 2025</span><span><span class="cv__lead">Freelance researcher and designer, Fraunhofer IIS, Human Centered Innovations</span> <span class="cv__text">research project Human AI, winner of Designer in Lab 2023; animations for the KIBA study on AI in medical contexts; jury member of Designer in Lab 2025</span></span></li>
+          <li><span class="cv__meta">March 2022 – September 2023</span><span><span class="cv__lead">Full-time intern, then working student, Steinbeis Research Center Design and Systems, Würzburg</span> <span class="cv__text">concept, UI/UX design and development; projects for Mercedes-Benz (under NDA) and Koenig &amp; Bauer (website and marketing concepts for the app Smill)</span></span></li>
+          <li><span class="cv__meta">October 2017 – October 2018</span><span><span class="cv__lead">Year abroad in New Zealand</span> <span class="cv__text">alongside freelance graphic design work</span></span></li>
         </ul>
-      </section>
-      <section class="cv__block">
-        <h2>Education</h2>
+      </details>
+      <details>
+        <summary><h2>Education</h2><span aria-hidden="true">03</span></summary>
         <ul>
-          <li><span class="cv__meta">since winter semester 2024/25</span><span class="cv__lead">M.A. Design &amp; Future Making, Pforzheim University</span><span class="cv__text">thesis (in progress): a gesture language between human, machine and material for designing during the printing process</span></li>
-          <li><span class="cv__meta">March – July 2026</span><span class="cv__lead">Exchange semester, Hongik University, South Korea</span><span class="cv__text">Human Robot Interaction; Augmented Reality and 3D Animation</span></li>
-          <li><span class="cv__meta">2019 – 2024</span><span class="cv__lead">B.A. Communication Design, Technical University of Applied Sciences Würzburg-Schweinfurt</span><span class="cv__text">final grade 1.3 (German scale, 1.0 = best)</span></li>
+          <li><span class="cv__meta">since winter semester 2024/25</span><span><span class="cv__lead">M.A. Design &amp; Future Making, Pforzheim University</span> <span class="cv__text">thesis (in progress): a gesture language between human, machine and material for designing during the printing process</span></span></li>
+          <li><span class="cv__meta">March – July 2026</span><span><span class="cv__lead">Exchange semester, Hongik University, South Korea</span> <span class="cv__text">Human Robot Interaction; Augmented Reality and 3D Animation</span></span></li>
+          <li><span class="cv__meta">2019 – 2024</span><span><span class="cv__lead">B.A. Communication Design, Technical University of Applied Sciences Würzburg-Schweinfurt</span> <span class="cv__text">final grade 1.3 (German scale, 1.0 = best)</span></span></li>
         </ul>
-      </section>
-      <section class="cv__block">
-        <h2>Skills</h2>
+      </details>
+      <details>
+        <summary><h2>Skills</h2><span aria-hidden="true">05</span></summary>
         <ul>
-          <li class="cv__li--label"><span class="cv__lead">Design</span><span class="cv__text">interaction design, installations and exhibitions, UI/UX, graphic and editorial design, typography, web design, photography, film post-production, Figma, Adobe Creative Cloud</span></li>
-          <li class="cv__li--label"><span class="cv__lead">Physical computing &amp; real time</span><span class="cv__text">Arduino, Raspberry Pi (Pico), TouchDesigner, Python, Processing, hand tracking (MediaPipe, Leap Motion), sensors, motors</span></li>
-          <li class="cv__li--label"><span class="cv__lead">Fabrication &amp; craft</span><span class="cv__text">clay 3D printing (Lutum 4.6), G-code, laser cutting, FDM printing, screen printing, ceramics, glass shaping, basic woodworking</span></li>
-          <li class="cv__li--label"><span class="cv__lead">Software &amp; web</span><span class="cv__text">Python, JavaScript, Next.js, Three.js, GLSL, Flask, HTML/CSS, Webflow, OpenAI API</span></li>
-          <li class="cv__li--label"><span class="cv__lead">XR &amp; 3D</span><span class="cv__text">Unity (C#), AR Foundation, ARKit, Vuforia, Blender, Rhino, Clo3D, Cinema 4D, Unreal Engine</span></li>
+          <li><span class="cv__meta">Design</span><span><span class="cv__text">interaction design, installations and exhibitions, UI/UX, graphic and editorial design, typography, web design, photography, film post-production, Figma, Adobe Creative Cloud</span></span></li>
+          <li><span class="cv__meta">Physical computing &amp; real time</span><span><span class="cv__text">Arduino, Raspberry Pi (Pico), TouchDesigner, Python, Processing, hand tracking (MediaPipe, Leap Motion), sensors, motors</span></span></li>
+          <li><span class="cv__meta">Fabrication &amp; craft</span><span><span class="cv__text">clay 3D printing (Lutum 4.6), G-code, laser cutting, FDM printing, screen printing, ceramics, glass shaping, basic woodworking</span></span></li>
+          <li><span class="cv__meta">Software &amp; web</span><span><span class="cv__text">Python, JavaScript, Next.js, Three.js, GLSL, Flask, HTML/CSS, Webflow, OpenAI API</span></span></li>
+          <li><span class="cv__meta">XR &amp; 3D</span><span><span class="cv__text">Unity (C#), AR Foundation, ARKit, Vuforia, Blender, Rhino, Clo3D, Cinema 4D, Unreal Engine</span></span></li>
         </ul>
-      </section>
-      <section class="cv__block">
-        <h2>Languages</h2>
+      </details>
+      <details>
+        <summary><h2>Languages</h2><span aria-hidden="true">04</span></summary>
         <ul>
-          <li class="cv__li--label"><span class="cv__lead">English</span><span class="cv__text">fluent</span></li>
-          <li class="cv__li--label"><span class="cv__lead">German</span><span class="cv__text">native</span></li>
-          <li class="cv__li--label"><span class="cv__lead">Italian</span><span class="cv__text">B1</span></li>
-          <li class="cv__li--label"><span class="cv__lead">Korean</span><span class="cv__text">beginner</span></li>
+          <li><span class="cv__meta">English</span><span><span class="cv__text">fluent</span></span></li>
+          <li><span class="cv__meta">German</span><span><span class="cv__text">native</span></span></li>
+          <li><span class="cv__meta">Italian</span><span><span class="cv__text">B1</span></span></li>
+          <li><span class="cv__meta">Korean</span><span><span class="cv__text">beginner</span></span></li>
         </ul>
-      </section>
-      <section class="cv__block">
-        <h2>Publications &amp; exhibitions</h2>
+      </details>
+      <details>
+        <summary><h2>Publications &amp; exhibitions</h2><span aria-hidden="true">12</span></summary>
         <ul>
-          <li><span class="cv__meta">January 2027</span><span class="cv__lead">Publication of equal matter (with Katharina Wittemann), ACM TEI 2027</span><span class="cv__text">accepted November 2026; presentation in Lisbon, Portugal</span></li>
-          <li><span class="cv__meta">October 2026</span><span class="cv__lead">Dutch Design Week, Eindhoven</span><span class="cv__text">project presented: equal matter</span></li>
-          <li><span class="cv__meta">April – July 2026</span><span class="cv__lead">Relations: Mirror Machines 3, accompanying exhibition at MADLAB for the A.K.T; exhibition “In der Heimat zu Gast”, Pforzheim</span><span class="cv__text">project presented: Symbiotic Machine</span></li>
-          <li><span class="cv__meta">April 2026</span><span class="cv__lead">Milan Design Week, Salone del Mobile</span><span class="cv__text">project presented: equal matter</span></li>
-          <li><span class="cv__meta">January – February 2026</span><span class="cv__lead">Relations: Mirror Machines 3, Kunstverein Heilbronn</span><span class="cv__text">project presented: Symbiotic Machine</span></li>
-          <li><span class="cv__meta">October – December 2025</span><span class="cv__lead">Future Narratives, A.K.T;, Pforzheim</span><span class="cv__text">project presented: From Gesture to Object</span></li>
-          <li><span class="cv__meta">October 2025</span><span class="cv__lead">Dutch Design Week, Eindhoven</span><span class="cv__text">project presented: From Gesture to Object</span></li>
-          <li><span class="cv__meta">September 2025</span><span class="cv__lead">Ars Electronica Festival, Linz</span><span class="cv__text">project presented: From Gesture to Object</span></li>
-          <li><span class="cv__meta">May 2025</span><span class="cv__lead">Munich Creative Business Week, Science Lab at Deutsches Museum</span><span class="cv__text">project presented: Human AI, including talks and guided tours</span></li>
-          <li><span class="cv__meta">2025, 2026</span><span class="cv__lead">Werkschau Pforzheim University</span><span class="cv__text">projects presented: equal matter, From Gesture to Object, Symbiotic Machine, Flüchtige Formen</span></li>
-          <li><span class="cv__meta">November 2024</span><span class="cv__lead">Innovative Citizen Festival, Dortmund</span><span class="cv__text">project presented: Human AI, including workshop and talk</span></li>
-          <li><span class="cv__meta">June 2024</span><span class="cv__lead">Festival der Zukunft, Deutsches Museum, Munich</span><span class="cv__text">project presented: Human AI, including three guided tours and a panel talk on AI and the museum of the future</span></li>
+          <li><span class="cv__meta">January 2027</span><span><span class="cv__lead">Publication of equal matter (with Katharina Wittemann), ACM TEI 2027</span> <span class="cv__text">accepted November 2026; presentation in Lisbon, Portugal</span></span></li>
+          <li><span class="cv__meta">October 2026</span><span><span class="cv__lead">Dutch Design Week, Eindhoven</span> <span class="cv__text">project presented: equal matter</span></span></li>
+          <li><span class="cv__meta">April – July 2026</span><span><span class="cv__lead">Relations: Mirror Machines 3, accompanying exhibition at MADLAB for the A.K.T; exhibition “In der Heimat zu Gast”, Pforzheim</span> <span class="cv__text">project presented: Symbiotic Machine</span></span></li>
+          <li><span class="cv__meta">April 2026</span><span><span class="cv__lead">Milan Design Week, Salone del Mobile</span> <span class="cv__text">project presented: equal matter</span></span></li>
+          <li><span class="cv__meta">January – February 2026</span><span><span class="cv__lead">Relations: Mirror Machines 3, Kunstverein Heilbronn</span> <span class="cv__text">project presented: Symbiotic Machine</span></span></li>
+          <li><span class="cv__meta">October – December 2025</span><span><span class="cv__lead">Future Narratives, A.K.T;, Pforzheim</span> <span class="cv__text">project presented: From Gesture to Object</span></span></li>
+          <li><span class="cv__meta">October 2025</span><span><span class="cv__lead">Dutch Design Week, Eindhoven</span> <span class="cv__text">project presented: From Gesture to Object</span></span></li>
+          <li><span class="cv__meta">September 2025</span><span><span class="cv__lead">Ars Electronica Festival, Linz</span> <span class="cv__text">project presented: From Gesture to Object</span></span></li>
+          <li><span class="cv__meta">May 2025</span><span><span class="cv__lead">Munich Creative Business Week, Science Lab at Deutsches Museum</span> <span class="cv__text">project presented: Human AI, including talks and guided tours</span></span></li>
+          <li><span class="cv__meta">2025, 2026</span><span><span class="cv__lead">Werkschau Pforzheim University</span> <span class="cv__text">projects presented: equal matter, From Gesture to Object, Symbiotic Machine, Flüchtige Formen</span></span></li>
+          <li><span class="cv__meta">November 2024</span><span><span class="cv__lead">Innovative Citizen Festival, Dortmund</span> <span class="cv__text">project presented: Human AI, including workshop and talk</span></span></li>
+          <li><span class="cv__meta">June 2024</span><span><span class="cv__lead">Festival der Zukunft, Deutsches Museum, Munich</span> <span class="cv__text">project presented: Human AI, including three guided tours and a panel talk on AI and the museum of the future</span></span></li>
         </ul>
-      </section>
-      <section class="cv__block">
-        <h2>Other activities</h2>
+      </details>
+      <details>
+        <summary><h2>Other activities</h2><span aria-hidden="true">06</span></summary>
         <ul>
-          <li><span class="cv__meta">September 2026</span><span class="cv__lead">Clay 3D printing, course Generative Objects, Pforzheim University</span><span class="cv__text">taught as academic assistant</span></li>
-          <li><span class="cv__meta">December 2025</span><span class="cv__lead">Ceramics workshop on hand-building techniques for ten participants at bg_raum</span></li>
-          <li><span class="cv__meta">October – November 2025</span><span class="cv__lead">TouchDesigner workshop, taught with Jannis Schmidl</span><span class="cv__text">two-day workshop, followed by an exhibition event</span></li>
-          <li><span class="cv__meta">March 2025</span><span class="cv__lead">Jury member, Designer in Lab 2025 (Fraunhofer network, Berlin)</span></li>
-          <li><span class="cv__meta">June 2024</span><span class="cv__lead">Panel speaker, Festival der Zukunft, Deutsches Museum, Munich</span><span class="cv__text">panel on AI and the museum of the future</span></li>
-          <li><span class="cv__meta">2020 – 2022</span><span class="cv__lead">Head team, student magazine Luv &amp; Lee, Würzburg</span><span class="cv__text">art direction and print production, three issues</span></li>
+          <li><span class="cv__meta">September 2026</span><span><span class="cv__lead">Clay 3D printing, course Generative Objects, Pforzheim University</span> <span class="cv__text">taught as academic assistant</span></span></li>
+          <li><span class="cv__meta">December 2025</span><span><span class="cv__lead">Ceramics workshop on hand-building techniques for ten participants at bg_raum</span> </span></li>
+          <li><span class="cv__meta">October – November 2025</span><span><span class="cv__lead">TouchDesigner workshop, taught with Jannis Schmidl</span> <span class="cv__text">two-day workshop, followed by an exhibition event</span></span></li>
+          <li><span class="cv__meta">March 2025</span><span><span class="cv__lead">Jury member, Designer in Lab 2025 (Fraunhofer network, Berlin)</span> </span></li>
+          <li><span class="cv__meta">June 2024</span><span><span class="cv__lead">Panel speaker, Festival der Zukunft, Deutsches Museum, Munich</span> <span class="cv__text">panel on AI and the museum of the future</span></span></li>
+          <li><span class="cv__meta">2020 – 2022</span><span><span class="cv__lead">Head team, student magazine Luv &amp; Lee, Würzburg</span> <span class="cv__text">art direction and print production, three issues</span></span></li>
         </ul>
-      </section>
+      </details>
+      <p><a class="cv-request" href="#contact" data-user="feliferch" data-domain="gmail.com">PDF CV upon request</a></p>
     </div>
     <section class="contact" id="contact" aria-labelledby="contact-title">
+      <span class="contact__ground" aria-hidden="true"></span>
       <h2 class="contact__label" id="contact-title">Contact</h2>
       <p class="contact__text">I&#x27;m always happy to exchange ideas, so feel free to write me an email.</p>
       <a class="mail" href="#contact" data-user="feliferch" data-domain="gmail.com">feliferch [at] gmail.com</a>
       <ul class="contact__links"><li><a href="https://www.instagram.com/felifrh/" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/in/felicitas-ferch-9a5586309/" rel="noopener">LinkedIn</a></li></ul>
+      <div class="lane"><button type="button" class="skater" aria-pressed="false" aria-label="My tag, a cat in a cup, skates past. Press to stop or start it."><img src="../assets/tag/tag.svg" width="870" height="748" alt=""></button></div>
     <footer class="footer">
       <span>© Felicitas Ferch</span>
       <a href="../legal/">Legal</a>
     </footer>
     </section>
   </main>
+  <div class="glimpse" role="dialog" aria-modal="true" aria-labelledby="glimpse-title" hidden>
+    <div class="glimpse__inner">
+      <div><p class="glimpse__state"></p><h2 id="glimpse-title"></h2><p class="glimpse__text"></p><p class="glimpse__count" hidden></p><button type="button">Close</button></div>
+      <div class="glimpse__media" role="group" aria-label="Pictures" tabindex="0" hidden></div><div class="glimpse__tag" hidden><button type="button" class="tag" aria-label="My tag: a cat in a cup on a skateboard. Press to let it roll."><img src="../assets/tag/tag.svg" width="870" height="748" alt=""></button></div>
+    </div>
+  </div>
+<script type="application/json" id="pieces">[{"title": "Analog photos", "state": "35mm, point and shoot", "text": "Nothing gives me more joy than taking analog pictures and having them developed. The surprise of the final result is always the best part. I only have a very cheap point and shoot. For me it is not the camera that makes a picture, it is the moment and how it feels. I usually shoot Kodak Gold 200. Right now I am trying Lucky C200.", "quirk": "film", "film": ["../assets/media/personal/analog-train-s.webp", "../assets/media/personal/analog-boat-s.webp", "../assets/media/personal/analog-window-s.webp", "../assets/media/personal/analog-palms-s.webp", "../assets/media/personal/analog-roof-s.webp"], "photos": [{"src": "../assets/media/personal/analog-wedding.webp", "w": 744, "h": 1120, "alt": "A couple in white holding hands in front of white hydrangeas, she wears a short veil and carries a colourful bouquet."}, {"src": "../assets/media/personal/analog-train.webp", "w": 1689, "h": 1120, "alt": "A yellow and orange train and a green train on either side of a platform, with a green tiled column in the middle."}, {"src": "../assets/media/personal/analog-window.webp", "w": 747, "h": 1120, "alt": "Low sun over a city skyline, seen through a window covered in handwriting."}, {"src": "../assets/media/personal/analog-beach.webp", "w": 743, "h": 1120, "alt": "Black and white: a woman crouches on a wide beach and picks something up, misty hills behind her."}, {"src": "../assets/media/personal/analog-boat.webp", "w": 756, "h": 1120, "alt": "A small covered boat on calm turquoise water under a high bank of clouds."}, {"src": "../assets/media/personal/analog-party.webp", "w": 743, "h": 1120, "alt": "Black and white: people in dotted party hats at night, one of them holds a birthday balloon."}, {"src": "../assets/media/personal/analog-street.webp", "w": 747, "h": 1120, "alt": "A cyclist rides towards low sunlight in a street lined with parked cars."}, {"src": "../assets/media/personal/analog-palms.webp", "w": 756, "h": 1120, "alt": "Dusk in pink and blue between dark leaves, a street lamp and white houses."}, {"src": "../assets/media/personal/analog-roof.webp", "w": 756, "h": 1120, "alt": "A white house against a blue sky, two cacti in pots on the wall."}]}, {"title": "Coffee", "state": "Essential", "text": "I am coffee obsessed. And spoiled. Good beans are simply essential for my survival.", "quirk": "fill", "video": {"src": "../assets/media/personal/coffee-cup.mp4", "poster": "../assets/media/personal/coffee-cup-s.webp", "tone": "dark"}, "photos": [{"src": "../assets/media/personal/coffee-cup.webp", "w": 875, "h": 1120, "alt": "A cup of coffee with latte art, close up, on a wooden block."}]}, {"title": "Drawing", "state": "Sketchbooks", "text": "Drawing helps me make ideas visible quickly in my projects, and it simply brings me joy. Here are a few pages from my sketchbooks.", "video": {"src": "../assets/media/personal/drawing-pen-s.mp4", "poster": "../assets/media/personal/drawing-pen-s.webp", "tone": "light"}, "photos": [{"src": "../assets/media/personal/drawing-walk.webp", "w": 1280, "h": 720, "alt": "Feli laughs and draws in a sketchbook on a pier by the sea.", "video": "../assets/media/personal/drawing-walk.mp4"}, {"src": "../assets/media/personal/drawing-city.webp", "w": 813, "h": 1200, "alt": "Ink drawing: a towering city on two cliffs, joined by a bridge above a river with a small boat."}, {"src": "../assets/media/personal/drawing-red.webp", "w": 898, "h": 1200, "alt": "Red crayon drawing of flowing shapes, stars, small hearts and a vase in a window."}, {"src": "../assets/media/personal/drawing-pastel.webp", "w": 841, "h": 1200, "alt": "Oil pastel drawing: branching shapes in green, blue and purple on pale yellow."}, {"src": "../assets/media/personal/drawing-clouds.webp", "w": 850, "h": 1200, "alt": "Red pencil drawing of a soft looping form between stars, over pale blue shapes."}, {"src": "../assets/media/personal/drawing-map.webp", "w": 829, "h": 1200, "alt": "Black marker drawing of wobbly outlines that fit together like stones or fields."}, {"src": "../assets/media/personal/drawing-pen.webp", "w": 720, "h": 1280, "alt": "A hand traces a pencil sketch with a fine pen.", "video": "../assets/media/personal/drawing-pen.mp4"}]}, {"title": "Skating", "state": "Skateboarding, figure skating", "text": "I am currently learning skateboarding and figure skating, even though I have no balance at all. Figure skating is my current rabbit hole (ask me anything).", "quirk": "pair", "film": ["../assets/media/personal/skating-board-s.webp", "../assets/media/personal/skating-ice-s.webp"], "photos": [{"src": "../assets/media/personal/skating-board.webp", "w": 750, "h": 1120, "alt": "A green skateboard in the grass, painted with silver lines and a cat in a cup on a skateboard."}, {"src": "../assets/media/personal/skating-me.webp", "w": 750, "h": 1120, "alt": "Feli stands on a pavement in evening sun, one hand on her green skateboard."}, {"src": "../assets/media/personal/skating-ice.webp", "w": 685, "h": 1120, "alt": "Feli glides over an ice rink with both arms stretched out, laughing."}, {"src": "../assets/media/personal/skating-rink.webp", "w": 576, "h": 1024, "alt": "A large indoor ice rink under a glass dome, with many small skaters.", "video": "../assets/media/personal/skating-rink.mp4"}, {"src": "../assets/media/personal/skating-hockey.webp", "w": 1689, "h": 1120, "alt": "Black and white: ice hockey players in a dim hall under rows of small lamps."}]}, {"title": "Music", "state": "Live and on vinyl", "text": "There are few genres I don't listen to. I love the feeling music leaves behind, and the mood, the community and the letting go at concerts and festivals. And I love my turntable. Playing a record feels like listening in 4D.", "quirk": "film", "film": ["../assets/media/personal/music-hands-s.webp", "../assets/media/personal/music-bass-s.webp", "../assets/media/personal/music-fire-s.webp", "../assets/media/personal/music-concert-s.webp", "../assets/media/personal/music-sparks-s.webp"], "photos": [{"src": "../assets/media/personal/music-hands.webp", "w": 756, "h": 1120, "alt": "Raised hands in a crowd in front of a stage in red light."}, {"src": "../assets/media/personal/music-bass.webp", "w": 739, "h": 1120, "alt": "A big screen at an open-air concert shows hands playing a bass guitar."}, {"src": "../assets/media/personal/music-fire.webp", "w": 750, "h": 1120, "alt": "Red flares rise from a stage at night, seen over the heads of the crowd."}, {"src": "../assets/media/personal/analog-concert.webp", "w": 750, "h": 1120, "alt": "A crowd in motion, blurred, with one raised arm and green light."}, {"src": "../assets/media/personal/music-singer.webp", "w": 756, "h": 1120, "alt": "A singer shouts into the microphone in the middle of the crowd at a festival."}, {"src": "../assets/media/personal/music-duo.webp", "w": 750, "h": 1120, "alt": "Two performers in the dark under red and white beams of light."}, {"src": "../assets/media/personal/music-sparks.webp", "w": 1689, "h": 1120, "alt": "Fountains of sparks on a dark stage, many phones held up in the crowd."}]}, {"title": "The cat", "state": "My tag", "text": "The cat you are pointing with is my tag. I have been drawing it everywhere for years, so if you ever come across one, you know where it comes from. I love cats.", "textTouch": "This cat is my tag. I have been drawing it everywhere for years, so if you ever come across one, you know where it comes from. I love cats.", "tag": true}]</script>
 </body>
 </html>

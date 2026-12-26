@@ -6,9 +6,14 @@
 // Richtung weiter, in die zuletzt gescrollt wurde. Die Seite selbst scrollt dabei nicht; Mausrad,
 // Wischen und Pfeiltasten bewegen nur den Bogen. Die Links bleiben mit der Tab-Taste erreichbar.
 //
+// Projekte in Arbeit (content/progress.json) laufen als weiche Blasen auf einer eigenen, weiteren Umlaufbahn mit.
+// Fertige Projekte haben harte Kanten, unfertige einen Umriss, der noch in Bewegung ist. Ein Klick öffnet den
+// Einblick (glimpse.js).
+//
 // Bei reduzierter Bewegung tut dieses Skript nichts: Dann bleibt die Startseite die schlichte Liste.
 
 import { tilt } from "./pointer.js";   // Mausposition, -1 bis 1
+import { contour, toPath, openGlimpse, glimpse, mouse } from "./glimpse.js";
 
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const stage = document.querySelector(".home__stage");
@@ -19,6 +24,8 @@ if (stage && !calm) {
   const links = tiles.map((tile) => tile.querySelector("a"));
   const label = stage.querySelector(".home__label");   // Handy: Titel des vorderen Bildes, bleibt immer sichtbar
   const count = tiles.length;
+  const bubbles = [...stage.querySelectorAll(".sat")];  // Projekte in Arbeit
+  const progress = JSON.parse(document.getElementById("progress").textContent);
 
   // ---------- Stellschrauben ----------
   const SPACING = 0.86;    // Abstand zweier Bilder auf dem Bogen, als Anteil der Bildgröße (unter 1 = überlappt)
@@ -49,6 +56,8 @@ if (stage && !calm) {
   let snapping = false;    // nach einer Eingabe: das nächste Projekt rastet ein
   let holdUntil = 0;       // bis dahin steht ein eingerastetes Projekt still
   let last = performance.now();
+  let flow = 0;            // wie schnell sich das Rad gerade dreht (0 bis 1): je schneller, desto flüssiger die Blasen
+  let previous = null;     // Stellung des Rads im vorigen Bild
   const placed = tiles.map(() => ({ scale: 1, turn: 0 }));   // aktuelle Größe und Drehung jedes Bildes
   const hover = tiles.map(() => ({ on: false, amount: 0 }));  // Maus über dem Bild: es wächst leicht
   let leanX = 0, leanY = 0;                                   // geglättete Neigung
@@ -79,7 +88,7 @@ if (stage && !calm) {
         }
       }
     }
-    if (!paused && !leaving && now >= holdUntil) {
+    if (!paused && !leaving && !glimpse.open && now >= holdUntil) {
       speed += (direction * DRIFT - speed) * 0.04;          // Schwung klingt ab, das Treiben bleibt
       target += speed * seconds;
     } else if (snapping) {
@@ -125,6 +134,36 @@ if (stage && !calm) {
       tile.style.setProperty("--label", far < 1.6 ? 1 : 0);          // Titel nur bei den mittleren Bildern
     });
 
+    // ---------- Projekte in Arbeit ----------
+    // Eine eigene, weitere Umlaufbahn um denselben Mittelpunkt. Sie hängt an derselben Stellung wie das Rad,
+    // läuft aber langsamer: gleiche Bewegung, andere Tiefe.
+    flow += (Math.min(1, Math.abs(position - (previous ?? position)) * 30) - flow) * 0.08; previous = position;
+    const t = now / 1000, gap = vertical ? window.innerHeight * 0.62 : window.innerWidth * 0.56;
+    bubbles.forEach((sat, j) => {
+      const n = bubbles.length, size = sat.offsetWidth;
+      const slot = ((((j + 0.35 - position * 0.42) % n) + n * 1.5) % n) - n / 2;
+      const lift = vertical ? window.innerWidth * [0.33, 0.27, 0.35][j % 3] : tileSize * [0.375, 0.33, 0.4][j % 3] + 24;
+      const orbit = radius + lift, a = (slot * gap) / orbit;
+      const along = Math.sin(a) * orbit, away = radius - Math.cos(a) * orbit;
+      const bob = Math.sin(t * 0.8 + j * 2) * 7;
+      const x = (vertical ? -away : along) + leanX * -14, y = (vertical ? along : away + 10) + bob + leanY * -10;
+      // nie über die Navigation: am Desktop bleibt die Blase darunter, auf dem Handy blendet sie vorher aus
+      const top = window.innerHeight / 2 + y - size * 0.44, low = vertical ? y : y + Math.max(0, 62 - top);
+      sat.style.opacity = vertical ? Math.max(0, Math.min(1, (top - 34) / 44)) : 1;
+      sat.style.pointerEvents = Number(sat.style.opacity) < 0.4 ? "none" : "";
+      sat.style.transform = `translate(${x - size / 2}px, ${low - size / 2}px)`;
+      const r = sat.getBoundingClientRect();
+      const near = Math.hypot(mouse.x - r.left - size / 2, mouse.y - r.top - size / 2);
+      const stretch = 1 + flow * 0.22;                                     // beim Drehen zieht er sich in Laufrichtung
+      sat.grow = (sat.grow ?? 1) + ((sat.matches(":hover, :focus-visible") ? 1.22 : 1) - (sat.grow ?? 1)) * 0.12;
+      const s = size * 0.8 * sat.grow;
+      sat.points = contour(vertical ? s : s * stretch, vertical ? s * stretch : s / Math.sqrt(stretch), { n: 2.15, amp: 0.055 + flow * 0.05, t: t * 1.1, seed: j * 1.7,
+        dent: { x: mouse.x - r.left - size / 2, y: mouse.y - r.top - size / 2, force: near < size ? 14 : 0, reach: 46 } });
+      const d = toPath(sat.points, size / 2, size / 2);
+      sat.firstElementChild.style.clipPath = `path("${d}")`;
+      sat.querySelectorAll("path").forEach((p) => p.setAttribute("d", d));
+    });
+
     tiles.forEach((tile, i) => tile.classList.toggle("is-front", i === front));
     if (label.dataset.shown !== String(front)) {
       label.dataset.shown = front;
@@ -141,6 +180,7 @@ if (stage && !calm) {
   // ---------- Eingaben ----------
   // Mausrad: Mitten auf einem Projekt bremst der Magnet, weiter weg läuft es frei.
   window.addEventListener("wheel", (event) => {
+    if (glimpse.open) return;
     const away = Math.abs(target - Math.round(target));                     // 0 = genau in der Mitte, 0.5 = dazwischen
     const grip = STICKY + (1 - STICKY) * Math.min(1, away / REACH);
     nudge((event.deltaY + event.deltaX) * WHEEL * grip);
@@ -149,7 +189,7 @@ if (stage && !calm) {
 
   window.addEventListener("keydown", (event) => {
     const steps = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
-    if (steps) { target = Math.round(target); nudge(steps); speed = 0; lastInput = event.timeStamp; snapping = true; }
+    if (steps && !glimpse.open) { target = Math.round(target); nudge(steps); speed = 0; lastInput = event.timeStamp; snapping = true; }
   });
 
   let touch = null;
@@ -252,6 +292,14 @@ if (stage && !calm) {
   }
   target = position = remembered;
 
+  bubbles.forEach((sat) => {
+    sat.addEventListener("mouseenter", () => (paused = true));
+    sat.addEventListener("mouseleave", () => (paused = false));
+    sat.addEventListener("click", () => {
+      const r = sat.getBoundingClientRect();
+      openGlimpse(progress[sat.dataset.item], sat.points, r.left + r.width / 2, r.top + r.height / 2, sat);
+    });
+  });
   window.addEventListener("resize", measure);
   measure();
   requestAnimationFrame(frame);
