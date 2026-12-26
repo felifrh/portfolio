@@ -13,10 +13,24 @@
     "file": "IMG_7707.jpg",
     "alt": "Three glass greenhouses with herbs on a long table in front of a white wall; above them the Symbiotic Machine logo during the exhibition at the Kunstverein Heilbronn 2026.",
     "focus": [
-      199,
-      1401,
-      4073,
-      5011
+      0,
+      1580,
+      4284,
+      4793
+    ],
+    "hero": {
+      "point": [
+        2142,
+        3190
+      ],
+      "at": 0.28,
+      "zoom": 1.3
+    },
+    "og": [
+      0,
+      1600,
+      4284,
+      3849
     ]
   },
   "facts": {

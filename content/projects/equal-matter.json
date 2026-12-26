@@ -74,11 +74,31 @@
   ],
   "video": null,
   "exhibitions": [
-    "Werkschau Pforzheim, February 2026 (A.K.T; exhibition space)",
-    "Milan Design Week, April 2026",
-    "Dutch Design Week, 17 – 25 October 2026",
-    "Paper accepted at ACM TEI 2027"
+    {
+      "text": "Werkschau Pforzheim",
+      "url": "https://www.hs-pforzheim.de/news_detailansicht/news/werkschau_2025ws",
+      "more": ", February 2026 (A.K.T; exhibition space)"
+    },
+    {
+      "text": "Milan Design Week",
+      "url": "https://milandesignweek.org/e/through-the-looking-glass-isola-through-the-looking-glass-4R9ZRJID/",
+      "more": ", April 2026"
+    },
+    {
+      "text": "Dutch Design Week",
+      "url": "https://ddw.nl/en/programme/archive/2026/somethingbeyond",
+      "more": ", 17 – 25 October 2026"
+    },
+    {
+      "text": "Paper accepted at ACM TEI 2027",
+      "url": "https://tei.acm.org/2027/"
+    }
   ],
-  "links": [],
+  "links": [
+    {
+      "label": "equal matter at something.beyond",
+      "url": "https://something-beyond.de/#p04"
+    }
+  ],
   "consent": "Persons shown may be shown (Feli, 13.11.2026, E12)."
 }

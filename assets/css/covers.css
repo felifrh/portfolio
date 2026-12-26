@@ -14,11 +14,16 @@
   top: clamp(100cqh - var(--h), 50cqh - 0.6856 * var(--h), 0px);
 }
 .cover--symbiotic-machine img {
-  --w: max(100cqw / 0.9043, 100cqh / 0.6320 * 0.7500);   /* Bildbreite: Fokus füllt den Rahmen */
+  --w: max(100cqw / 1.0000, 100cqh / 0.5625 * 0.7500);   /* Bildbreite: Fokus füllt den Rahmen */
   --h: calc(var(--w) / 0.7500);
   width: var(--w);
-  left: clamp(100cqw - var(--w), 50cqw - 0.4986 * var(--w), 0px);   /* Fokus mittig, Bild nie über den Rand */
-  top: clamp(100cqh - var(--h), 50cqh - 0.5613 * var(--h), 0px);
+  left: clamp(100cqw - var(--w), 50cqw - 0.5000 * var(--w), 0px);   /* Fokus mittig, Bild nie über den Rand */
+  top: clamp(100cqh - var(--h), 50cqh - 0.5579 * var(--h), 0px);
+}
+.cover--symbiotic-machine.hero img {   /* cover.hero: das Motiv liegt höher */
+  --w: max(100cqw, 100cqh * 0.9750);
+  left: clamp(100cqw - var(--w), 50cqw - 0.5000 * var(--w), 0px);
+  top: clamp(100cqh - var(--h), 28.0cqh - 0.5585 * var(--h), 0px);
 }
 .cover--from-gesture-to-object img {
   --w: max(100cqw / 0.9812, 100cqh / 0.9543 * 1.3333);   /* Bildbreite: Fokus füllt den Rahmen */
@@ -55,18 +60,23 @@
   left: clamp(100cqw - var(--w), 50cqw - 0.5000 * var(--w), 0px);   /* Fokus mittig, Bild nie über den Rand */
   top: clamp(100cqh - var(--h), 50cqh - 0.6200 * var(--h), 0px);
 }
+.cover--auratic-digitalism.hero img {   /* cover.hero: das Motiv liegt höher */
+  --w: max(100cqw, 100cqh * 1.0000);
+  left: clamp(100cqw - var(--w), 50cqw - 0.3700 * var(--w), 0px);
+  top: clamp(100cqh - var(--h), 40.0cqh - 0.6843 * var(--h), 0px);
+}
 .cover--luv-and-lee img {
-  --w: max(100cqw / 0.9142, 100cqh / 1.0000 * 1.4588);   /* Bildbreite: Fokus füllt den Rahmen */
-  --h: calc(var(--w) / 1.4588);
+  --w: max(100cqw / 0.9121, 100cqh / 1.0000 * 1.4611);   /* Bildbreite: Fokus füllt den Rahmen */
+  --h: calc(var(--w) / 1.4611);
   width: var(--w);
-  left: clamp(100cqw - var(--w), 50cqw - 0.4916 * var(--w), 0px);   /* Fokus mittig, Bild nie über den Rand */
+  left: clamp(100cqw - var(--w), 50cqw - 0.4908 * var(--w), 0px);   /* Fokus mittig, Bild nie über den Rand */
   top: clamp(100cqh - var(--h), 50cqh - 0.5000 * var(--h), 0px);
 }
 .cover--inter img {
-  --w: max(100cqw / 0.9236, 100cqh / 0.9670 * 1.3962);   /* Bildbreite: Fokus füllt den Rahmen */
-  --h: calc(var(--w) / 1.3962);
+  --w: max(100cqw / 0.9343, 100cqh / 1.0000 * 1.4272);   /* Bildbreite: Fokus füllt den Rahmen */
+  --h: calc(var(--w) / 1.4272);
   width: var(--w);
-  left: clamp(100cqw - var(--w), 50cqw - 0.4998 * var(--w), 0px);   /* Fokus mittig, Bild nie über den Rand */
+  left: clamp(100cqw - var(--w), 50cqw - 0.4983 * var(--w), 0px);   /* Fokus mittig, Bild nie über den Rand */
   top: clamp(100cqh - var(--h), 50cqh - 0.5000 * var(--h), 0px);
 }
 .cover--inside-a-server img {

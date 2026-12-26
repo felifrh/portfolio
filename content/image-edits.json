@@ -1,0 +1,54 @@
+{
+  "inter/Bildschirmfoto 2024-04-04 um 00.41.49.png": {
+    "version": "b",
+    "crop": [
+      24,
+      26,
+      2336,
+      1646
+    ]
+  },
+  "luv-and-lee/Pasted image 20261031215616.png": {
+    "version": "b",
+    "crop": [
+      0,
+      0,
+      1730,
+      1184
+    ]
+  },
+  "symbiotic-machine/IMG_7707.jpg": {
+    "version": "b",
+    "gain": [
+      0.985,
+      0.99,
+      1.025
+    ],
+    "black": 10,
+    "white": 230,
+    "gamma": 1.06,
+    "sat": 1.18
+  },
+  "fluechtige-formen/madfm-werkschau-284.jpg": {
+    "version": "b",
+    "gain": [
+      1.05,
+      1.0,
+      0.945
+    ],
+    "black": 6,
+    "white": 184,
+    "gamma": 1.28
+  },
+  "fluechtige-formen/madfm-werkschau-192.jpg": {
+    "version": "b",
+    "gain": [
+      1.03,
+      1.0,
+      0.95
+    ],
+    "black": 6,
+    "white": 172,
+    "gamma": 1.65
+  }
+}

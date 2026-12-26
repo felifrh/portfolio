@@ -63,13 +63,34 @@
         "The project aims to build a deeper understanding of how AI is accepted in society and to give participants and researchers an intuitive way into the topic by making emotional reactions tangible. It also shows the limits of AI and invites people to see it as a tool shaped by human interaction. For privacy, only the ID of each stone is stored; all dialogues are anonymized after analysis.",
         "Together with Jan Scheffel I developed the installation and the web-based dialogue system. My main focus was the physical setup, built with Arduino and click sensors."
       ],
-      "media": []
+      "media": [
+        {
+          "file": "IMG_7893.jpeg",
+          "alt": "The installation without visitors: many stones hang on thin wires from a metal frame, one of them just above the round projection of its digital counterpart on the floor."
+        },
+        {
+          "file": "IMG_7881.jpeg",
+          "alt": "View from the entrance: a violet information panel with the title Human AI, behind it the dark room with the hanging stones and the bright circle on the floor."
+        }
+      ]
     }
   ],
   "exhibitions": [
-    "Festival der Zukunft, Deutsches Museum, Munich, 27 – 30 June 2024: installation, three guided tours, panel on AI and the museum of the future",
-    "Innovative Citizen, Dortmund, 29 – 30 November 2024: installation, talk and workshop",
-    "munich creative business week, Science Communication Lab, Deutsches Museum, 13 – 18 May 2025"
+    {
+      "text": "Festival der Zukunft",
+      "url": "https://www.art-design.fraunhofer.de/de/termine/fraunhofer-auf-dem--festival-der-zukunft--2024.html",
+      "more": ", Deutsches Museum, Munich, 27 – 30 June 2024: installation, three guided tours, panel on AI and the museum of the future"
+    },
+    {
+      "text": "Innovative Citizen",
+      "url": "https://www.umsicht.fraunhofer.de/de/messen-veranstaltungen/2024/innovative-citizen-2024.html",
+      "more": ", Dortmund, 29 – 30 November 2024: installation, talk and workshop"
+    },
+    {
+      "text": "munich creative business week",
+      "url": "https://2025.mcbw.de/en/program/detail/event/16-05/fraunhofer-praesentiert-human-ai-empathische-mensch-ki-interaktion",
+      "more": ", Science Communication Lab, Deutsches Museum, 13 – 18 May 2025"
+    }
   ],
   "links": [
     {

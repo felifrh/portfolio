@@ -17,7 +17,15 @@
       1725,
       3108,
       4056
-    ]
+    ],
+    "hero": {
+      "point": [
+        1150,
+        3190
+      ],
+      "at": 0.4,
+      "zoom": 1.5
+    }
   },
   "facts": {
     "Year": "2022 – 2023",
@@ -42,7 +50,7 @@
     {
       "label": "Four exhibits",
       "text": [
-        "Four exhibits approach this question from different sides. Elemental is a glass sphere that shows natural disasters of fire, water, earth and air, controlled by hand movements over a Leap Motion. Auragram is a smartphone app that works like social media, but turns a photograph into sound instead of showing it. Tactile lets visitors feel music as vibrations in their fingertips. Artive is a VR space in which a painting assembles itself fragment by fragment while a voice tells its background."
+        "Four exhibits approach this question from different sides. **Elemental** is a glass sphere that shows natural disasters of fire, water, earth and air, controlled by hand movements over a Leap Motion. **Auragram** is a smartphone app that works like social media, but turns a photograph into sound instead of showing it. **Tactile** lets visitors feel music as vibrations in their fingertips. **Artive** is a VR space in which a painting assembles itself fragment by fragment while a voice tells its background."
       ],
       "media": [
         {

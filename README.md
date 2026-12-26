@@ -12,6 +12,7 @@ so ausgeliefert, wie sie hier liegen.
 | `content/projects/<slug>.json` | Ein Projekt: Titel, Jahr, Tags, Eckdaten, Cover mit Fokusbereich, Abschnitte, Ausstellungen. |
 | `build.py` | Erzeugt aus den Datendateien alle HTML-Seiten und `assets/css/covers.css`. |
 | `images.py` | Holt die genannten Bilder aus dem Vault, verkleinert sie, entfernt Metadaten. |
+| `content/image-edits.json` | Zuschnitt und Helligkeit einzelner Bilder. Nach einer Änderung `version` hochzählen (b, c, ...). |
 | `videos.py` | Dasselbe für Videos und animierte GIFs: H.264 in MP4, dazu ein Standbild. Braucht ffmpeg. |
 | `assets/css/site.css` | Die ganze Gestaltung. Farben, Schriften, Abstände stehen oben als Variablen. |
 | `assets/css/covers.css` | Erzeugt. Bildausschnitte der Cover. Nicht von Hand ändern. |
@@ -48,8 +49,12 @@ Texte ändern: nur Schritt 3 bis 5.
 
 - `sortKey` (jüngstes Jahr) und `order` bestimmen die Reihenfolge im Index, `homeOrder` die auf Home.
 - `tags`: höchstens zwei, mit den `id`s aus `content/site.json`.
-- `cover.focus`: Bildausschnitt als `[x0, y0, x1, y1]` in Pixeln des Originalbildes.
-- `sections`: 2 bis 4 Abschnitte, je `label`, `text` (Liste von Absätzen) und `media` (Bilder mit `alt`). Die Anordnung ergibt sich von selbst aus Anzahl und Format (`media_rows` in `build.py`): In einer Reihe sind alle Bilder gleich hoch und schließen rechts bündig ab.
+- `cover.focus`: Bildausschnitt als `[x0, y0, x1, y1]` in Pixeln des Bildes (nach einem Zuschnitt aus `image-edits.json`).
+- `cover.hero` (nur wenn nötig): eigener Ausschnitt für das große Bild oben auf der Projektseite. `point` ist der wichtige Punkt im Bild, `at` seine Höhe im Rahmen (0 oben, 1 unten), `zoom` die Vergrößerung am Handy. `cover.og`: eigener Ausschnitt für das Vorschaubild beim Teilen.
+- `exhibitions`: Text, oder `text` (verlinkt), `url` und `more` (Text dahinter).
+- In Texten wird `**so**` geschriebenes fett.
+- Film bei Vimeo: Standbild als `file`, dazu `vimeo` (Nummer) und `title`. Der Player lädt erst nach dem Klick (`vimeo.js`).
+- `sections`: 2 bis 5 Abschnitte, je `label`, `text` (Liste von Absätzen) und `media` (Bilder mit `alt`). Die Anordnung ergibt sich von selbst aus Anzahl und Format (`media_rows` in `build.py`): In einer Reihe sind alle Bilder gleich hoch und schließen rechts bündig ab.
   Ein Video ist ein Medium mit `"type": "video"` und `"mode"`: `"loop"` (stumme Schleife, Ton wird entfernt)
   oder `"controls"` (mit Ton und Bedienelementen, startet nie von selbst).
 - `links`: Liste aus `label` und `url`. Hier stehen auch die Vimeo-Links, solange ein Video nicht als Datei vorliegt.

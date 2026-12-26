@@ -14,6 +14,7 @@ Die erzeugten Dateien werden mit committet, GitHub Pages liefert sie ohne Bausch
 """
 import hashlib
 import json
+import re
 from html import escape as e
 from pathlib import Path
 
@@ -41,6 +42,25 @@ def load_projects():
 
 
 # ---------- Bausteine ----------
+
+def rich(text):
+    """Text für HTML. **So** geschriebene Wörter werden fett, zum Beispiel die Namen der Exponate."""
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", e(text))
+
+
+def listed(item):
+    """Ein Eintrag unter "Exhibitions & presentations": nur Text, oder mit Link:
+    "text" ist verlinkt, "more" steht als einfacher Text dahinter."""
+    if isinstance(item, str):
+        return f"<li>{e(item)}</li>"
+    return f'<li><a href="{e(item["url"])}" rel="noopener">{e(item["text"])}</a>{e(item.get("more", ""))}</li>'
+
+
+def vimeo(slug, item):
+    """Film, der bei Vimeo liegt: zuerst nur ein eigenes Standbild mit Link. Erst beim Klick lädt vimeo.js den
+    Player, vorher geht nichts an Vimeo. Ohne JavaScript öffnet der Link den Film auf vimeo.com."""
+    return (f'<a class="vimeo" href="https://vimeo.com/{item["vimeo"]}" rel="noopener" data-vimeo="{item["vimeo"]}" data-title="{e(item["title"])}">'
+            f'{picture(slug, item, "(min-width: 900px) 55vw, 100vw")}<span class="vimeo__play">Play film (loads from Vimeo)</span></a>')
 
 def picture(slug, item, sizes, lazy=True):
     """<img> mit mehreren Breiten. Breite und Höhe stehen dabei, damit beim Laden nichts springt."""
@@ -84,7 +104,12 @@ def figure(slug, item, share=0.55, solo=False, small=False):
     if solo:
         names.append("solo")
     css = f' class="{" ".join(names)}"' if names else ""
-    content = video(slug, item) if is_video else picture(slug, item, f"(min-width: 900px) {round(share * 100)}vw, 100vw")
+    if "vimeo" in item:
+        content = vimeo(slug, item)
+    elif is_video:
+        content = video(slug, item)
+    else:
+        content = picture(slug, item, f"(min-width: 900px) {round(share * 100)}vw, 100vw")
     return f'<figure{css} style="--ratio:{ratio(slug, item):.4f}">{content}</figure>'
 
 
@@ -118,11 +143,26 @@ def media_rows(slug, items):
     return "".join(html), wide
 
 
+def hero_crop(project):
+    """Eigener Ausschnitt für das große Bild oben auf der Projektseite ("cover.hero"), sonst None.
+    point: Punkt im Bild (Pixel), at: Höhe im Rahmen, auf der er liegt (0 oben, 1 unten),
+    zoom: Vergrößerung in hohen Rahmen (Handy), damit dort Spielraum zum Verschieben bleibt.
+    Je kleiner 'at', desto länger bleibt das Motiv beim Scrollen sichtbar, bevor die nächste Ebene es verdeckt."""
+    spec = project["cover"].get("hero")
+    if not spec:
+        return None
+    info = MEDIA[f"{project['slug']}/{project['cover']['file']}"]
+    x, y = spec["point"]
+    return info["w"] / info["h"], spec["zoom"], x / info["w"], y / info["h"], spec["at"]
+
+
 def cover(project, sizes, lazy=True, extra=""):
     """Cover als Ausschnitt: das volle Bild liegt in einem Rahmen, covers.css schiebt es zurecht.
     'data-ratio' ist das Seitenverhältnis des Fokusbereichs (home.js braucht es für den Klick-Übergang)."""
     x0, y0, x1, y1 = project["cover"]["focus"]
-    return (f'<span class="cover cover--{project["slug"]} {extra}" data-ratio="{(x1 - x0) / (y1 - y0):.4f}">'
+    big = hero_crop(project)
+    data = f' data-hero="{" ".join(f"{v:.4f}" for v in big)}"' if big else ""
+    return (f'<span class="cover cover--{project["slug"]} {extra}" data-ratio="{(x1 - x0) / (y1 - y0):.4f}"{data}>'
             f'{picture(project["slug"], project["cover"], sizes, lazy)}</span>')
 
 
@@ -180,7 +220,7 @@ def asset_version():
     return digest.hexdigest()[:8]
 
 
-def page(root, title, description, body, body_class="", scripts=(), early_script="", head_extra="", path=None, og_image="assets/og/default.jpg", home_href=""):
+def page(root, title, description, body, body_class="", scripts=(), early_script="", head_extra="", path=None, og_image="assets/og/default.jpg", home_href="", frames="'none'"):
     """Das Gerüst jeder Seite. 'root' ist der Weg zurück zur obersten Ebene, z. B. '../../'."""
     v = asset_version()
     script_tags = "\n".join(f'  <script type="module" src="{root}assets/js/{s}?v={v}"></script>'
@@ -204,7 +244,7 @@ def page(root, title, description, body, body_class="", scripts=(), early_script
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(title)}</title>
   <meta name="description" content="{e(description)}">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; frame-src {frames}">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 {share}  <link rel="icon" href="{root}favicon.ico?v={ICON}" sizes="16x16 32x32 48x48">
   <link rel="icon" href="{root}favicon.svg?v={ICON}" type="image/svg+xml" sizes="any">
@@ -249,11 +289,12 @@ def write(path, html):
 
 def project_page(project, previous, following):
     slug = project["slug"]
+    film = any("vimeo" in m for s in project["sections"] for m in s.get("media", []))
     facts = "\n".join(f"        <div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in project["facts"].items())
 
     layers = []
     for number, section in enumerate(project["sections"], start=1):
-        text = "\n".join(f"          <p>{e(p)}</p>" for p in section["text"])
+        text = "\n".join(f"          <p>{rich(p)}</p>" for p in section["text"])
         media, wide = media_rows(slug, section["media"]) if section.get("media") else ("", False)
         kind = " layer--wide" if wide else ""
         layers.append(f"""    <section class="layer{kind}" aria-labelledby="s{number}">
@@ -272,7 +313,7 @@ def project_page(project, previous, following):
         layers.append(try_it(slug, len(layers) + 1, project["tryIt"]))
 
     last = len(layers) + 1
-    exhibitions = "".join(f"<li>{e(x)}</li>" for x in project.get("exhibitions", []))
+    exhibitions = "".join(listed(x) for x in project.get("exhibitions", []))
     links = "".join(f'<li><a href="{e(l["url"])}" rel="noopener">{e(l["label"])}</a></li>' for l in project.get("links", []))
 
     body = f"""  <main id="main" class="layers">
@@ -299,8 +340,8 @@ def project_page(project, previous, following):
     </section>
   </main>"""
     title = f'{project["title"]} – {SITE["name"]}'
-    return page("../../", title, project["oneLiner"], body, "page-project", scripts=["layers.js", "video.js", *(["clay.js"] if "tryIt" in project else [])],
-                path=f"/work/{slug}/", og_image=f"assets/og/{slug}.jpg", head_extra=preload_cover(project),
+    return page("../../", title, project["oneLiner"], body, "page-project", scripts=["layers.js", "video.js", *(["clay.js"] if "tryIt" in project else []), *(["vimeo.js"] if film else [])],
+                path=f"/work/{slug}/", og_image=f"assets/og/{slug}.jpg", head_extra=preload_cover(project), frames="https://player.vimeo.com" if film else "'none'",
                 early_script="enter.js", home_href=f"?at={slug}")
 
 
@@ -469,7 +510,7 @@ LEGAL_TEXT = """
 
     <h2 id="privacy">Privacy</h2>
     <h3>In short</h3>
-    <p>This website does not use cookies, analytics, tracking, contact forms, external fonts, external scripts or embedded third-party content. Fonts, images and videos are hosted on the same server as the pages.</p>
+    <p>This website does not use cookies, analytics, tracking, contact forms, external fonts, external scripts or embedded third-party content that loads by itself. Fonts, images and videos are hosted on the same server as the pages. The only exception is one film on Vimeo, and it loads only if you press Play (see below).</p>
     <h3>Controller</h3>
     <p>Felicitas Ferch, Hohenstaufenstr. 34, 75177 Pforzheim, Germany. Email: <a href="mailto:{mail}">{mail}</a>. I have not appointed a data protection officer.</p>
     <h3>Hosting</h3>
@@ -477,14 +518,16 @@ LEGAL_TEXT = """
     <h3>Domain</h3>
     <p>The domain feliferch.com is registered with Checkdomain. Checkdomain handles the domain name system; visitors' browsers may query it to find this website.</p>
     <h3>Data in your browser</h3>
-    <p>The website stores nothing on your device and does not access its sensors.</p>
+    <p>The website itself stores nothing on your device and does not access its sensors.</p>
+    <h3>Film on Vimeo</h3>
+    <p>The film on the project page "inter" is hosted by Vimeo (Vimeo.com, Inc., USA). Until you press Play, you only see a still image from this website and no data is sent to Vimeo. If you press Play, your browser connects to Vimeo and transmits data such as your IP address, browser type and the page you are on, and Vimeo may store data in your browser. The player is requested with Vimeo's "do not track" setting. The legal basis is your consent, given by pressing Play (Art. 6(1)(a) GDPR, § 25 (1) TDDDG). Vimeo's own privacy policy applies to this processing.</p>
     <h3>External links</h3>
     <p>Links to other websites (for example Instagram, LinkedIn and Vimeo) are plain links. Data is only sent to those providers if you click one, and their own privacy statements then apply.</p>
     <h3>Email</h3>
     <p>If you write to me, I process your address and message to answer you. I delete them when the conversation is finished, unless I am required to keep them. The legal basis is Art. 6(1)(b) or (f) GDPR. You are not obliged to write to me.</p>
     <h3>Your rights</h3>
     <p>You have the right to access, correction, deletion, restriction of processing, data portability and objection. You can also complain to a data protection authority, for example the State Commissioner for Data Protection and Freedom of Information of Baden-Württemberg (LfDI Baden-Württemberg). I do not use automated decision-making or profiling.</p>
-    <p class="legal-doc__date">Last updated: November 2026</p>
+    <p class="legal-doc__date">Last updated: December 2026</p>
 """
 
 
@@ -552,6 +595,13 @@ def covers_css(projects):
   width: var(--w);
   left: clamp(100cqw - var(--w), 50cqw - {cx:.4f} * var(--w), 0px);   /* Fokus mittig, Bild nie über den Rand */
   top: clamp(100cqh - var(--h), 50cqh - {cy:.4f} * var(--h), 0px);
+}}""")
+        if hero_crop(p):
+            shape, zoom, x, y, at = hero_crop(p)
+            rules.append(f""".cover--{p['slug']}.hero img {{   /* cover.hero: das Motiv liegt höher */
+  --w: max(100cqw, 100cqh * {shape * zoom:.4f});
+  left: clamp(100cqw - var(--w), 50cqw - {x:.4f} * var(--w), 0px);
+  top: clamp(100cqh - var(--h), {at * 100:.1f}cqh - {y:.4f} * var(--h), 0px);
 }}""")
     return "\n".join(rules) + "\n"
 

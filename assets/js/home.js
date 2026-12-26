@@ -18,6 +18,21 @@ import { contour, toPath, openGlimpse, glimpse, mouse } from "./glimpse.js";
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const stage = document.querySelector(".home__stage");
 
+// Manche Projekte zeigen ihr großes Bild oben auf der Projektseite in einem anderen Ausschnitt (cover.hero, build.py
+// schreibt ihn als data-hero). Damit beim Seitenwechsel nichts springt, wandert das Bild schon beim Wachsen dorthin.
+// Die Rechnung ist dieselbe wie in covers.css: erst der Ausschnitt im Rahmen (ew × eh), dann der auf der Projektseite (fw × fh).
+function heroTransform(big, fw, fh, ew, eh) {
+  if (!big.dataset.hero) return "none";
+  const [shape, zoom, x, y, at] = big.dataset.hero.split(" ").map(Number);
+  const clamp = (low, value, high) => Math.max(low, Math.min(high, value));
+  const w = Math.max(fw, fh * shape * zoom), h = w / shape;
+  const left = clamp(fw - w, fw / 2 - x * w, 0), top = clamp(fh - h, at * fh - y * h, 0);
+  const image = big.querySelector("img"), w0 = image.offsetWidth, h0 = image.offsetHeight;
+  const left0 = (fw - ew) / 2 + image.offsetLeft, top0 = (fh - eh) / 2 + image.offsetTop;
+  const s = w / w0;
+  return `matrix(${s}, 0, 0, ${s}, ${left + w / 2 - left0 - w0 / 2}, ${top + h / 2 - top0 - h0 / 2})`;
+}
+
 if (stage && !calm) {
   const tiles = [...stage.querySelectorAll(".row")];
   const covers = tiles.map((tile) => tile.querySelector(".cover"));
@@ -257,7 +272,7 @@ if (stage && !calm) {
     const timing = { duration: 1000, easing: "cubic-bezier(0.65, 0, 0.2, 1)", fill: "forwards" };
     const grow = big.animate([start, end], timing);
     // Das Foto war im Rahmen leicht vergrößert und verschoben (siehe oben); das läuft dabei aus.
-    big.querySelector("img").animate([{ transform: getComputedStyle(covers[i].querySelector("img")).transform }, { transform: "none" }], timing);
+    big.querySelector("img").animate([{ transform: getComputedStyle(covers[i].querySelector("img")).transform }, { transform: heroTransform(big, fw, fh, ew, eh) }], timing);
 
     // Währenddessen das große Bild laden, das auch die Projektseite zeigt. Erst wenn es da ist
     // (höchstens 1,5 Sekunden warten), wird gewechselt: So bleibt beim Wechsel nichts leer.

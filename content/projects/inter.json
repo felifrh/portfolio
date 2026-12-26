@@ -13,10 +13,10 @@
     "file": "Bildschirmfoto 2024-04-04 um 00.41.49.png",
     "alt": "Catalogue spread: two people in lilac knitwear, white blouses and skirts or trousers lean back in a field under a grey sky; on the right page a close-up of their clasped hands in the field.",
     "focus": [
-      90,
-      28,
-      2277,
-      1668
+      72,
+      0,
+      2232,
+      1620
     ]
   },
   "facts": {
@@ -42,7 +42,7 @@
     {
       "label": "Garments",
       "text": [
-        "All garments are either reassembled from existing clothes or tailored from scratch. The looks combine flowing white blouses and skirts with lilac knitwear and sage-green suit pieces, photographed outdoors. We also filmed the project, and I edited the film. In addition we designed and produced the catalogue for the whole course, from layout to final print."
+        "All garments are either reassembled from existing clothes or tailored from scratch. The looks combine flowing white blouses and skirts with lilac knitwear and sage-green suit pieces, photographed outdoors with Juan Cruz Caamaño and Paloma Wolff as models. In addition we designed and produced the catalogue for the whole course, from layout to final print."
       ],
       "media": [
         {
@@ -64,6 +64,20 @@
         {
           "file": "IMG_2520_2.jpg",
           "alt": "Both lean far back in a field and look up into a grey sky."
+        }
+      ]
+    },
+    {
+      "label": "Film",
+      "text": [
+        "We also made a film, shot on VHS. I edited it."
+      ],
+      "media": [
+        {
+          "file": "inter-film.png",
+          "vimeo": "576202722",
+          "title": "inter, film",
+          "alt": "Still from the VHS film: a grey suit jacket in front of a field; two half-transparent faces and thistles overlap above it."
         }
       ]
     }

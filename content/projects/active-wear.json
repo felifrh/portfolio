@@ -28,9 +28,10 @@
   },
   "sections": [
     {
-      "label": "Aim",
+      "label": "Question",
       "text": [
-        "Active Wear is an installative examination of digital activism and the emotionality behind it. The aim is to give access to activist practices and to encourage participation."
+        "Can digital activism strengthen democracy, and what part do emotions play in it? Active Wear is the practical part of my bachelor's thesis, \"The emotional dimension of Digital Activism: Social Movements and Technology\".",
+        "The installation gives an easy way into activist practices. It wants to make people think, start conversations and, at best, encourage them to become active themselves."
       ],
       "media": [
         {
@@ -42,7 +43,8 @@
     {
       "label": "Twenty shirts",
       "text": [
-        "For activist actions to succeed, many different people have to come together. Here, they are represented by twenty second-hand shirts, each with its own screen print and a title for an aspect of activism that matters for democracy. The prints derive from activist or physical photographs and carry a short text on the inside. As in social movements, some shirts are passive and analogue, others proactively call for interaction: scanned with a smartphone they open augmented-reality experiences that question, provoke or invite action."
+        "Activism only succeeds when many different people come together. Here, twenty second-hand shirts stand for them. Each has its own title for an aspect of activism that matters for democracy, a screen print on the front and one on the back, and a short text on the inside.",
+        "The forty prints are line drawings made from photographs, either of protests or of physical, emotional moments. A booklet shows which image each print comes from."
       ],
       "media": [
         {
@@ -54,6 +56,23 @@
           "alt": "A hand turns a sleeve inside out and reveals a short printed text on the inside of the shirt."
         },
         {
+          "file": "IMG_7543.jpg",
+          "alt": "Detail of a screen print: the word COURAGE in white on a black bar, surrounded by outlined figures holding signs."
+        },
+        {
+          "file": "IMG_7673.jpg",
+          "alt": "The open booklet: on the left a photograph of a protest crowd at night holding up lights, on the right the line drawing made from it, with the heading Thailand."
+        }
+      ]
+    },
+    {
+      "label": "Passive and proactive",
+      "text": [
+        "As in social movements, some take part quietly and others call for action. Seven shirts stay analogue. Thirteen react when they are scanned with a smartphone, without any menu in between:",
+        "**Democratic** and **Decisions** ask you to agree or disagree with the sentence \"The state must take action!\" and reveal its context only afterwards. **(Un)changeable** invites you to post a wish for the future, then swaps words in it. **Safety Matters** seems to hack the phone: the screen slowly turns black while it vibrates. **Reaction** shows a large button and counts an e-mail to politicians with every tap. The e-mails are not really sent, but you notice how easy it would be."
+      ],
+      "media": [
+        {
           "file": "IMG_7218.jpg",
           "alt": "Two visitors seen from behind; one holds up a phone and scans a hanging shirt during Bergwerk 2023 in Würzburg."
         },
@@ -64,15 +83,25 @@
       ]
     },
     {
-      "label": "Two layers",
+      "label": "Space",
       "text": [
+        "The shirts hang from the ceiling at eye level, arranged in a spiral. The most accessible topics are on the outside, the more intense ones further in, and **Personal Freedom** is at the center. Everyone finds their own way through.",
         "The shirts are deliberately monochrome, while the digital layer uses the strong colors of activist visual language. One typeface connects both. The title plays with \"activewear\", sportswear turned into a vehicle for civic engagement."
       ],
       "media": [
         {
-          "file": "IMG_7543.jpg",
-          "alt": "Detail of a screen print: the word COURAGE in white on a black bar, surrounded by outlined figures holding signs."
-        },
+          "file": "IMG_3074 2.jpg",
+          "alt": "Seen from behind, a person in white stands in front of the group of white shirts hanging in a wide, dark room."
+        }
+      ]
+    },
+    {
+      "label": "Making",
+      "text": [
+        "Screen printing without a darkroom was a challenge, and so was keeping the digital layer stable while the shirts moved. What I enjoyed most was bringing analogue and digital elements together.",
+        "The conversations at the exhibition showed me how important it is to connect technology with questions that matter to society."
+      ],
+      "media": [
         {
           "file": "IMG_7562.jpg",
           "alt": "A hand holds the screen-printing frame used for the shirt prints against a white wall."

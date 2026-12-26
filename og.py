@@ -25,7 +25,7 @@ def og_image(project):
     path = ROOT / f"assets/media/{project['slug']}/{info['name']}-{width}.webp"
     img = Image.open(path).convert("RGB")
     s = img.width / info["w"]                       # Fokus liegt in Pixeln des Originals
-    x0, y0, x1, y1 = (v * s for v in cover["focus"])
+    x0, y0, x1, y1 = (v * s for v in cover.get("og", cover["focus"]))
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     w, h = x1 - x0, y1 - y0
     if w / h < RATIO: w = h * RATIO                 # auf 1200:630 erweitern, nie verkleinern

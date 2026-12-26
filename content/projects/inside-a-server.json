@@ -45,7 +45,16 @@
         "A shape lights up on the wall. Users capture it with a tablet, and a particle shape appears that stands for the dissolution of the physical LED point. The particles contain information that can be clicked and explored. Once a node is solved, the particle shape dissolves and the next point lights up on the wall, so nobody gets lost inside the server.",
         "The application conveys complex topics in a simple and exciting way by portioning them into individual dots to discover. It is an interplay between the physical LED wall, driven by Fadecandy and a Processing sketch, and the digital particle application built in Unity."
       ],
-      "media": []
+      "media": [
+        {
+          "file": "inside-a-server-tablet.jpg",
+          "alt": "A hand holds a tablet in front of the black wall; on the screen, white particles gather around the star that glows blue on the wall behind it."
+        },
+        {
+          "file": "inside-a-server-wall.jpg",
+          "alt": "The whole wall in a dark room, tinted blue by its own light: the shapes glow while a person reaches towards them."
+        }
+      ]
     }
   ],
   "exhibitions": [

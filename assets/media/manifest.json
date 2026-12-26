@@ -219,7 +219,7 @@
     ]
   },
   "fluechtige-formen/madfm-werkschau-284.jpg": {
-    "name": "madfm-werkschau-284",
+    "name": "madfm-werkschau-284-b",
     "w": 3456,
     "h": 5184,
     "widths": [
@@ -239,7 +239,7 @@
     ]
   },
   "fluechtige-formen/madfm-werkschau-192.jpg": {
-    "name": "madfm-werkschau-192",
+    "name": "madfm-werkschau-192-b",
     "w": 3456,
     "h": 5184,
     "widths": [
@@ -359,9 +359,9 @@
     ]
   },
   "inter/Bildschirmfoto 2024-04-04 um 00.41.49.png": {
-    "name": "bildschirmfoto-2024-04-04-um-00-41-49",
-    "w": 2368,
-    "h": 1696,
+    "name": "bildschirmfoto-2024-04-04-um-00-41-49-b",
+    "w": 2312,
+    "h": 1620,
     "widths": [
       640,
       1200,
@@ -420,13 +420,13 @@
     ]
   },
   "luv-and-lee/Pasted image 20261031215616.png": {
-    "name": "pasted-image-20261031215616",
-    "w": 1736,
-    "h": 1190,
+    "name": "pasted-image-20261031215616-b",
+    "w": 1730,
+    "h": 1184,
     "widths": [
       640,
       1200,
-      1736
+      1730
     ]
   },
   "luv-and-lee/Pasted image 20261031215633.png": {
@@ -450,7 +450,7 @@
     ]
   },
   "symbiotic-machine/IMG_7707.jpg": {
-    "name": "img-7707",
+    "name": "img-7707-b",
     "w": 4284,
     "h": 5712,
     "widths": [
@@ -528,5 +528,94 @@
     "w": 720,
     "h": 1280,
     "video": true
+  },
+  "active-wear/IMG_7673.jpg": {
+    "name": "img-7673",
+    "w": 4000,
+    "h": 6000,
+    "widths": [
+      640,
+      1200,
+      1600
+    ]
+  },
+  "active-wear/IMG_3074 2.jpg": {
+    "name": "img-3074-2",
+    "w": 2582,
+    "h": 3838,
+    "widths": [
+      640,
+      1200,
+      1614
+    ]
+  },
+  "from-gesture-to-object/gesture-hallo.png": {
+    "name": "gesture-hallo",
+    "w": 1427,
+    "h": 1185,
+    "widths": [
+      640,
+      1200,
+      1427
+    ]
+  },
+  "from-gesture-to-object/gesture-line.png": {
+    "name": "gesture-line",
+    "w": 1790,
+    "h": 1685,
+    "widths": [
+      640,
+      1200,
+      1790
+    ]
+  },
+  "human-ai/IMG_7893.jpeg": {
+    "name": "img-7893",
+    "w": 3024,
+    "h": 4032,
+    "widths": [
+      640,
+      1200,
+      1800
+    ]
+  },
+  "human-ai/IMG_7881.jpeg": {
+    "name": "img-7881",
+    "w": 3024,
+    "h": 4032,
+    "widths": [
+      640,
+      1200,
+      1800
+    ]
+  },
+  "inside-a-server/inside-a-server-tablet.jpg": {
+    "name": "inside-a-server-tablet",
+    "w": 3024,
+    "h": 4032,
+    "widths": [
+      640,
+      1200,
+      1800
+    ]
+  },
+  "inside-a-server/inside-a-server-wall.jpg": {
+    "name": "inside-a-server-wall",
+    "w": 4032,
+    "h": 3024,
+    "widths": [
+      640,
+      1200,
+      2000
+    ]
+  },
+  "inter/inter-film.png": {
+    "name": "inter-film",
+    "w": 932,
+    "h": 681,
+    "widths": [
+      640,
+      932
+    ]
   }
 }
