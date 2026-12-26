@@ -42,7 +42,7 @@
     {
       "label": "Interaction",
       "text": [
-        "Visitors touch the water. A capacitive sensor reads the gesture and translates it into continuously changing sound frequencies. The water starts to vibrate, and shifting wave patterns appear on its surface. They distort the reflection of a ring light, which a camera captures in real time. From these fleeting configurations the system generates images and 3D models: the reflections become shapes that are printed and turned into silver-plated rings, material traces of a moment in which human gesture, machine behavior and material response meet."
+        "Visitors touch the water. A capacitive sensor reads the gesture and translates it into continuously changing sound frequencies. The water starts to vibrate, and shifting wave patterns appear on its surface. They distort the reflection of a ring light, which a camera captures in real time. From these fleeting configurations the system generates images and 3D models. The reflections become shapes that are printed and turned into silver-plated rings: material traces of a moment in which human gesture, machine behavior and material response meet."
       ],
       "media": [
         {

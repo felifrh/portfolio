@@ -30,7 +30,7 @@
     {
       "label": "Interface",
       "text": [
-        "From Gesture to Object is a body-driven interface for digital fabrication. A clay 3D printer is controlled in real time through hand gestures, without CAD software or traditional design tools. Built with Google MediaPipe and Python, the system tracks hand motion and translates it into G-code commands that go directly to the printer. The resulting clay forms are sculptural imprints of human movement, embodied sketches formed by gesture."
+        "From Gesture to Object is a body-driven interface for digital fabrication. A clay 3D printer is controlled in real time through hand gestures, without CAD software or traditional design tools. Built with Google MediaPipe and Python, the system tracks hand motion and translates it into G-code commands that go directly to the printer. The resulting clay forms are sculptural imprints of human movement: embodied sketches formed by gesture."
       ],
       "media": [
         {
@@ -58,7 +58,7 @@
     {
       "label": "Objects",
       "text": [
-        "Clay is forgiving, and the objects differ from the usual 3D-printing look: they carry tremors, hesitations and flowing movements, a physical archive of gestural communication. The project is also about access, because people without technical training can create printable objects."
+        "Clay is forgiving, and the objects differ from the usual 3D-printing look. They carry tremors, hesitations and flowing movements: a physical archive of gestural communication. The project is also about access, because people without technical training can create printable objects."
       ],
       "media": [
         {
