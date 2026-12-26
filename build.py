@@ -63,13 +63,59 @@ def video(slug, item):
             f'aria-label="{e(item["alt"])}"><source src="{base}.mp4" type="video/mp4"></video>')
 
 
-def figure(slug, item):
-    """Ein Bild oder Video eines Abschnitts. Kleine Bilder (unter 1000 px) stehen zu zweit nebeneinander,
-    statt unscharf auf volle Breite gezogen zu werden."""
-    if item.get("type") == "video":
-        return f'<figure>{video(slug, item)}</figure>'
-    small = ' class="small"' if MEDIA[f"{slug}/{item['file']}"]["w"] < 1000 else ""
-    return f'<figure{small}>{picture(slug, item, "(min-width: 900px) 55vw, 100vw")}</figure>'
+def ratio(slug, item):
+    """Seitenverhältnis eines Bilds oder Videos: Breite durch Höhe. Unter 1 ist es ein Hochformat."""
+    info = MEDIA[f"{slug}/{item['file']}"]
+    return info["w"] / info["h"]
+
+
+def is_small(slug, item):
+    """Kleine Bilder (unter 1000 px) stehen am Handy zu zweit nebeneinander."""
+    return item.get("type") != "video" and MEDIA[f"{slug}/{item['file']}"]["w"] < 1000
+
+
+def figure(slug, item, share=0.55, solo=False, small=False):
+    """Ein Bild oder Video eines Abschnitts. 'share' ist sein Anteil an der Fensterbreite am Desktop,
+    damit der Browser die passende Bildgröße lädt."""
+    is_video = item.get("type") == "video"
+    names = []
+    if small:
+        names.append("small")
+    if solo:
+        names.append("solo")
+    css = f' class="{" ".join(names)}"' if names else ""
+    content = video(slug, item) if is_video else picture(slug, item, f"(min-width: 900px) {round(share * 100)}vw, 100vw")
+    return f'<figure{css} style="--ratio:{ratio(slug, item):.4f}">{content}</figure>'
+
+
+def media_rows(slug, items):
+    """Ordnet die Bilder eines Abschnitts so, dass sie rechts immer bündig abschließen (Entscheidung Feli, 26.12.).
+    In einer Reihe sind alle gleich hoch und füllen zusammen die Breite, nichts wird beschnitten:
+    - ein Querformat, oder zwei Querformate untereinander: so breit wie die Spalte neben dem Text
+    - ein einzelnes Hochformat: rechts am Rand
+    - zwei Hochformate: eine Reihe neben dem Text
+    - gemischte Formate oder viele Bilder: Reihen über die volle Breite unter dem Text
+    Gibt das HTML zurück und ob der Abschnitt die volle Breite braucht."""
+    shapes = [ratio(slug, m) for m in items]
+    if len(items) == 1:
+        return figure(slug, items[0], solo=shapes[0] < 1), False
+    if len(items) == 2 and min(shapes) >= 1.2:
+        return "".join(figure(slug, m) for m in items), False
+    wide = sum(shapes) > 1.7
+    rows = [items]
+    if len(items) > 3 and sum(shapes) > 4:                 # zu viel für eine Reihe: auf zwei verteilen
+        half = len(items) // 2
+        rows = [items[:half], items[half:]]
+    pairs = [m["file"] for m in items if is_small(slug, m)]
+    pairs = pairs[:len(pairs) // 2 * 2]                    # ohne Partner bleibt kein Bild in halber Breite allein
+    html = []
+    for row in rows:
+        total = sum(ratio(slug, m) for m in row)
+        space = 0.95 if wide else 0.55
+        figures = "".join(figure(slug, m, space * ratio(slug, m) / total, small=m["file"] in pairs) for m in row)
+        many = " media-row--many" if len(row) > 2 else ""
+        html.append(f'<div class="media-row{many}" style="--sum:{total:.4f}">{figures}</div>')
+    return "".join(html), wide
 
 
 def cover(project, sizes, lazy=True, extra=""):
@@ -208,15 +254,16 @@ def project_page(project, previous, following):
     layers = []
     for number, section in enumerate(project["sections"], start=1):
         text = "\n".join(f"          <p>{e(p)}</p>" for p in section["text"])
-        media = "\n".join(f"          {figure(slug, m)}" for m in section.get("media", []))
-        layers.append(f"""    <section class="layer" aria-labelledby="s{number}">
+        media, wide = media_rows(slug, section["media"]) if section.get("media") else ("", False)
+        kind = " layer--wide" if wide else ""
+        layers.append(f"""    <section class="layer{kind}" aria-labelledby="s{number}">
       <h2 class="layer__label" id="s{number}">{number:02d} / {e(section["label"])}</h2>
       <div class="layer__grid">
         <div class="layer__text">
 {text}
         </div>
         <div class="layer__media">
-{media}
+          {media}
         </div>
       </div>
     </section>""")

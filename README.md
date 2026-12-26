@@ -49,7 +49,7 @@ Texte ändern: nur Schritt 3 bis 5.
 - `sortKey` (jüngstes Jahr) und `order` bestimmen die Reihenfolge im Index, `homeOrder` die auf Home.
 - `tags`: höchstens zwei, mit den `id`s aus `content/site.json`.
 - `cover.focus`: Bildausschnitt als `[x0, y0, x1, y1]` in Pixeln des Originalbildes.
-- `sections`: 2 bis 4 Abschnitte, je `label`, `text` (Liste von Absätzen) und `media` (Bilder mit `alt`).
+- `sections`: 2 bis 4 Abschnitte, je `label`, `text` (Liste von Absätzen) und `media` (Bilder mit `alt`). Die Anordnung ergibt sich von selbst aus Anzahl und Format (`media_rows` in `build.py`): In einer Reihe sind alle Bilder gleich hoch und schließen rechts bündig ab.
   Ein Video ist ein Medium mit `"type": "video"` und `"mode"`: `"loop"` (stumme Schleife, Ton wird entfernt)
   oder `"controls"` (mit Ton und Bedienelementen, startet nie von selbst).
 - `links`: Liste aus `label` und `url`. Hier stehen auch die Vimeo-Links, solange ein Video nicht als Datei vorliegt.

@@ -167,7 +167,7 @@ ul, ol { list-style: none; }
 .layer__text p { font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.45; }
 .layer__media { display: grid; grid-template-columns: 1fr 1fr; gap: var(--pad); align-content: start; }
 /* Breite und Höhe stehen fest, bevor das Bild geladen ist (nichts springt).
-   Hochformate werden auf Fensterhöhe begrenzt und stehen links im Rahmen. */
+   Am Handy stehen die Bilder untereinander, Hochformate sind auf Fensterhöhe begrenzt. */
 .layer__media figure { grid-column: 1 / -1; }
 .layer__media figure.small { grid-column: auto; }      /* kleine Bilder: zwei nebeneinander */
 .layer__media img, .layer__media video {
@@ -177,6 +177,20 @@ ul, ol { list-style: none; }
 /* Videos genau so breit wie ihr Bild, sonst ragt die Bedienleiste bei Hochformaten über das Video hinaus.
    --ratio (Breite durch Höhe) schreibt build.py an jedes Video. */
 .layer__media video { width: min(100%, calc(86svh * var(--ratio))); }
+/* Bilder in Reihen (media_rows in build.py): gleich hoch, zusammen so breit wie der Platz, unbeschnitten.
+   Jedes Bild bekommt so viel Breite, wie sein Seitenverhältnis (--ratio) braucht. Reihen gibt es erst ab 600 px. */
+.media-row { display: contents; }
+@media (min-width: 600px) {
+  .media-row { display: flex; gap: var(--pad); grid-column: 1 / -1; }
+  .media-row figure { flex: var(--ratio) 1 0; min-width: 0; }
+  .media-row figure :is(img, video) { width: 100%; max-height: none; }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .media-row--many { display: contents; }              /* Tablet: viele Bilder zu zweit nebeneinander */
+  .media-row--many figure { grid-column: auto; }
+  .media-row--many figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .layer__media .solo :is(img, video) { max-height: none; width: 100%; }
+}
 /* Schaltfläche von video.js: stumme Schleifen lassen sich anhalten */
 .video-toggle {
   font: inherit; font-family: var(--font-mono); font-size: var(--mono); color: inherit;
@@ -187,6 +201,15 @@ ul, ol { list-style: none; }
   .layer__grid { grid-template-columns: 5fr 7fr; }
   /* Der Text bleibt stehen, während die Bilder daneben vorbeilaufen. */
   .layer__text { position: sticky; top: calc(var(--nav-height) + 2rem); }
+  /* Alles schließt rechts bündig ab: Querformate füllen die Spalte, ein einzelnes Hochformat rückt an den Rand,
+     eine Reihe neben dem Text wird nie höher als das Fenster. */
+  .layer__media > figure:not(.solo, .try) :is(img, video) { width: 100%; max-height: none; }
+  .layer__media .solo { width: min(100%, calc(86svh * var(--ratio))); justify-self: end; }
+  .layer__media .solo :is(img, video) { width: 100%; max-height: none; }
+  .layer:not(.layer--wide) .media-row { width: min(100%, calc(94svh * var(--sum) + var(--pad))); justify-self: end; }
+  /* Volle Breite: der Text steht über den Bildern */
+  .layer--wide .layer__grid { grid-template-columns: 1fr; row-gap: 3rem; }
+  .layer--wide .layer__text { position: static; max-width: 46em; }
 }
 
 /* Übereinanderschieben. Nur wenn layers.js läuft: Ohne JavaScript bleibt es eine normale Seite,
