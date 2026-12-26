@@ -63,8 +63,8 @@ function frame(now) {                                  // läuft nur, solange de
   const dt = Math.max(0, Math.min(0.05, (now - before) / 1000)); before = now; clock += calm ? 0 : dt;
   grow = calm ? goal : Math.max(0, Math.min(1, grow + (goal ? dt / 0.95 : -dt / 0.6)));
   const e = grow < 0.5 ? 4 * grow ** 3 : 1 - (-2 * grow + 2) ** 3 / 2;
-  const W = innerWidth, H = innerHeight, wide = W >= 900;
-  const end = contour(wide ? Math.min(W * 0.84, 1280) : W * 1.02, wide ? H * 0.8 : H * 0.86, { n: 5.5, amp: 0.012, t: clock * 1.2, seed: 2,
+  const W = innerWidth, H = innerHeight, wide = W >= 900;      // am Handy füllt die Fläche fast den ganzen Bildschirm
+  const end = contour(wide ? Math.min(W * 0.84, 1280) : W * 1.05, wide ? H * 0.8 : H * 0.985, { n: wide ? 5.5 : 9, amp: 0.012, t: clock * 1.2, seed: 2,
     dent: { x: mouse.x - W / 2, y: mouse.y - H / 2, force: 16, reach: 150 } });
   const wobble = Math.sin(e * Math.PI) * 0.06;          // unterwegs schwappt der Körper nach
   const now2 = end.map((p, i) => { const a = (i / N) * Math.PI * 2, k = 1 + wobble * Math.sin(3 * a + clock * 6);
@@ -121,6 +121,7 @@ function picture(p, again = false) {
   const el = p.video
     ? Object.assign(document.createElement("video"), { width: p.w, height: p.h, muted: true, loop: true, playsInline: true, poster: p.src, src: p.video })
     : Object.assign(new Image(p.w, p.h), { src: p.src, alt: again ? "" : p.alt, draggable: false });
+  el.style.setProperty("--ratio", p.h / p.w);          // Seitenverhältnis, damit am Handy jedes Bild ganz zu sehen ist (CSS)
   if (again) el.setAttribute("aria-hidden", "true");   // Wiederholungen werden nicht noch einmal vorgelesen
   if (!p.video) return el;
   el.classList.toggle("is-wide", p.w > p.h);

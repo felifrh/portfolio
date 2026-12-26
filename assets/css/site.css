@@ -302,7 +302,7 @@ ul, ol { list-style: none; }
 }
 @media (min-width: 900px) { .js-home { --tile: min(48vw, 92svh); } }
 
-.js-home .home { padding: 0; }
+.js-home .home { padding: 0; isolation: isolate; }   /* eigene Stapelung: der Einblick liegt über Bildern und Fußzeile */
 .js-home .home__stage {
   position: relative; height: 100svh; overflow: hidden;
   isolation: isolate;                             /* die Ebenen der Bilder bleiben unter der Navigation */
@@ -396,8 +396,8 @@ ul, ol { list-style: none; }
 .glimpse button { background: none; border: 0; color: inherit; padding: 0.75rem 0; min-height: 2.75rem; text-decoration: underline; text-underline-offset: 0.3em; cursor: pointer; }
 @media (max-width: 899px) { .glimpse__inner { inset: 13svh 9vw; grid-template-columns: 1fr; align-content: center; gap: 1.5rem; } }
 .glimpse__inner button:focus:not(:focus-visible) { outline: none; }
-.page-about main > * { transition: opacity 0.6s ease; }
-.has-glimpse .page-about main > *, .has-glimpse .page-about .nav { opacity: 0.25; }
+.page-about main > *, .home .footer { transition: opacity 0.6s ease; }
+.has-glimpse .page-about main > *, .has-glimpse .nav, .has-glimpse .home .footer { opacity: 0.25; }
 
 /* Der Einblick mit Bildern: Text links, Bilderreihe rechts */
 .glimpse .glimpse__inner > [hidden] { display: none; }
@@ -426,14 +426,18 @@ ul, ol { list-style: none; }
   .glimpse .glimpse__inner { grid-template-columns: 1fr; inset: 12svh 11vw; }
   .glimpse__inner > .glimpse__media { height: 26svh; }
   .glimpse__tag .tag { width: 11rem; }
-  .has-one.has-photos .glimpse__inner { grid-template-columns: minmax(0, 1fr); inset: 11.5svh 0 11.5svh 11vw; }
-  .glimpse.has-photos.has-one .glimpse__inner > .glimpse__media { justify-content: start; }
-  .has-photos .glimpse__text { font-size: 1rem; line-height: 1.4; }
-  /* Langer Text: die Bilder geben Höhe ab, damit alles in der Blase bleibt */
-  .has-photos .glimpse__inner { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 31svh); gap: 1.1rem; inset: 11.5svh 0 11.5svh 11vw; }
-  .has-photos .glimpse__inner > div:first-child { padding-right: 11vw; gap: 0.9rem; }
-  .glimpse.has-photos .glimpse__inner > .glimpse__media { height: 100%; padding-right: 11vw; }
-  .glimpse.has-photos .glimpse__media video.is-wide { width: 76vw; }
+  /* Mit Bildern: Titel, darunter das Bild so groß wie möglich, dann Zähler und Close in einer Zeile, zuletzt der Text.
+     Die Bilder bekommen die Höhe, die der Text übrig lässt, und sind nie breiter als die Spalte. */
+  .has-photos.has-photos .glimpse__inner { inset: 7svh 0 5.5svh; padding: 0 7vw; grid-template-columns: 1fr auto; grid-template-rows: auto auto minmax(0, 1fr) auto auto; gap: 0; align-content: stretch; align-items: center; }
+  .has-photos .glimpse__inner > div:first-child { display: contents; }
+  .has-photos .glimpse__state { grid-area: 1 / 1 / 2 / 3; }
+  .has-photos .glimpse__inner h2 { grid-area: 2 / 1 / 3 / 3; margin: 0.35rem 0 1rem; font-size: 2.1rem; }
+  .glimpse.has-photos .glimpse__inner > .glimpse__media { grid-area: 3 / 1 / 4 / 3; height: 100%; margin: 0 -7vw; padding: 0 7vw; }
+  .glimpse.has-photos.has-one .glimpse__inner > .glimpse__media { padding: 0 7vw; justify-content: start; }
+  .glimpse.has-photos .glimpse__media :is(img, video, video.is-wide) { width: auto; height: min(100%, calc(86vw * var(--ratio))); align-self: center; }
+  .has-photos .glimpse__count { grid-area: 4 / 1; }
+  .has-photos .glimpse__inner button { grid-area: 4 / 2; }
+  .has-photos .glimpse__text { grid-area: 5 / 1 / 6 / 3; font-size: 1rem; line-height: 1.4; max-width: 34em; }
 }
 
 /* ---------- Mauszeiger ---------- */
