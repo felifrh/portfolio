@@ -76,7 +76,7 @@ ul, ol { list-style: none; }
 
 /* ---------- Mono-Beschriftungen ---------- */
 .intro__tags, .facts dt, .layer__label, .row__num, .row__meta, .filter, .footer,
-.pager__link span, .end h3 {
+.end h3 {
   font-family: var(--font-mono);
   font-size: var(--mono);
   line-height: 1.4;
@@ -91,7 +91,7 @@ ul, ol { list-style: none; }
 }
 .intro > * { grid-column: 1 / -1; }
 .intro__title {
-  font-size: clamp(3rem, 11vw, 10rem);
+  font-size: clamp(2rem, 11vw, 10rem);   /* auf dem Handy muss "something.beyond" in eine Zeile passen */
   line-height: 0.95; letter-spacing: -0.035em;
 }
 .intro__line { font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.3; max-width: 28em; }
@@ -198,14 +198,49 @@ ul, ol { list-style: none; }
 .end { display: grid; gap: 3rem var(--pad); padding-top: calc(var(--nav-height) + 1.5rem); }
 .end h3 { opacity: 0.6; margin-bottom: 0.75rem; }
 .end li { font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.45; }
-.pager {
-  display: grid; gap: 2rem var(--pad); margin-top: auto; padding-top: 6rem;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-}
-.pager__link { text-decoration: none; font-size: clamp(1.5rem, 3vw, 3rem); line-height: 1.05; letter-spacing: -0.02em; overflow-wrap: anywhere; }
-.pager__link span { display: block; margin-bottom: 0.5rem; opacity: 0.6; letter-spacing: 0.01em; }
-.pager__link:hover { color: var(--lilac); }
 @media (min-width: 900px) { .end { grid-template-columns: 5fr 7fr; } }
+
+/* ---------- Projektseite: Nachbarprojekte ---------- */
+/* Previous und Next liegen gekippt links und rechts und ragen über den Rand, wie das Rad auf Home. */
+.turn {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 12vw;
+  margin: auto calc(-1 * var(--pad)) 0; padding-top: 7rem; overflow-x: clip;
+}
+.turn__card { text-decoration: none; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.turn__card--prev { transform: translateX(-9%) rotate(-7deg); transform-origin: 60% 100%; text-align: right; }
+.turn__card--next { transform: translateX(9%) rotate(7deg); transform-origin: 40% 100%; }
+.turn__card--prev:is(:hover, :focus-visible) { transform: translateX(-5%) rotate(-4deg); }
+.turn__card--next:is(:hover, :focus-visible) { transform: translateX(5%) rotate(4deg); }
+.turn__label, .turn__all { font-family: var(--font-mono); font-size: var(--mono); }
+.turn__label { display: block; margin-top: 1rem; opacity: 0.7; }
+.turn__title { display: block; font-size: clamp(1.5rem, 3.4vw, 3.4rem); line-height: 1.05; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+.turn__card:hover .turn__title { color: var(--lilac); }
+.turn__all { grid-column: 1 / -1; justify-self: center; margin-top: 2rem; padding: 0.75rem 0; min-height: 2.75rem; }
+@media (max-width: 899px) {
+  .turn { gap: 2.5rem 7vw; }
+  .turn__title { font-size: clamp(1.0625rem, 4.3vw, 2.25rem); line-height: 1.15; letter-spacing: -0.02em; }
+  .turn__card--prev .turn__title { padding-left: calc(9% + 0.5rem); }           /* so viel ragt die Karte über den Rand */
+  .turn__card--next .turn__title { padding-right: calc(9% + 0.5rem); }
+}
+@media (prefers-reduced-motion: reduce) { .turn__card { transition: none; } }
+
+/* ---------- Projektseite: Tasse zum Verformen (clay.js) ---------- */
+.layer--try { padding-bottom: 34svh; }                 /* Luft, damit die nächste Ebene die Knöpfe nicht gleich überdeckt */
+.try { display: grid; gap: 0.75rem; justify-items: center; }
+.clay { position: relative; width: min(100%, 60svh); aspect-ratio: 4 / 5; touch-action: pan-y; }
+.clay::before {                                        /* Schatten auf dem Boden */
+  content: ""; position: absolute; left: 13%; right: 1%; bottom: 1%; height: 11%; border-radius: 50%;
+  background: rgb(14 14 16 / 0.32); filter: blur(16px); opacity: var(--shadow, 1);
+}
+.layer__media .clay img, .clay canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; }
+.try__set { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; }
+.try__set[hidden] { display: none; }
+.try__set button {
+  font-family: var(--font-mono); font-size: var(--mono); color: inherit; background: none; border: 0;
+  min-height: 2.75rem; padding: 0.75rem 0; cursor: pointer; text-underline-offset: 0.3em;
+}
+.try__set button:hover, .try__set button[aria-pressed="true"] { text-decoration: underline; }
+.try__set button[aria-pressed="true"] { text-decoration-thickness: 2px; }
 
 /* ---------- Fußzeile ---------- */
 .footer { display: flex; gap: 1.5rem; padding: 3rem 0 1.5rem; }

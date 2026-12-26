@@ -21,6 +21,7 @@ so ausgeliefert, wie sie hier liegen.
 | `assets/js/cursor.js` | Eigener Mauszeiger: Felis Tag in Flieder (`assets/cursor.svg`), über Projektbildern groß mit dem Einzeiler des Projekts. |
 | `assets/js/pointer.js` | Gemeinsame Neigung aus der Mausposition für die räumlichen Effekte. Kein Handysensor. |
 | `assets/js/layers.js` | Projektseite: Ebenen schieben sich übereinander. |
+| `assets/js/clay.js` | Projektseite From Gesture to Object: Tasse aus Ton zum Verformen (WebGL). Text und Gesten stehen unter `tryIt` in der Projektdatei. |
 | `assets/js/video.js` | Projektseite: Videos starten erst im Bild, Schleifen lassen sich anhalten. |
 | `assets/js/filter.js` | Index: Tag-Filter, Zustand in der Adresse. |
 | `assets/js/preview.js` | Index: Cover folgt der Maus. |

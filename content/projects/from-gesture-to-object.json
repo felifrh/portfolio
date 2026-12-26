@@ -72,6 +72,17 @@
       ]
     }
   ],
+  "tryIt": {
+    "label": "Try it",
+    "text": "Choose a gesture, then move across the clay.",
+    "still": "clay-still.webp",
+    "alt": "A 3D-printed clay cup whose layers can be pushed in and pulled out.",
+    "gestures": {
+      "fist": "Fist, inwards",
+      "finger": "Finger, stay",
+      "palm": "Open palm, outwards"
+    }
+  },
   "exhibitions": [
     "Ars Electronica Festival, 2025",
     "Dutch Design Week, 2025",

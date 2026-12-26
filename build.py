@@ -84,6 +84,37 @@ def preload_cover(project):
     return f'  <link rel="preload" as="image" imagesrcset="{srcset}" imagesizes="150vw" fetchpriority="high">\n'
 
 
+def try_it(slug, number, item):
+    """Abschnitt zum Ausprobieren (nur bei "tryIt" in der Projektdatei). Anleitung und Knöpfe sind verborgen,
+    bis clay.js läuft: Ohne JavaScript oder WebGL steht nur das Standbild da."""
+    buttons = "".join(f'<button type="button" data-gesture="{key}" aria-pressed="{str(i == 0).lower()}">{e(label)}</button>'
+                      for i, (key, label) in enumerate(item["gestures"].items()))
+    return f"""    <section class="layer layer--try" aria-labelledby="s{number}">
+      <h2 class="layer__label" id="s{number}">{number:02d} / {e(item["label"])}</h2>
+      <div class="layer__grid">
+        <div class="layer__text">
+          <p class="try__hint" hidden>{e(item["text"])}</p>
+        </div>
+        <div class="layer__media">
+          <figure class="try">
+            <div class="clay"><img src="{{root}}assets/media/{slug}/{item["still"]}" width="840" height="1050" alt="{e(item["alt"])}" loading="lazy" decoding="async"></div>
+            <div class="try__set" role="group" aria-label="Choose a gesture" hidden>{buttons}</div>
+          </figure>
+        </div>
+      </div>
+    </section>"""
+
+
+def turn(previous, following):
+    """Das Seitenende: die Nachbarprojekte, gekippt wie auf Home. Das Bild ist hier nur Schmuck, der Titel steht darunter."""
+    def card(project, label, side):
+        silent = {**project, "cover": {**project["cover"], "alt": ""}}
+        return (f'<a class="turn__card turn__card--{side}" href="{{root}}work/{project["slug"]}/">{cover(silent, "45vw")}'
+                f'<span class="turn__label">{label}</span><span class="turn__title">{e(project["title"])}</span></a>')
+    return (f'<nav class="turn" aria-label="Projects">{card(previous, "Previous", "prev")}{card(following, "Next", "next")}'
+            f'<a class="turn__all" href="{{root}}index/">All projects</a></nav>')
+
+
 def tag_labels(project):
     return " · ".join(TAGS[t] for t in project["tags"])
 
@@ -186,14 +217,12 @@ def project_page(project, previous, following):
       </div>
     </section>""")
 
-    last = len(project["sections"]) + 1
+    if "tryIt" in project:
+        layers.append(try_it(slug, len(layers) + 1, project["tryIt"]))
+
+    last = len(layers) + 1
     exhibitions = "".join(f"<li>{e(x)}</li>" for x in project.get("exhibitions", []))
     links = "".join(f'<li><a href="{e(l["url"])}" rel="noopener">{e(l["label"])}</a></li>' for l in project.get("links", []))
-    pager = ""
-    if previous:
-        pager += f'<a class="pager__link" href="{{root}}work/{previous["slug"]}/"><span>Previous</span>{e(previous["title"])}</a>'
-    if following:
-        pager += f'<a class="pager__link pager__link--next" href="{{root}}work/{following["slug"]}/"><span>Next</span>{e(following["title"])}</a>'
 
     body = f"""  <main id="main" class="layers">
     <header class="layer layer--intro">
@@ -214,12 +243,12 @@ def project_page(project, previous, following):
         {f'<div><h3>Exhibitions &amp; presentations</h3><ul>{exhibitions}</ul></div>' if exhibitions else ''}
         {f'<div><h3>Links</h3><ul>{links}</ul></div>' if links else ''}
       </div>
-      <nav class="pager" aria-label="Projects">{pager}<a class="pager__link pager__link--all" href="{{root}}index/"><span>All projects</span>Index</a></nav>
+      {turn(previous, following)}
     {FOOTER}
     </section>
   </main>"""
     title = f'{project["title"]} – {SITE["name"]}'
-    return page("../../", title, project["oneLiner"], body, "page-project", scripts=["layers.js", "video.js"],
+    return page("../../", title, project["oneLiner"], body, "page-project", scripts=["layers.js", "video.js", *(["clay.js"] if "tryIt" in project else [])],
                 path=f"/work/{slug}/", og_image=f"assets/og/{slug}.jpg", head_extra=preload_cover(project),
                 early_script="enter.js", home_href=f"?at={slug}")
 
@@ -437,10 +466,11 @@ def covers_css(projects):
 def main():
     projects = load_projects()
     write("assets/css/covers.css", covers_css(projects))
-    for i, project in enumerate(projects):
-        previous = projects[i - 1] if i > 0 else None
-        following = projects[i + 1] if i < len(projects) - 1 else None
-        write(f"work/{project['slug']}/index.html", project_page(project, previous, following))
+    # Previous und Next folgen der Reihenfolge von Home und laufen endlos im Kreis wie dort (Entscheidung 26.12.).
+    # Der Index bleibt chronologisch.
+    circle = sorted(projects, key=lambda p: p.get("homeOrder", 99))
+    for i, project in enumerate(circle):
+        write(f"work/{project['slug']}/index.html", project_page(project, circle[i - 1], circle[(i + 1) % len(circle)]))
     write("index/index.html", index_page(projects))
     write("index.html", home_page(projects))
     write("about/index.html", about_page())
