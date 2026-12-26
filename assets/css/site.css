@@ -328,50 +328,40 @@ ul, ol { list-style: none; }
 .page-project .hero { z-index: 1; }   /* liegt beim Hineingleiten über der Einleitung */
 
 /* ---------- Mauszeiger ---------- */
-/* Runde Scheibe aus Milchglas (cursor.js), nur bei Mausbedienung. Der Systemzeiger wird erst
-   ausgeblendet, wenn die Scheibe wirklich da ist (Klasse js-cursor). */
+/* Felis Tag in Flieder (assets/cursor.svg, cursor.js), nur bei Mausbedienung. Gezeigt wird mit der linken
+   Ohrspitze. Der Systemzeiger wird erst ausgeblendet, wenn das Bild geladen ist (Klasse js-cursor). */
 .cursor { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .js-cursor, .js-cursor a, .js-cursor button { cursor: none; }
   .js-cursor .cursor {
-    --size: 24px;
+    --size: 46px;
     display: block; position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none;
   }
-  /* Die Scheibe selbst. Der dunkle Haarstrich außen hält sie auch auf Weiß sichtbar. */
-  .cursor::before {
-    content: ""; position: absolute; left: calc(var(--size) / -2); top: calc(var(--size) / -2);
-    width: var(--size); height: var(--size); border-radius: 50%;
-    background: rgb(169 178 255 / 0.32);
-    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
-    border: 1px solid rgb(255 255 255 / 0.9);
-    box-shadow: 0 0 0 1px rgb(14 14 16 / 0.22);
-    transition: width 0.3s ease, height 0.3s ease, left 0.3s ease, top 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
-  }
-  .cursor.is-link { --size: 40px; }
-  /* über Links größer, aber klar: Das Wort darunter bleibt lesbar */
-  .cursor.is-link::before { background: rgb(169 178 255 / 0.3); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .cursor.is-project { --size: 68px; }
-  .cursor.is-pressed::before { background: rgb(169 178 255 / 0.7); }
+  .js-cursor .cursor.is-link { --size: 56px; }
+  .js-cursor .cursor.is-project { --size: 92px; }
+  .js-cursor .cursor.is-pressed { --size: 42px; }
   .cursor.is-away { opacity: 0; }
-  /* Der Einzeiler des Projekts neben der Scheibe (nur Startseite). Er bricht um; am rechten Fensterrand
+  /* Die Ohrspitze liegt im Bild bei 30,7 % von links und 1,6 % von oben: Dieser Punkt sitzt genau an der Maus,
+     und um ihn dreht sich das Skateboard in der Kurve. */
+  .cursor__tag {
+    position: absolute; left: calc(var(--size) * -0.307); top: calc(var(--size) * -0.014);
+    width: var(--size); height: auto; max-width: none; transform-origin: 30.7% 1.6%;
+    transition: width 0.3s ease, left 0.3s ease, top 0.3s ease;
+  }
+  /* Der Einzeiler des Projekts neben dem Tag (nur Startseite). Er bricht um; am rechten Fensterrand
      klappt er nach links (Klasse is-flipped, cursor.js), damit er nicht abgeschnitten wird. */
   .cursor__label {
-    position: absolute; left: calc(var(--size) / 2 + 0.6rem); top: -0.75rem;
+    position: absolute; left: calc(var(--size) * 0.76); top: 0.5rem;
     width: max-content; max-width: 20rem; white-space: normal;
     font-family: var(--font-mono); font-size: var(--mono); line-height: 1.4;
     background: var(--white); color: var(--black); padding: 0.2rem 0.5rem;
   }
-  .cursor.is-flipped .cursor__label { left: auto; right: calc(var(--size) / 2 + 0.6rem); }
+  .cursor.is-flipped .cursor__label { left: auto; right: calc(var(--size) * 0.36); }
   .cursor__label:empty { display: none; }
-}
-/* Reduzierte Transparenz: schlichte getönte Fläche ohne Weichzeichner */
-@media (prefers-reduced-transparency: reduce) {
-  .cursor::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--lilac); }
 }
 
 /* ---------- About und Contact ---------- */
-/* Foto: ein einzelnes Bild ohne Effekt. Über dem Bild wird der Mauszeiger groß wie bei den Projektbildern
-   (data-cursor in about_page, cursor.js). */
+/* Foto: ein einzelnes Bild ohne Effekt */
 .portrait { position: relative; overflow: hidden; aspect-ratio: 2 / 3; max-height: 92svh; width: 100%; }
 .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 30%; }
 

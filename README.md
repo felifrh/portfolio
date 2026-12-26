@@ -18,7 +18,7 @@ so ausgeliefert, wie sie hier liegen.
 | `assets/js/nav.js` | Navigation verschwindet beim Herunterscrollen, kommt beim Hochscrollen zurück. |
 | `assets/js/home.js` | Home: Projekte auf dem endlosen Kreisbogen, Treiben, Klick-Übergang. Stellschrauben stehen oben im Skript. |
 | `assets/js/enter.js` | Projektseite: zweiter Teil des Übergangs von Home (Bild gleitet an seinen Platz). |
-| `assets/js/cursor.js` | Eigener Mauszeiger: runde Glasscheibe, über Projektbildern groß mit Titel und Jahr. |
+| `assets/js/cursor.js` | Eigener Mauszeiger: Felis Tag in Flieder (`assets/cursor.svg`), über Projektbildern groß mit dem Einzeiler des Projekts. |
 | `assets/js/pointer.js` | Gemeinsame Neigung aus der Mausposition für die räumlichen Effekte. Kein Handysensor. |
 | `assets/js/layers.js` | Projektseite: Ebenen schieben sich übereinander. |
 | `assets/js/video.js` | Projektseite: Videos starten erst im Bild, Schleifen lassen sich anhalten. |

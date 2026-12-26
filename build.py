@@ -302,7 +302,7 @@ def about_page():
     media = "{root}assets/media/about"
     body = f"""  <main id="main" class="about">
     <h1 class="visually-hidden">About {e(SITE["name"])}</h1>
-    <figure class="portrait" data-cursor="">
+    <figure class="portrait">
       <img src="{media}/portrait-1600.webp" srcset="{media}/portrait-900.webp 900w, {media}/portrait-1600.webp 1600w"
            sizes="(min-width: 900px) 45vw, 100vw" width="1600" height="2400" alt="{e(about["photoAlt"])}" fetchpriority="high">
     </figure>
