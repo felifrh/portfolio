@@ -49,6 +49,7 @@ Texte ändern: nur Schritt 3 bis 5.
 ## Felder einer Projektdatei
 
 - `sortKey` (jüngstes Jahr) und `order` bestimmen die Reihenfolge im Index, `homeOrder` die auf Home.
+- `searchTitle`: Titel im Browser-Tab und bei Google, nicht auf der Seite zu sehen. Für Home stehen `searchTitle` und `searchDescription` in `content/site.json`.
 - `tags`: höchstens zwei, mit den `id`s aus `content/site.json`.
 - `cover.focus`: Bildausschnitt als `[x0, y0, x1, y1]` in Pixeln des Bildes (nach einem Zuschnitt aus `image-edits.json`).
 - `cover.hero` (nur wenn nötig): eigener Ausschnitt für das große Bild oben auf der Projektseite. `point` ist der wichtige Punkt im Bild, `at` seine Höhe im Rahmen (0 oben, 1 unten), `zoom` die Vergrößerung am Handy, `wide` die am Desktop, `tall` ein anderer Punkt für das Handy. `cover.og`: eigener Ausschnitt für das Vorschaubild beim Teilen.
@@ -60,7 +61,6 @@ Texte ändern: nur Schritt 3 bis 5.
   oder `"controls"` (mit Ton und Bedienelementen, startet nie von selbst) oder `"auto"` (startet stumm von selbst, Bedienelemente für den Ton bleiben).
   `"clip": [Start, Dauer]` nimmt nur einen Ausschnitt in Sekunden. `"small": true` stellt zwei Bilder am Handy nebeneinander.
 - `links`: Liste aus `label` und `url`. Hier stehen auch die Vimeo-Links, solange ein Video nicht als Datei vorliegt.
-- `consent`: Hinweis zum Einverständnis gezeigter Personen. Erscheint nicht auf der Seite.
 
 ## Nicht ins Repository
 

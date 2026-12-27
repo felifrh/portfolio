@@ -8,6 +8,7 @@
   "tags": [
     "material-making"
   ],
+  "searchTitle": "Symbiotic Machine: Installation on the Energy Use of AI",
   "oneLiner": "An interactive installation that turns the hidden energy use of AI into a relationship you can see and feel.",
   "cover": {
     "file": "IMG_7707.jpg",
@@ -99,6 +100,5 @@
       "url": "https://www.hs-heilbronn.de/de/mirror_machines_0011"
     }
   ],
-  "video": null,
-  "consent": "Persons shown and named may be shown and named (Feli, 13.11.2026, E12)."
+  "video": null
 }

@@ -8,6 +8,7 @@
   "tags": [
     "identity-editorial"
   ],
+  "searchTitle": "something.beyond: Exhibition Identity, Dutch Design Week 2026",
   "oneLiner": "The visual identity and a smartphone website for Pforzheim University's exhibition at Dutch Design Week 2026.",
   "cover": {
     "file": "6ae4d8f94f2529ef485ba3e4_KatharinaWittemann_DDW26_poster.jpg",
@@ -75,6 +76,5 @@
       "url": "https://something-beyond.de"
     }
   ],
-  "video": null,
-  "consent": "Persons shown and named may be shown and named (Feli, 13.11.2026, E12)."
+  "video": null
 }

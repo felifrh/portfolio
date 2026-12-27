@@ -8,6 +8,7 @@
   "tags": [
     "installation-exhibition"
   ],
+  "searchTitle": "Auratic Digitalism: Four Experiments on Digital Aura",
   "oneLiner": "Four experiments on whether digital applications can create an aura.",
   "cover": {
     "file": "auraticdigitalism-25.jpg",
@@ -101,6 +102,5 @@
       "url": "https://vimeo.com/941021172"
     }
   ],
-  "video": null,
-  "consent": "Persons shown and named may be shown and named (Feli, 13.11.2026, E12)."
+  "video": null
 }

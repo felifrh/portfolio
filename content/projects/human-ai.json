@@ -8,6 +8,7 @@
   "tags": [
     "interface-realtime"
   ],
+  "searchTitle": "Human AI: Interactive Installation on Emotions and AI",
   "oneLiner": "An interactive installation that makes emotions in a conversation with an AI visible.",
   "cover": {
     "file": "IMG_8920.jpg",
@@ -102,6 +103,5 @@
       "url": "https://www.art-design.fraunhofer.de/de/programme/artist-designer-in-lab/-human-ai----foerderung-von-empathischer-mensch-ki-interaktionsg.html"
     }
   ],
-  "video": null,
-  "consent": "Persons shown and named may be shown and named (Feli, 13.11.2026, E12)."
+  "video": null
 }

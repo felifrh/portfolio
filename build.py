@@ -400,7 +400,7 @@ def project_page(project, previous, following):
     {FOOTER}
     </section>
   </main>"""
-    title = f'{project["title"]} – {SITE["name"]}'
+    title = f'{project["searchTitle"]} – {SITE["name"]}'       # steht im Browser-Tab und bei Google, nicht auf der Seite
     return page("../../", title, project["oneLiner"], body, "page-project", scripts=["layers.js", "video.js", *(["clay.js"] if "tryIt" in project else []), *(["vimeo.js"] if film else []), *(["shirts.js"] if any("shirts" in s for s in project["sections"]) else [])],
                 path=f"/work/{slug}/", og_image=f"assets/og/{slug}.jpg", head_extra=preload_cover(project), frames="https://player.vimeo.com" if film else "'none'",
                 early_script="enter.js", home_href=f"?at={slug}", data=work(project))
@@ -435,7 +435,7 @@ def index_page(projects):
     </ol>
     {FOOTER}
   </main>"""
-    return page("../", f'Index – {SITE["name"]}', "All projects by Felicitas Ferch.", body, "page-index",
+    return page("../", f'Projects – {SITE["name"]}, Interaction Designer', "All projects by Felicitas Ferch.", body, "page-index",
                 scripts=["filter.js", "preview.js"], path="/index/")
 
 
@@ -494,7 +494,7 @@ def home_page(projects):
   </main>
 {glimpse_panel()}
 {json_block("progress", PROGRESS)}"""
-    return page("./", SITE["name"], SITE["description"], body, "page-home", scripts=["home.js"], path="/", data=[website(), person()])
+    return page("./", SITE["searchTitle"], SITE["searchDescription"], body, "page-home", scripts=["home.js"], path="/", data=[website(), person()])
 
 
 def about_page():
@@ -547,7 +547,7 @@ def about_page():
   </main>
 {glimpse_panel(tag=True)}
 {json_block("pieces", ABOUT["pieces"])}"""
-    return page("../", f'About – {SITE["name"]}', SITE["description"], body, "page-about", scripts=["about.js", "portrait.js", "tag.js"], path="/about/",
+    return page("../", f'About {SITE["name"]} – Designer and Researcher', SITE["description"], body, "page-about", scripts=["about.js", "portrait.js", "tag.js"], path="/about/",
                 data=[{"@type": "ProfilePage", "url": SITE["url"] + "/about/", "mainEntity": person()}])
 
 

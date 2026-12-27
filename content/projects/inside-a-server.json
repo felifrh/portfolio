@@ -8,6 +8,7 @@
   "tags": [
     "interface-realtime"
   ],
+  "searchTitle": "inside a server: AR Application about the Internet",
   "oneLiner": "An AR application that takes you on a journey through the internet, from node to node.",
   "cover": {
     "file": "Pasted image 20261101185128.png",
@@ -73,6 +74,5 @@
       "url": "https://vimeo.com/507229951"
     }
   ],
-  "video": null,
-  "consent": "Persons shown and named may be shown and named (Feli, 13.11.2026, E12)."
+  "video": null
 }

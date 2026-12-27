@@ -8,6 +8,7 @@
   "tags": [
     "interface-realtime"
   ],
+  "searchTitle": "Active Wear: AR and Screen Print Installation on Digital Activism",
   "oneLiner": "An installation of twenty shirts that explores digital activism and the emotions behind it.",
   "cover": {
     "file": "screen-video-activewear.png",
@@ -286,6 +287,5 @@
       "url": "https://vimeo.com/940988151"
     }
   ],
-  "video": null,
-  "consent": "Persons shown and named may be shown and named (Feli, 13.11.2026, E12)."
+  "video": null
 }
