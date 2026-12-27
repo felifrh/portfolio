@@ -246,7 +246,33 @@ def asset_version():
     return digest.hexdigest()[:8]
 
 
-def page(root, title, description, body, body_class="", scripts=(), early_script="", head_extra="", path=None, og_image="assets/og/default.jpg", home_href="", frames="'none'"):
+def person():
+    """Wer hinter der Seite steht, für Suchmaschinen (schema.org). Nur Angaben, die auch sichtbar auf der Seite stehen."""
+    return {"@type": "Person", "@id": SITE["url"] + "/#feli", "name": SITE["name"], "alternateName": "Feli Ferch", "url": SITE["url"] + "/",
+            "image": SITE["url"] + "/assets/media/about/portrait-wide.webp", "jobTitle": "Interaction Designer", "description": SITE["description"],
+            "affiliation": {"@type": "CollegeOrUniversity", "name": "Pforzheim University", "alternateName": "Hochschule Pforzheim"},
+            "sameAs": [link["url"] for link in ABOUT["contact"]["links"] if link["url"].startswith("https://")]}
+
+
+def website():
+    return {"@type": "WebSite", "@id": SITE["url"] + "/#site", "name": SITE["name"], "alternateName": ["Feli Ferch", "feliferch.com"],
+            "url": SITE["url"] + "/", "inLanguage": "en", "publisher": {"@id": SITE["url"] + "/#feli"}}
+
+
+def work(project):
+    """Ein Projekt für Suchmaschinen. Steht im Team „with …“, wird die Person mitgenannt."""
+    url, team = f"{SITE['url']}/work/{project['slug']}/", project["facts"].get("Team", "")
+    makers = [{"@type": "Person", "@id": SITE["url"] + "/#feli", "name": SITE["name"], "url": SITE["url"] + "/"}]
+    if team.startswith("with "):
+        makers.append({"@type": "Person", "name": team.removeprefix("with ")})
+    return [{"@type": "CreativeWork", "@id": url + "#work", "name": project["title"], "description": project["oneLiner"], "url": url,
+             "image": f"{SITE['url']}/assets/og/{project['slug']}.jpg", "creator": makers, "keywords": [TAGS[t] for t in project["tags"]]},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Projects", "item": SITE["url"] + "/index/"},
+                {"@type": "ListItem", "position": 2, "name": project["title"], "item": url}]}]
+
+
+def page(root, title, description, body, body_class="", scripts=(), early_script="", head_extra="", path=None, og_image="assets/og/default.jpg", home_href="", frames="'none'", data=None, index=True):
     """Das Gerüst jeder Seite. 'root' ist der Weg zurück zur obersten Ebene, z. B. '../../'."""
     v = asset_version()
     script_tags = "\n".join(f'  <script type="module" src="{root}assets/js/{s}?v={v}"></script>'
@@ -263,6 +289,10 @@ def page(root, title, description, body, body_class="", scripts=(), early_script
                  f'  <meta property="og:url" content="{url}">\n  <meta property="og:image" content="{image}">\n'
                  f'  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">\n'
                  f'  <meta name="twitter:card" content="summary_large_image">\n')
+    if not index:
+        share += '  <meta name="robots" content="noindex">\n'
+    if data:                                               # für Suchmaschinen, auf der Seite nicht zu sehen
+        share += f'  <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": data}, ensure_ascii=False).replace("</", "<\\/")}</script>\n'
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -373,7 +403,7 @@ def project_page(project, previous, following):
     title = f'{project["title"]} – {SITE["name"]}'
     return page("../../", title, project["oneLiner"], body, "page-project", scripts=["layers.js", "video.js", *(["clay.js"] if "tryIt" in project else []), *(["vimeo.js"] if film else []), *(["shirts.js"] if any("shirts" in s for s in project["sections"]) else [])],
                 path=f"/work/{slug}/", og_image=f"assets/og/{slug}.jpg", head_extra=preload_cover(project), frames="https://player.vimeo.com" if film else "'none'",
-                early_script="enter.js", home_href=f"?at={slug}")
+                early_script="enter.js", home_href=f"?at={slug}", data=work(project))
 
 
 def project_rows(projects, sizes="(min-width: 900px) 22rem, 5rem", cursor_label=False):
@@ -464,7 +494,7 @@ def home_page(projects):
   </main>
 {glimpse_panel()}
 {json_block("progress", PROGRESS)}"""
-    return page("./", SITE["name"], SITE["description"], body, "page-home", scripts=["home.js"], path="/")
+    return page("./", SITE["name"], SITE["description"], body, "page-home", scripts=["home.js"], path="/", data=[website(), person()])
 
 
 def about_page():
@@ -517,7 +547,8 @@ def about_page():
   </main>
 {glimpse_panel(tag=True)}
 {json_block("pieces", ABOUT["pieces"])}"""
-    return page("../", f'About – {SITE["name"]}', SITE["description"], body, "page-about", scripts=["about.js", "portrait.js", "tag.js"], path="/about/")
+    return page("../", f'About – {SITE["name"]}', SITE["description"], body, "page-about", scripts=["about.js", "portrait.js", "tag.js"], path="/about/",
+                data=[{"@type": "ProfilePage", "url": SITE["url"] + "/about/", "mainEntity": person()}])
 
 
 def mail_entities():
@@ -569,7 +600,7 @@ def legal_page():
 {LEGAL_TEXT.replace("{mail}", mail_entities())}
     {FOOTER}
   </main>"""
-    return page("../", f'Legal – {SITE["name"]}', "Imprint (Impressum) and privacy information for feliferch.com. The website sets no cookies and does not track visitors.", body, path="/legal/")
+    return page("../", f'Legal – {SITE["name"]}', "Imprint (Impressum) and privacy information for feliferch.com. The website sets no cookies and does not track visitors.", body, path="/legal/", index=False)   # die Privatadresse soll nicht in Suchergebnissen stehen
 
 
 def redirect_page(target, title):
@@ -604,9 +635,15 @@ def not_found_page():
 
 
 def sitemap(projects):
-    paths = ["/", "/index/", "/about/", "/legal/"] + [f"/work/{p['slug']}/" for p in projects]
-    rows = "\n".join(f"  <url><loc>{SITE['url']}{p}</loc></url>" for p in paths)
-    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}\n</urlset>\n'
+    """Alle Seiten für Suchmaschinen, bei den Projekten mit ihren Bildern (für die Bildersuche). Legal fehlt absichtlich."""
+    rows = [f"  <url><loc>{SITE['url']}{path}</loc></url>" for path in ("/", "/index/", "/about/")]
+    for p in projects:
+        html = (ROOT / f"work/{p['slug']}/index.html").read_text(encoding="utf-8").split('class="turn"')[0]
+        files = dict.fromkeys(re.findall(rf'<img[^>]*? src="[./]*(assets/media/{p["slug"]}/[^"?]+)"', html))
+        images = "".join(f"<image:image><image:loc>{SITE['url']}/{f}</image:loc></image:image>" for f in files)
+        rows.append(f"  <url><loc>{SITE['url']}/work/{p['slug']}/</loc>{images}</url>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "\n".join(rows) + "\n</urlset>\n")
 
 
 def covers_css(projects):

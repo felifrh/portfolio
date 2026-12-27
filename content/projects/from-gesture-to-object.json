@@ -43,7 +43,7 @@
     {
       "label": "Question",
       "text": [
-        "What if we could interact with machines in a more intuitive way? 3D printing turns data into matter, but before anything becomes tangible you need modelling software, slicing and G-code. In this process the body has become a side character.",
+        "What if we could interact with machines in a more intuitive way? 3D printing turns data into matter, but before anything becomes tangible you need modeling software, slicing and G-code. In this process the body has become a side character.",
         "From Gesture to Object brings it back. A clay 3D printer follows the movements of a hand in real time, without CAD software. I also considered voice, drawing, haptic feedback and biometric data. Gestures were the most promising, because they combine intuitive expression with structured control."
       ],
       "media": [
