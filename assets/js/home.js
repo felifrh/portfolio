@@ -325,5 +325,7 @@ if (stage && !calm) {
   const show = new URLSearchParams(location.search).get("show");
   const shown = show && [...bubbles].find((sat) => progress[sat.dataset.item].title.toLowerCase().replaceAll(" ", "-") === show);
   if (show) history.replaceState(history.state, "", location.pathname);
-  if (shown) setTimeout(() => shown.points && shown.click(), 700);
+  const arrived = performance.now();
+  const reveal = () => (shown.points && performance.now() - arrived > 700 ? shown.click() : requestAnimationFrame(reveal));
+  if (shown) requestAnimationFrame(reveal);
 }
