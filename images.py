@@ -68,7 +68,8 @@ def main(source_dir):
             if not found:
                 print(f"FEHLT  {slug}: {filename}")
                 continue
-            image = ImageOps.exif_transpose(Image.open(found[0])).convert("RGB")
+            image = ImageOps.exif_transpose(Image.open(found[0]))
+            image = image.convert("RGBA" if "A" in image.getbands() else "RGB")   # freigestellte Bilder bleiben durchsichtig
             change = edits.get(f"{slug}/{filename}", {})
             image = apply_edit(image, change)
             w, h = image.size

@@ -323,20 +323,20 @@ def project_page(project, previous, following):
         text = "\n".join(f"          <p>{rich(p)}</p>" for p in section["text"])
         media, wide = media_rows(slug, section["media"]) if section.get("media") else ("", False)
         extra = ""
-        if "shirts" in section:                            # nur Active Wear: Zeichnung neben dem Text, darunter die Übersicht
+        if "shirts" in section:                            # nur Active Wear: zuerst die Übersicht, darunter Text und Zeichnung zum Aufbau
             media = f'<div class="anatomy">{(ROOT / "content/shirt-structure.html").read_text(encoding="utf-8")}</div>'
-            extra = "\n" + shirts(slug, section["shirts"])
+            extra = shirts(slug, section["shirts"]) + "\n"
         kind = " layer--wide" if wide else ""
         layers.append(f"""    <section class="layer{kind}" aria-labelledby="s{number}">
       <h2 class="layer__label" id="s{number}">{number:02d} / {e(section["label"])}</h2>
-      <div class="layer__grid">
+{extra}      <div class="layer__grid">
         <div class="layer__text">
 {text}
         </div>
         <div class="layer__media">
           {media}
         </div>
-      </div>{extra}
+      </div>
     </section>""")
 
     if "tryIt" in project:

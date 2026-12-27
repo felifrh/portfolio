@@ -49,16 +49,6 @@
       2000
     ]
   },
-  "active-wear/Pasted image 20261031193510.png": {
-    "name": "pasted-image-20261031193510",
-    "w": 2160,
-    "h": 1127,
-    "widths": [
-      640,
-      1200,
-      2000
-    ]
-  },
   "active-wear/IMG_7543.jpg": {
     "name": "img-7543",
     "w": 3901,
@@ -680,6 +670,60 @@
     "widths": [
       640,
       1167
+    ]
+  },
+  "active-wear/active-wear-ar-moving-social.png": {
+    "name": "active-wear-ar-moving-social",
+    "w": 760,
+    "h": 1549,
+    "widths": [
+      640,
+      760
+    ]
+  },
+  "active-wear/active-wear-ar-being-close.png": {
+    "name": "active-wear-ar-being-close",
+    "w": 760,
+    "h": 1549,
+    "widths": [
+      640,
+      760
+    ]
+  },
+  "active-wear/active-wear-ar-sounds-like.png": {
+    "name": "active-wear-ar-sounds-like",
+    "w": 760,
+    "h": 1549,
+    "widths": [
+      640,
+      760
+    ]
+  },
+  "active-wear/active-wear-ar-signs.png": {
+    "name": "active-wear-ar-signs",
+    "w": 760,
+    "h": 1549,
+    "widths": [
+      640,
+      760
+    ]
+  },
+  "active-wear/active-wear-ar-safety-matters.png": {
+    "name": "active-wear-ar-safety-matters",
+    "w": 760,
+    "h": 1549,
+    "widths": [
+      640,
+      760
+    ]
+  },
+  "active-wear/active-wear-ar-reaction.png": {
+    "name": "active-wear-ar-reaction",
+    "w": 760,
+    "h": 1549,
+    "widths": [
+      640,
+      760
     ]
   }
 }

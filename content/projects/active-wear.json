@@ -71,13 +71,33 @@
     {
       "label": "Passive and proactive",
       "text": [
-        "As in social movements, some take part quietly and others call for action. Seven shirts stay analogue. Thirteen react when they are scanned with a smartphone, without any menu in between:",
-        "**Democratic** and **Decisions** ask you to agree or disagree with the sentence \"The state must take action!\" and reveal its context only afterwards. **(Un)changeable** invites you to post a wish for the future, then swaps words in it. **Safety Matters** seems to hack the phone: the screen slowly turns black while it vibrates. **Reaction** shows a large button and counts an e-mail to politicians with every tap."
+        "As in social movements, some take part quietly and others call for action. Seven shirts stay analogue. Thirteen react when they are scanned with a smartphone, without any menu in between.",
+        "Some interactions encourage critical questioning, others provoke with activist practices."
       ],
       "media": [
         {
-          "file": "Pasted image 20261031193510.png",
-          "alt": "Four phone screens of the AR layer: a golden sphere on a shirt, a yellow panel with a date and place of a protest, large yellow lettering and a counter above a glowing button, showing a few interaction possibilities."
+          "file": "active-wear-ar-moving-social.png",
+          "alt": "Phone screen, Moving Social: green and blue digital shirts float in the room; a list at the top counts topics such as environment, civil rights and work."
+        },
+        {
+          "file": "active-wear-ar-being-close.png",
+          "alt": "Phone screen, Being Close: the sentence “Kein Mensch ist illegal!” (No human is illegal!) floats in yellow letters in front of the shirt."
+        },
+        {
+          "file": "active-wear-ar-sounds-like.png",
+          "alt": "Phone screen, Sounds Like: a large, dark green, shimmering shape made from the sound of a demonstration covers the shirt."
+        },
+        {
+          "file": "active-wear-ar-signs.png",
+          "alt": "Phone screen, Signs: a golden sign in front of the shirt says in German that communication on social media is not only positive."
+        },
+        {
+          "file": "active-wear-ar-safety-matters.png",
+          "alt": "Phone screen, Safety Matters: a black spot spreads over the shirt, with the words “Systemzugriff erlaubt” (system access allowed) and the number 13."
+        },
+        {
+          "file": "active-wear-ar-reaction.png",
+          "alt": "Phone screen, Reaction: a large golden button in front of the shirt; the counter above it says “17 Mal versendet” (sent 17 times)."
         }
       ]
     },
@@ -126,13 +146,13 @@
           "file": "moving-social",
           "title": "Moving Social",
           "topic": "Social movements",
-          "work": "AR infographic: the most popular parties on the internet in Germany, 2023"
+          "work": "AR infographic: the main topics of activist movements worldwide"
         },
         {
           "file": "social-moving",
           "title": "Social Moving",
           "topic": "Social movements",
-          "work": "AR infographic: the main topics of activist movements worldwide"
+          "work": "AR infographic: the most popular parties on the internet in Germany, 2023"
         },
         {
           "file": "being-close",
