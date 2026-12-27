@@ -104,7 +104,7 @@
     {
       "label": "All shirts",
       "text": [
-        "All shirts share the same structure: a woven label in the neck, one print on the front, one on the back and a short text on the inside. The title runs across both sides, so the front often shows only half of it."
+        "All shirts share the same structure: a custom woven label with the project title in the neck, one print on the front, one on the back and a short text on the inside. The title runs across both sides, so the front often shows only half of it."
       ],
       "shirts": [
         {

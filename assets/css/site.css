@@ -229,9 +229,9 @@ ul, ol { list-style: none; }
 .anatomy { grid-column: 1 / -1; display: grid; gap: 2rem var(--pad); }
 .anatomy figure { grid-column: auto; }
 .anatomy svg { display: block; width: 100%; overflow: visible; }
-.anatomy .cloth { fill: var(--warm-grey); } .anatomy .inside { fill: #d9d5ce; } .anatomy .black { fill: var(--black); }
+.anatomy .cloth { fill: var(--warm-grey); } .anatomy .inside { fill: #d9d5ce; }
 .anatomy .lilac { fill: var(--lilac); } .anatomy .yellow { fill: #edff4f; }   /* Gelb der App */
-.anatomy text { font: 12px var(--font-mono); text-anchor: middle; fill: var(--black); } .anatomy .start { text-anchor: start; }
+.anatomy text { font: 12px var(--font-mono); text-anchor: middle; fill: var(--black); } .anatomy .end { text-anchor: end; }
 .anatomy .lead { fill: none; stroke: var(--black); }
 .anatomy figcaption { text-align: center; font-family: var(--font-mono); font-size: var(--mono); }
 .shirts { display: grid; justify-items: center; padding-top: calc(var(--nav-height) + 1.5rem); }
