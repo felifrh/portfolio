@@ -36,6 +36,10 @@
         {
           "file": "Pasted image 20261101185128.png",
           "alt": "The LED wall: eight shapes such as a star, a wave and a cloud glow in blue and white on black and are connected by thin lines, functioning as AR markers; a tablet below shows the same network."
+        },
+        {
+          "file": "inside-a-server-wall.jpg",
+          "alt": "The whole wall in a dark room, tinted blue by its own light: the shapes glow while a person reaches towards them."
         }
       ]
     },
@@ -51,8 +55,10 @@
           "alt": "A hand holds a tablet in front of the black wall; on the screen, white particles gather around the star that glows blue on the wall behind it."
         },
         {
-          "file": "inside-a-server-wall.jpg",
-          "alt": "The whole wall in a dark room, tinted blue by its own light: the shapes glow while a person reaches towards them."
+          "file": "inside-a-server-film.png",
+          "vimeo": "507229951",
+          "title": "Inside a server, film",
+          "alt": "Still from the film: a finger taps a blue star shape on the tablet, surrounded by white points of light."
         }
       ]
     }

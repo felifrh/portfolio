@@ -654,5 +654,32 @@
     "w": 720,
     "h": 1280,
     "video": true
+  },
+  "active-wear/active-wear-film.png": {
+    "name": "active-wear-film",
+    "w": 1167,
+    "h": 655,
+    "widths": [
+      640,
+      1167
+    ]
+  },
+  "auratic-digitalism/auratic-digitalism-film.png": {
+    "name": "auratic-digitalism-film",
+    "w": 1167,
+    "h": 655,
+    "widths": [
+      640,
+      1167
+    ]
+  },
+  "inside-a-server/inside-a-server-film.png": {
+    "name": "inside-a-server-film",
+    "w": 1167,
+    "h": 655,
+    "widths": [
+      640,
+      1167
+    ]
   }
 }

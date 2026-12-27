@@ -515,7 +515,7 @@ LEGAL_TEXT = """
 
     <h2 id="privacy">Privacy</h2>
     <h3>In short</h3>
-    <p>This website does not use cookies, analytics, tracking, contact forms, external fonts, external scripts or embedded third-party content that loads by itself. Fonts, images and videos are hosted on the same server as the pages. The only exception is one film on Vimeo, and it loads only if you press Play (see below).</p>
+    <p>This website does not use cookies, analytics, tracking, contact forms, external fonts, external scripts or embedded third-party content that loads by itself. Fonts, images and videos are hosted on the same server as the pages. The only exceptions are four films on Vimeo, and they load only if you press Play (see below).</p>
     <h3>Controller</h3>
     <p>Felicitas Ferch, Hohenstaufenstr. 34, 75177 Pforzheim, Germany. Email: <a href="mailto:{mail}">{mail}</a>. I have not appointed a data protection officer.</p>
     <h3>Hosting</h3>
@@ -524,8 +524,8 @@ LEGAL_TEXT = """
     <p>The domain feliferch.com is registered with Checkdomain. Checkdomain handles the domain name system; visitors' browsers may query it to find this website.</p>
     <h3>Data in your browser</h3>
     <p>The website itself stores nothing on your device and does not access its sensors.</p>
-    <h3>Film on Vimeo</h3>
-    <p>The film on the project page "inter" is hosted by Vimeo (Vimeo.com, Inc., USA). Until you press Play, you only see a still image from this website and no data is sent to Vimeo. If you press Play, your browser connects to Vimeo and transmits data such as your IP address, browser type and the page you are on, and Vimeo may store data in your browser. The player is requested with Vimeo's "do not track" setting. The legal basis is your consent, given by pressing Play (Art. 6(1)(a) GDPR, § 25 (1) TDDDG). Vimeo's own privacy policy applies to this processing.</p>
+    <h3>Films on Vimeo</h3>
+    <p>The films on the project pages Active Wear, Auratic Digitalism, inter and inside a server are hosted by Vimeo (Vimeo.com, Inc., USA). Until you press Play, you only see a still image from this website and no data is sent to Vimeo. If you press Play, your browser connects to Vimeo and transmits data such as your IP address, browser type and the page you are on, and Vimeo may store data in your browser. The player is requested with Vimeo's "do not track" setting. The legal basis is your consent, given by pressing Play (Art. 6(1)(a) GDPR, § 25 (1) TDDDG). Vimeo's own privacy policy applies to this processing.</p>
     <h3>External links</h3>
     <p>Links to other websites (for example Instagram, LinkedIn and Vimeo) are plain links. Data is only sent to those providers if you click one, and their own privacy statements then apply.</p>
     <h3>Email</h3>
