@@ -44,8 +44,10 @@ def load_projects():
 # ---------- Bausteine ----------
 
 def rich(text):
-    """Text für HTML. **So** geschriebene Wörter werden fett, zum Beispiel die Namen der Exponate."""
-    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", e(text))
+    """Text für HTML. **So** geschriebene Wörter werden fett, zum Beispiel die Namen der Exponate.
+    [Text](Adresse) wird ein Link."""
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", e(text))
+    return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', text)
 
 
 def listed(item):
@@ -91,7 +93,7 @@ def ratio(slug, item):
 
 def is_small(slug, item):
     """Kleine Bilder (unter 1000 px) stehen am Handy zu zweit nebeneinander."""
-    return item.get("type") != "video" and MEDIA[f"{slug}/{item['file']}"]["w"] < 1000
+    return item.get("type") != "video" and ("small" in item or MEDIA[f"{slug}/{item['file']}"]["w"] < 1000)
 
 
 def figure(slug, item, share=0.55, solo=False, small=False):

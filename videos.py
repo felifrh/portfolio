@@ -45,8 +45,10 @@ def main(source_dir):
                 # Verkleinern (nie vergrößern), gerade Pixelmaße, Metadaten entfernen, schneller Start im Browser
                 scale = (f"scale='if(gt(iw,ih),min({MAX_EDGE},iw),-2)':'if(gt(iw,ih),-2,min({MAX_EDGE},ih))',"
                          "scale=trunc(iw/2)*2:trunc(ih/2)*2")
+                # "clip": [Start, Dauer] in Sekunden nimmt nur einen Ausschnitt. Mehr als 30 Bilder pro Sekunde braucht es nicht.
+                clip = ["-ss", str(item["clip"][0]), "-t", str(item["clip"][1])] if "clip" in item else []
                 audio = ["-an"] if item["mode"] == "loop" else ["-c:a", "aac", "-b:a", "96k"]
-                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(found[0]), "-vf", scale,
+                subprocess.run(["ffmpeg", "-v", "error", "-y", *clip, "-i", str(found[0]), "-vf", scale + (",fps=30" if clip else ""),
                                 "-c:v", "libx264", "-crf", QUALITY, "-preset", "slow", "-pix_fmt", "yuv420p",
                                 "-map_metadata", "-1", "-movflags", "+faststart", *audio, str(target)], check=True)
             # Poster: ein Standbild, das gezeigt wird, bevor das Video lädt

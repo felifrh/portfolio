@@ -62,5 +62,33 @@
     "widths": [
       2800
     ]
+  },
+  "from-gesture-to-object/IMG_3761.JPG": {
+    "gamma": 1.25,
+    "white": 225
+  },
+  "from-gesture-to-object/IMG_5717.JPG": {
+    "crop": [
+      1000,
+      16,
+      2550,
+      1600
+    ]
+  },
+  "from-gesture-to-object/IMG_5721.JPG": {
+    "crop": [
+      770,
+      16,
+      2550,
+      1800
+    ]
+  },
+  "from-gesture-to-object/IMG_5724.JPG": {
+    "crop": [
+      960,
+      16,
+      2550,
+      1766
+    ]
   }
 }

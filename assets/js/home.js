@@ -319,4 +319,11 @@ if (stage && !calm) {
   window.addEventListener("resize", measure);
   measure();
   requestAnimationFrame(frame);
+
+  // Links von Projektseiten: "?show=<titel>" öffnet den Einblick eines Projekts in Arbeit, sobald seine Blase gezeichnet ist.
+  // Ohne Bewegung (Liste statt Bogen) führt der Zusatz "#progress-title" im selben Link zum Abschnitt "In progress".
+  const show = new URLSearchParams(location.search).get("show");
+  const shown = show && [...bubbles].find((sat) => progress[sat.dataset.item].title.toLowerCase().replaceAll(" ", "-") === show);
+  if (show) history.replaceState(history.state, "", location.pathname);
+  if (shown) setTimeout(() => shown.points && shown.click(), 700);
 }

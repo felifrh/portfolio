@@ -54,27 +54,52 @@
       ]
     },
     {
-      "label": "Language",
+      "label": "Version 1: Realtime Data Input",
       "text": [
-        "A gesture for a machine has to feel natural, be unambiguous and not tire the hand. My first version used both hands and moved the printer on two axes, with a pen instead of the nozzle. Later the camera moved above the workspace: a circle follows the hand and draws its path as a line.",
-        "From this I developed a concept that works like throwing on a potter's wheel. First the hand draws the base, then a second line pulls up the walls, and finally the form is refined. Each step stays simple, and the result can always be printed."
+        "A gesture for a machine has to feel natural, be unambiguous and not tire the hand. My first version used both hands and moved the printer on two axes, with a pen instead of the nozzle.",
+        "First I tested the connection to the Lutum 4.6: whether the printer allows realtime data input, and how responsive or delayed the interaction is. For this, I attached a pen to the x axis. With one hand, people could show the printer where to move; the other hand functioned as pen up and pen down."
       ],
       "media": [
         {
-          "file": "gesture-hallo.png",
-          "alt": "The word hallo, drawn as a thick white line on a dark ground."
+          "type": "video",
+          "file": "IMG_3800.MOV",
+          "mode": "loop",
+          "clip": [
+            18.5,
+            13
+          ],
+          "alt": "Two hands move over a black plinth with white corner marks; next to it, the printer moves a blue pen across a sheet of paper. The wall behind is covered with drawings."
         },
         {
-          "file": "gesture-line.png",
-          "alt": "A looping, wave-like white line on a dark ground."
+          "file": "IMG_3761.JPG",
+          "alt": "A pen on the printer above translucent paper, with an angular line drawing of a lion's face and the long shadow of the pen."
+        },
+        {
+          "file": "IMG_4110.JPG",
+          "alt": "A hand holds a small printed clay bowl with fine layers; next to it lies a sheet full of crossing black pen lines."
+        },
+        {
+          "file": "IMG_5717.JPG",
+          "small": true,
+          "alt": "Pen drawing by the printer: a thin blue line winds inwards in an angular spiral."
+        },
+        {
+          "file": "IMG_5721.JPG",
+          "small": true,
+          "alt": "Pen drawing by the printer: many layers of blue lines on top of each other, dense and almost black in places."
+        },
+        {
+          "file": "IMG_5724.JPG",
+          "small": true,
+          "alt": "Pen drawing by the printer: a face with curly hair, made of angular blue lines."
         }
       ]
     },
     {
-      "label": "Real time",
+      "label": "Final setup",
       "text": [
-        "The exhibited version reduces this to one small cylinder and three gestures, because that shows the change most clearly and uses little clay. A fist moves the print path 3 mm inwards, a pointing finger leaves it where it is, an open palm moves it 3 mm outwards.",
-        "Google MediaPipe recognizes the hand through an ordinary webcam. A Python script sends the G-code to the printer in packets of five lines and changes the path as soon as it detects a gesture. A slight delay remains, which I balanced with the printing speed."
+        "The final exhibited version enabled printing with pre-prepared clay and three gestures. The base shape was a small cylinder, because that shows the change most clearly and uses little clay. A fist moves the print path 3 mm inwards, a pointing finger leaves it where it is, an open palm moves it 3 mm outwards.",
+        "Google MediaPipe recognizes the hand through an ordinary webcam. A Python script sends the G-code to the printer in packets and changes the path as soon as it detects a gesture. A slight delay remains, which I balanced with the printing speed."
       ],
       "media": [
         {
@@ -91,7 +116,8 @@
       "label": "Objects",
       "text": [
         "Clay is forgiving, and it keeps what happened. Every object starts from the same cylinder, yet no two are alike: tremors, hesitations and flowing movements stay visible in the layers. The objects do not follow the usual 3D-printing look. They are a physical archive of gestural communication.",
-        "Two things stayed with me. Limits help: clear steps give more confidence than complete freedom. And something is still missing: the hand never touches the clay, and the clay does not answer. This is where my master's thesis, Gestured Matter, continues."
+        "Moreover, the cups usually didn't just capture the movements of one single person, but of several: sometimes ten people passing by and interacting, each leaving their imprint.",
+        "What I learned is that limits help: clear steps give more confidence than complete freedom. This is where my master's thesis, [Gestured Matter](../../?show=gestured-matter#progress-title), continues."
       ],
       "media": [
         {

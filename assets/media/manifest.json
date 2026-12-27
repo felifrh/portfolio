@@ -550,26 +550,6 @@
       1614
     ]
   },
-  "from-gesture-to-object/gesture-hallo.png": {
-    "name": "gesture-hallo",
-    "w": 1427,
-    "h": 1185,
-    "widths": [
-      640,
-      1200,
-      1427
-    ]
-  },
-  "from-gesture-to-object/gesture-line.png": {
-    "name": "gesture-line",
-    "w": 1790,
-    "h": 1685,
-    "widths": [
-      640,
-      1200,
-      1790
-    ]
-  },
   "human-ai/IMG_7893.jpeg": {
     "name": "img-7893",
     "w": 3024,
@@ -618,5 +598,61 @@
       640,
       932
     ]
+  },
+  "from-gesture-to-object/IMG_3761.JPG": {
+    "name": "img-3761",
+    "w": 1932,
+    "h": 2576,
+    "widths": [
+      640,
+      1200,
+      1800
+    ]
+  },
+  "from-gesture-to-object/IMG_4110.JPG": {
+    "name": "img-4110",
+    "w": 1932,
+    "h": 2576,
+    "widths": [
+      640,
+      1200,
+      1800
+    ]
+  },
+  "from-gesture-to-object/IMG_5717.JPG": {
+    "name": "img-5717",
+    "w": 1550,
+    "h": 1584,
+    "widths": [
+      640,
+      1200,
+      1550
+    ]
+  },
+  "from-gesture-to-object/IMG_5721.JPG": {
+    "name": "img-5721",
+    "w": 1780,
+    "h": 1784,
+    "widths": [
+      640,
+      1200,
+      1780
+    ]
+  },
+  "from-gesture-to-object/IMG_5724.JPG": {
+    "name": "img-5724",
+    "w": 1590,
+    "h": 1750,
+    "widths": [
+      640,
+      1200,
+      1590
+    ]
+  },
+  "from-gesture-to-object/IMG_3800.MOV": {
+    "name": "img-3800",
+    "w": 720,
+    "h": 1280,
+    "video": true
   }
 }
