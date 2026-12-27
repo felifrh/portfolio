@@ -322,11 +322,12 @@ def project_page(project, previous, following):
     for number, section in enumerate(project["sections"], start=1):
         text = "\n".join(f"          <p>{rich(p)}</p>" for p in section["text"])
         media, wide = media_rows(slug, section["media"]) if section.get("media") else ("", False)
+        kind = " layer--wide" if wide else ""
         extra = ""
         if "shirts" in section:                            # nur Active Wear: zuerst die Übersicht, darunter Text und Zeichnung zum Aufbau
             media = f'<div class="anatomy">{(ROOT / "content/shirt-structure.html").read_text(encoding="utf-8")}</div>'
             extra = shirts(slug, section["shirts"]) + "\n"
-        kind = " layer--wide" if wide else ""
+            kind = " layer--shirts"
         layers.append(f"""    <section class="layer{kind}" aria-labelledby="s{number}">
       <h2 class="layer__label" id="s{number}">{number:02d} / {e(section["label"])}</h2>
 {extra}      <div class="layer__grid">
