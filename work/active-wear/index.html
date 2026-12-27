@@ -22,15 +22,16 @@
   <link rel="icon" href="../../favicon-32.png?v=9a13d6f9" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=9a13d6f9">
   <link rel="preload" href="../../assets/fonts/InstrumentSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=473b608a">
-  <link rel="stylesheet" href="../../assets/css/covers.css?v=473b608a">
+  <link rel="stylesheet" href="../../assets/css/site.css?v=d4806b67">
+  <link rel="stylesheet" href="../../assets/css/covers.css?v=d4806b67">
   <link rel="preload" as="image" imagesrcset="../../assets/media/active-wear/screen-video-activewear-640.webp 640w, ../../assets/media/active-wear/screen-video-activewear-1200.webp 1200w, ../../assets/media/active-wear/screen-video-activewear-2000.webp 2000w" imagesizes="150vw" fetchpriority="high">
-  <script src="../../assets/js/enter.js?v=473b608a"></script>
-  <script type="module" src="../../assets/js/nav.js?v=473b608a"></script>
-  <script type="module" src="../../assets/js/cursor.js?v=473b608a"></script>
-  <script type="module" src="../../assets/js/layers.js?v=473b608a"></script>
-  <script type="module" src="../../assets/js/video.js?v=473b608a"></script>
-  <script type="module" src="../../assets/js/vimeo.js?v=473b608a"></script>
+  <script src="../../assets/js/enter.js?v=d4806b67"></script>
+  <script type="module" src="../../assets/js/nav.js?v=d4806b67"></script>
+  <script type="module" src="../../assets/js/cursor.js?v=d4806b67"></script>
+  <script type="module" src="../../assets/js/layers.js?v=d4806b67"></script>
+  <script type="module" src="../../assets/js/video.js?v=d4806b67"></script>
+  <script type="module" src="../../assets/js/vimeo.js?v=d4806b67"></script>
+  <script type="module" src="../../assets/js/shirts.js?v=d4806b67"></script>
 </head>
 <body class="page-project">
   <a class="skip" href="#main">Skip to content</a>
@@ -94,8 +95,70 @@
         </div>
       </div>
     </section>
-    <section class="layer layer--wide" aria-labelledby="s4">
-      <h2 class="layer__label" id="s4">04 / Space</h2>
+    <section class="layer" aria-labelledby="s4">
+      <h2 class="layer__label" id="s4">04 / All shirts</h2>
+      <div class="layer__grid">
+        <div class="layer__text">
+          <p>All shirts share the same structure: a woven label in the neck, one print on the front, one on the back and a short text on the inside. The title runs across both sides, so the front often shows only half of it.</p>
+        </div>
+        <div class="layer__media">
+          <div class="anatomy"><!-- Aufbau eines Shirts (Active Wear, Abschnitt All shirts). build.py setzt die Zeichnung ein, die Farben stehen in site.css unter .anatomy. -->
+        <figure>
+          <svg viewBox="0 0 320 276" role="img" aria-label="Front of a shirt with the woven label in the neck and print 1 at the bottom left">
+            <path class="cloth" d="M122 20 L74 38 Q60 43 51 56 L10 114 L52 148 L82 122 L82 262 L238 262 L238 122 L268 148 L310 114 L269 56 Q260 43 246 38 L198 20 Q160 66 122 20Z"/>
+            <path class="inside" d="M126 20 Q160 34 194 20 Q160 62 126 20Z"/>
+            <rect class="black" x="153" y="27" width="13" height="13"/>
+            <rect class="lilac" x="86" y="140" width="86" height="118"/>
+            <text x="129" y="196">Print 1</text><text x="129" y="212">A3</text>
+            <path class="lead" d="M166 33 H236 V14"/><text class="start" x="222" y="9">Woven label</text>
+          </svg>
+          <figcaption>Front</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 320 276" role="img" aria-label="Back of a shirt with print 2 at the bottom right and the text on the inside at the bottom left">
+            <path class="cloth" d="M122 20 L74 38 Q60 43 51 56 L10 114 L52 148 L82 122 L82 262 L238 262 L238 122 L268 148 L310 114 L269 56 Q260 43 246 38 L198 20 Q160 34 122 20Z"/>
+            <rect class="yellow" x="86" y="200" width="54" height="58"/>
+            <text x="113" y="226">Inside</text><text x="113" y="240">text</text>
+            <rect class="lilac" x="148" y="140" width="86" height="118"/>
+            <text x="191" y="196">Print 2</text><text x="191" y="212">A3</text>
+          </svg>
+          <figcaption>Back</figcaption>
+        </figure>
+</div>
+        </div>
+      </div>
+      <div class="shirts" hidden>
+        <div class="shirts__kinds" role="group" aria-label="Kind of shirt"><button type="button" data-kind="analogue">Analogue</button><button type="button" data-kind="digital">Digital</button></div>
+        <button type="button" class="shirts__frame" aria-label="Next shirt"><img class="shirts__back" alt="" width="1200" height="1190" hidden><img class="shirts__front" src="../../assets/media/active-wear/shirts/cause-sense-640.webp" alt="" width="1200" height="1190" loading="lazy" decoding="async"></button>
+        <div class="shirts__count"><button type="button" data-step="-1">Previous</button><p></p><button type="button" data-step="1">Next</button></div>
+        <div class="shirts__about"><h3></h3><p class="shirts__topic"></p><p class="shirts__work"></p></div>
+        <button type="button" class="shirts__stop">Pause</button>
+      </div>
+      <ol class="shirts-list">
+          <li data-src="../../assets/media/active-wear/shirts/cause-sense" data-kind="analogue"><b>Cause Sense</b> <span>Necessity of activism</span></li>
+          <li data-src="../../assets/media/active-wear/shirts/speech-change" data-kind="analogue"><b>Speech Change</b> <span>Changes in communication</span></li>
+          <li data-src="../../assets/media/active-wear/shirts/future-activism" data-kind="analogue"><b>Future Activism</b> <span>Future of activism</span></li>
+          <li data-src="../../assets/media/active-wear/shirts/social-media" data-kind="analogue"><b>(Social) Media</b> <span>Political influencers</span></li>
+          <li data-src="../../assets/media/active-wear/shirts/active-emotions" data-kind="analogue"><b>Active Emotions</b> <span>Emotions in activism</span></li>
+          <li data-src="../../assets/media/active-wear/shirts/civil-courage" data-kind="analogue"><b>Civil Courage</b> <span>Civil courage</span></li>
+          <li data-src="../../assets/media/active-wear/shirts/personal-freedom" data-kind="analogue"><b>Personal Freedom</b> <span>Basic democratic values</span></li>
+          <li data-src="../../assets/media/active-wear/shirts/moving-social" data-kind="digital"><b>Moving Social</b> <span>Social movements</span> <i>AR infographic: the most popular parties on the internet in Germany, 2023</i></li>
+          <li data-src="../../assets/media/active-wear/shirts/social-moving" data-kind="digital"><b>Social Moving</b> <span>Social movements</span> <i>AR infographic: the main topics of activist movements worldwide</i></li>
+          <li data-src="../../assets/media/active-wear/shirts/being-close" data-kind="digital"><b>Being Close</b> <span>Solidarity</span> <i>A choice between two statements</i></li>
+          <li data-src="../../assets/media/active-wear/shirts/open-being" data-kind="digital"><b>Open Being</b> <span>Basic democratic values</span> <i>The importance of participation</i></li>
+          <li data-src="../../assets/media/active-wear/shirts/sounds-like" data-kind="digital"><b>Sounds Like</b> <span>Activist practices</span> <i>Sound visualization of a demonstration</i></li>
+          <li data-src="../../assets/media/active-wear/shirts/feels-like" data-kind="digital"><b>Feels Like</b> <span>Activist practices</span> <i>Sound visualization of a demonstration</i></li>
+          <li data-src="../../assets/media/active-wear/shirts/signs" data-kind="digital"><b>Signs</b> <span>Use of platforms</span> <i>Two sides, like a sign: the ambivalence of activism</i></li>
+          <li data-src="../../assets/media/active-wear/shirts/shields" data-kind="digital"><b>Shields</b> <span>Changes in communication</span> <i>Two sides, like a sign: the ambivalence of activism</i></li>
+          <li data-src="../../assets/media/active-wear/shirts/democratic" data-kind="digital"><b>Democratic</b> <span>Ability to decide</span> <i>A vote on “The state must take action!” The context appears only afterwards</i></li>
+          <li data-src="../../assets/media/active-wear/shirts/decisions" data-kind="digital"><b>Decisions</b> <span>Ability to decide</span> <i>A vote on “The state must take action!” The context appears only afterwards</i></li>
+          <li data-src="../../assets/media/active-wear/shirts/safety-matters" data-kind="digital"><b>Safety Matters</b> <span>Hacktivism</span> <i>The phone vibrates and seems to be hacked</i></li>
+          <li data-src="../../assets/media/active-wear/shirts/changeable" data-kind="digital"><b>(Un)changeable</b> <span>Democratic structures</span> <i>Your own message is changed after you publish it</i></li>
+          <li data-src="../../assets/media/active-wear/shirts/reaction" data-kind="digital"><b>Reaction</b> <span>Click activism</span> <i>Every tap counts an e-mail to politicians</i></li>
+      </ol>
+    </section>
+    <section class="layer layer--wide" aria-labelledby="s5">
+      <h2 class="layer__label" id="s5">05 / Space</h2>
       <div class="layer__grid">
         <div class="layer__text">
           <p>The shirts hang from the ceiling at eye level, arranged in a spiral. The most accessible topics are on the outside, the more intense ones further in, and <strong>Personal Freedom</strong> is at the center. Everyone finds their own way through.</p>
@@ -106,8 +169,8 @@
         </div>
       </div>
     </section>
-    <section class="layer" aria-labelledby="s5">
-      <h2 class="layer__label" id="s5">05 / Making</h2>
+    <section class="layer" aria-labelledby="s6">
+      <h2 class="layer__label" id="s6">06 / Making</h2>
       <div class="layer__grid">
         <div class="layer__text">
           <p>Screen printing without a darkroom was a challenge, and so was keeping the digital layer stable while the shirts moved. What I enjoyed most was bringing analogue and digital elements together.</p>
@@ -118,8 +181,8 @@
         </div>
       </div>
     </section>
-    <section class="layer layer--end" aria-labelledby="s6">
-      <h2 class="layer__label" id="s6">06 / Exhibitions &amp; links</h2>
+    <section class="layer layer--end" aria-labelledby="s7">
+      <h2 class="layer__label" id="s7">07 / Exhibitions &amp; links</h2>
       <div class="end">
         <div><h3>Exhibitions &amp; presentations</h3><ul><li>Bergwerk exhibition, Würzburg, July 2023</li></ul></div>
         <div><h3>Links</h3><ul><li><a href="https://vimeo.com/940988151" rel="noopener">Video on Vimeo</a></li></ul></div>

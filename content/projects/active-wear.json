@@ -82,6 +82,127 @@
       ]
     },
     {
+      "label": "All shirts",
+      "text": [
+        "All shirts share the same structure: a woven label in the neck, one print on the front, one on the back and a short text on the inside. The title runs across both sides, so the front often shows only half of it."
+      ],
+      "shirts": [
+        {
+          "file": "cause-sense",
+          "title": "Cause Sense",
+          "topic": "Necessity of activism"
+        },
+        {
+          "file": "speech-change",
+          "title": "Speech Change",
+          "topic": "Changes in communication"
+        },
+        {
+          "file": "future-activism",
+          "title": "Future Activism",
+          "topic": "Future of activism"
+        },
+        {
+          "file": "social-media",
+          "title": "(Social) Media",
+          "topic": "Political influencers"
+        },
+        {
+          "file": "active-emotions",
+          "title": "Active Emotions",
+          "topic": "Emotions in activism"
+        },
+        {
+          "file": "civil-courage",
+          "title": "Civil Courage",
+          "topic": "Civil courage"
+        },
+        {
+          "file": "personal-freedom",
+          "title": "Personal Freedom",
+          "topic": "Basic democratic values"
+        },
+        {
+          "file": "moving-social",
+          "title": "Moving Social",
+          "topic": "Social movements",
+          "work": "AR infographic: the most popular parties on the internet in Germany, 2023"
+        },
+        {
+          "file": "social-moving",
+          "title": "Social Moving",
+          "topic": "Social movements",
+          "work": "AR infographic: the main topics of activist movements worldwide"
+        },
+        {
+          "file": "being-close",
+          "title": "Being Close",
+          "topic": "Solidarity",
+          "work": "A choice between two statements"
+        },
+        {
+          "file": "open-being",
+          "title": "Open Being",
+          "topic": "Basic democratic values",
+          "work": "The importance of participation"
+        },
+        {
+          "file": "sounds-like",
+          "title": "Sounds Like",
+          "topic": "Activist practices",
+          "work": "Sound visualization of a demonstration"
+        },
+        {
+          "file": "feels-like",
+          "title": "Feels Like",
+          "topic": "Activist practices",
+          "work": "Sound visualization of a demonstration"
+        },
+        {
+          "file": "signs",
+          "title": "Signs",
+          "topic": "Use of platforms",
+          "work": "Two sides, like a sign: the ambivalence of activism"
+        },
+        {
+          "file": "shields",
+          "title": "Shields",
+          "topic": "Changes in communication",
+          "work": "Two sides, like a sign: the ambivalence of activism"
+        },
+        {
+          "file": "democratic",
+          "title": "Democratic",
+          "topic": "Ability to decide",
+          "work": "A vote on “The state must take action!” The context appears only afterwards"
+        },
+        {
+          "file": "decisions",
+          "title": "Decisions",
+          "topic": "Ability to decide",
+          "work": "A vote on “The state must take action!” The context appears only afterwards"
+        },
+        {
+          "file": "safety-matters",
+          "title": "Safety Matters",
+          "topic": "Hacktivism",
+          "work": "The phone vibrates and seems to be hacked"
+        },
+        {
+          "file": "changeable",
+          "title": "(Un)changeable",
+          "topic": "Democratic structures",
+          "work": "Your own message is changed after you publish it"
+        },
+        {
+          "file": "reaction",
+          "title": "Reaction",
+          "topic": "Click activism",
+          "work": "Every tap counts an e-mail to politicians"
+        }
+      ]
+    },
+    {
       "label": "Space",
       "text": [
         "The shirts hang from the ceiling at eye level, arranged in a spiral. The most accessible topics are on the outside, the more intense ones further in, and **Personal Freedom** is at the center. Everyone finds their own way through.",

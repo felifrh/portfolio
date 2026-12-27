@@ -201,6 +201,26 @@ def try_it(slug, number, item):
     </section>"""
 
 
+def shirts(slug, items):
+    """Übersicht der Shirts bei Active Wear ("shirts" in einem Abschnitt): ein Shirt nach dem anderen, gesteuert von
+    shirts.js. Ohne "work" gilt ein Shirt als analog; die analogen stehen zuerst. Ohne JavaScript steht die Liste da."""
+    base = f"{{root}}assets/media/{slug}/shirts/"
+    rows = "\n".join(
+        f'          <li data-src="{base}{s["file"]}" data-kind="{"digital" if s.get("work") else "analogue"}"><b>{e(s["title"])}</b> '
+        f'<span>{e(s["topic"])}</span>{f" <i>{e(s['work'])}</i>" if s.get("work") else ""}</li>' for s in items)
+    first = items[0]
+    return f"""      <div class="shirts" hidden>
+        <div class="shirts__kinds" role="group" aria-label="Kind of shirt"><button type="button" data-kind="analogue">Analogue</button><button type="button" data-kind="digital">Digital</button></div>
+        <button type="button" class="shirts__frame" aria-label="Next shirt"><img class="shirts__back" alt="" width="1200" height="1190" hidden><img class="shirts__front" src="{base}{first["file"]}-640.webp" alt="" width="1200" height="1190" loading="lazy" decoding="async"></button>
+        <div class="shirts__count"><button type="button" data-step="-1">Previous</button><p></p><button type="button" data-step="1">Next</button></div>
+        <div class="shirts__about"><h3></h3><p class="shirts__topic"></p><p class="shirts__work"></p></div>
+        <button type="button" class="shirts__stop">Pause</button>
+      </div>
+      <ol class="shirts-list">
+{rows}
+      </ol>"""
+
+
 def turn(previous, following):
     """Das Seitenende: die Nachbarprojekte, gekippt wie auf Home. Das Bild ist hier nur Schmuck, der Titel steht darunter."""
     def card(project, label, side):
@@ -302,6 +322,10 @@ def project_page(project, previous, following):
     for number, section in enumerate(project["sections"], start=1):
         text = "\n".join(f"          <p>{rich(p)}</p>" for p in section["text"])
         media, wide = media_rows(slug, section["media"]) if section.get("media") else ("", False)
+        extra = ""
+        if "shirts" in section:                            # nur Active Wear: Zeichnung neben dem Text, darunter die Übersicht
+            media = f'<div class="anatomy">{(ROOT / "content/shirt-structure.html").read_text(encoding="utf-8")}</div>'
+            extra = "\n" + shirts(slug, section["shirts"])
         kind = " layer--wide" if wide else ""
         layers.append(f"""    <section class="layer{kind}" aria-labelledby="s{number}">
       <h2 class="layer__label" id="s{number}">{number:02d} / {e(section["label"])}</h2>
@@ -312,7 +336,7 @@ def project_page(project, previous, following):
         <div class="layer__media">
           {media}
         </div>
-      </div>
+      </div>{extra}
     </section>""")
 
     if "tryIt" in project:
@@ -346,7 +370,7 @@ def project_page(project, previous, following):
     </section>
   </main>"""
     title = f'{project["title"]} – {SITE["name"]}'
-    return page("../../", title, project["oneLiner"], body, "page-project", scripts=["layers.js", "video.js", *(["clay.js"] if "tryIt" in project else []), *(["vimeo.js"] if film else [])],
+    return page("../../", title, project["oneLiner"], body, "page-project", scripts=["layers.js", "video.js", *(["clay.js"] if "tryIt" in project else []), *(["vimeo.js"] if film else []), *(["shirts.js"] if any("shirts" in s for s in project["sections"]) else [])],
                 path=f"/work/{slug}/", og_image=f"assets/og/{slug}.jpg", head_extra=preload_cover(project), frames="https://player.vimeo.com" if film else "'none'",
                 early_script="enter.js", home_href=f"?at={slug}")
 

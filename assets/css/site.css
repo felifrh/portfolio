@@ -225,6 +225,35 @@ ul, ol { list-style: none; }
   .layer--wide .layer__text { position: static; max-width: 46em; }
 }
 
+/* Active Wear, Abschnitt All shirts: Zeichnung zum Aufbau (content/shirt-structure.html) und Übersicht (shirts.js) */
+.anatomy { grid-column: 1 / -1; display: grid; gap: 2rem var(--pad); }
+.anatomy figure { grid-column: auto; }
+.anatomy svg { display: block; width: 100%; overflow: visible; }
+.anatomy .cloth { fill: var(--warm-grey); } .anatomy .inside { fill: #d9d5ce; } .anatomy .black { fill: var(--black); }
+.anatomy .lilac { fill: var(--lilac); } .anatomy .yellow { fill: #edff4f; }   /* Gelb der App */
+.anatomy text { font: 12px var(--font-mono); text-anchor: middle; fill: var(--black); } .anatomy .start { text-anchor: start; }
+.anatomy .lead { fill: none; stroke: var(--black); }
+.anatomy figcaption { text-align: center; font-family: var(--font-mono); font-size: var(--mono); }
+.shirts { display: grid; justify-items: center; margin-top: 5rem; }
+.shirts[hidden], .shirts [hidden], .shirts-list[hidden] { display: none; }
+.shirts button { font: inherit; color: inherit; background: none; border: 0; padding: 0; min-height: 2.75rem; cursor: pointer; }
+.shirts__kinds { display: flex; gap: 1.25em; margin-bottom: 1rem; font-size: clamp(1.5rem, 2.4vw, 2.25rem); letter-spacing: -0.02em; }
+.shirts__kinds button { opacity: 0.6; }
+.shirts__kinds button[aria-pressed="true"] { opacity: 1; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
+.shirts .shirts__frame { position: relative; display: block; width: min(100%, calc(62svh * 1200 / 1190)); aspect-ratio: 1200 / 1190; overflow: hidden; background: var(--blue-grey); transition: background-color 0.5s; touch-action: pan-y; }
+.shirts.is-digital .shirts__frame { background: var(--lilac); }
+.shirts__frame img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 12.6%; user-select: none; -webkit-user-drag: none; }   /* Drehpunkt: zwischen den Klammern */
+.shirts__count { display: flex; align-items: center; gap: 1.5rem; margin-top: 0.25rem; }
+.shirts__count, .shirts__stop { font-family: var(--font-mono) !important; font-size: var(--mono) !important; }
+.shirts__count p { min-width: 7ch; text-align: center; }
+.shirts__count button, .shirts__stop { text-decoration: underline; text-underline-offset: 0.3em; }
+.shirts__about { min-height: 8.5rem; max-width: 46rem; padding-top: 0.5rem; text-align: center; font-size: 1.125rem; line-height: 1.4; }
+.shirts__about h3 { margin-bottom: 0.5rem; font-weight: 400; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; letter-spacing: -0.03em; }
+.shirts__work { opacity: 0.7; }
+.shirts-list { margin: 4rem 0 0; padding: 0; list-style: none; display: grid; gap: 1rem; } .shirts-list > li > * { display: block; font-style: normal; } .shirts-list b { font-weight: 600; }
+@media (min-width: 600px) { .anatomy { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 599px) { .shirts__about { min-height: 10rem; } }
+
 /* Übereinanderschieben. Nur wenn layers.js läuft: Ohne JavaScript bleibt es eine normale Seite,
    weil eine Ebene, die höher ist als das Fenster, sonst abgeschnitten würde. */
 .js-layers .layer { position: sticky; top: var(--stick, 0px); }
