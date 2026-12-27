@@ -48,8 +48,10 @@
       ],
       "media": [
         {
-          "file": "SymbioticMachine-Infos.png",
-          "alt": "Flyer in dark green: the title Symbiotic Machine in bright green, once upright and once upside down, around a glossy green logo in front of plants."
+          "type": "video",
+          "file": "IMG_7836.mov",
+          "mode": "auto",
+          "alt": "A visitor, seen from behind, stands at the table with the greenhouses and uses the touch display; warm light runs through the plants."
         }
       ]
     },
@@ -60,10 +62,8 @@
       ],
       "media": [
         {
-          "type": "video",
-          "file": "IMG_7836.mov",
-          "mode": "controls",
-          "alt": "A visitor, seen from behind, stands at the table with the greenhouses and uses the touch display; warm light runs through the plants."
+          "file": "SymbioticMachine-Infos.png",
+          "alt": "Flyer in dark green: the title Symbiotic Machine in bright green, once upright and once upside down, around a glossy green logo in front of plants."
         },
         {
           "file": "DSC_4916.jpg",

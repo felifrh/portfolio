@@ -30,12 +30,16 @@
     {
       "label": "Between",
       "text": [
-        "Inter stands for \"between two or more\": for equality, unconditional togetherness and the basic pillar of resilience that these values form. Why should the shells we wear divide and categorize us? We want to break with clichés and roles. Men can wear skirts, too. Clothing is clothing, and we humans are the core."
+        "Inter stands for \"between two or more\": for equality, unconditional togetherness and the basic pillar of resilience that these values form. Why should the shells we wear divide and categorize us? We want to break with clichés and roles. Men can wear skirts, too. Clothing is clothing, and we humans are the core.",
+        "We also made a film, shot on VHS. I edited it."
       ],
       "media": [
         {
-          "file": "Bildschirmfoto 2024-04-04 um 00.41.28.png",
-          "alt": "Catalogue spread: on the left the names Rebecca Burkhardt and Felicitas Ferch and the project text, on the right two people in white blouses and lilac knitwear holding each other, with the hand-drawn title inter."
+          "file": "inter-film.png",
+          "vimeo": "576202722",
+          "title": "inter, film",
+          "alt": "Still from the VHS film: a grey suit jacket in front of a field; two half-transparent faces and thistles overlap above it.",
+          "length": "3:05"
         }
       ]
     },
@@ -64,20 +68,10 @@
         {
           "file": "IMG_2520_2.jpg",
           "alt": "Both lean far back in a field and look up into a grey sky."
-        }
-      ]
-    },
-    {
-      "label": "Film",
-      "text": [
-        "We also made a film, shot on VHS. I edited it."
-      ],
-      "media": [
+        },
         {
-          "file": "inter-film.png",
-          "vimeo": "576202722",
-          "title": "inter, film",
-          "alt": "Still from the VHS film: a grey suit jacket in front of a field; two half-transparent faces and thistles overlap above it."
+          "file": "Bildschirmfoto 2024-04-04 um 00.41.28.png",
+          "alt": "Catalogue spread: on the left the names Rebecca Burkhardt and Felicitas Ferch and the project text, on the right two people in white blouses and lilac knitwear holding each other, with the hand-drawn title inter."
         }
       ]
     }

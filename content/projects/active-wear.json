@@ -35,8 +35,11 @@
       ],
       "media": [
         {
-          "file": "IMG_7182.jpg",
-          "alt": "White shirts with black screen prints hang from the ceiling on thin cords during Bergwerk in Würzburg, 2023; words such as SOCIAL and COURAGE are printed on them."
+          "file": "active-wear-film.png",
+          "vimeo": "940988151",
+          "title": "Active Wear, film",
+          "alt": "Still from the film: a person scans a white shirt with a phone; the enlarged screen shows a dark green, shimmering shape floating in front of it.",
+          "length": "2:30"
         }
       ]
     },
@@ -73,12 +76,6 @@
       ],
       "media": [
         {
-          "file": "active-wear-film.png",
-          "vimeo": "940988151",
-          "title": "Active Wear, film",
-          "alt": "Still from the film: a person scans a white shirt with a phone; the enlarged screen shows a dark green, shimmering shape floating in front of it."
-        },
-        {
           "file": "Pasted image 20261031193510.png",
           "alt": "Four phone screens of the AR layer: a golden sphere on a shirt, a yellow panel with a date and place of a protest, large yellow lettering and a counter above a glowing button, showing a few interaction possibilities."
         }
@@ -98,6 +95,10 @@
         {
           "file": "IMG_3074 2.jpg",
           "alt": "Seen from behind, a person in white stands in front of the group of white shirts hanging in a wide, dark room."
+        },
+        {
+          "file": "IMG_7182.jpg",
+          "alt": "White shirts with black screen prints hang from the ceiling on thin cords during Bergwerk in Würzburg, 2023; words such as SOCIAL and COURAGE are printed on them."
         }
       ]
     },

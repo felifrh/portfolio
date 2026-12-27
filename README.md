@@ -53,10 +53,10 @@ Texte ändern: nur Schritt 3 bis 5.
 - `cover.hero` (nur wenn nötig): eigener Ausschnitt für das große Bild oben auf der Projektseite. `point` ist der wichtige Punkt im Bild, `at` seine Höhe im Rahmen (0 oben, 1 unten), `zoom` die Vergrößerung am Handy, `wide` die am Desktop, `tall` ein anderer Punkt für das Handy. `cover.og`: eigener Ausschnitt für das Vorschaubild beim Teilen.
 - `exhibitions`: Text, oder `text` (verlinkt), `url` und `more` (Text dahinter).
 - In Texten wird `**so**` geschriebenes fett, `[Text](Adresse)` ein Link. `../../?show=gestured-matter#progress-title` öffnet auf Home die Blase mit diesem Titel.
-- Film bei Vimeo: Standbild als `file`, dazu `vimeo` (Nummer) und `title`. Der Player lädt erst nach dem Klick (`vimeo.js`).
+- Film bei Vimeo: Standbild als `file`, dazu `vimeo` (Nummer), `title` und `length` (Dauer). Der Film steht immer an erster Stelle der ersten Section. Der Player lädt erst nach dem Klick (`vimeo.js`).
 - `sections`: 2 bis 5 Abschnitte, je `label`, `text` (Liste von Absätzen) und `media` (Bilder mit `alt`). Die Anordnung ergibt sich von selbst aus Anzahl und Format (`media_rows` in `build.py`): In einer Reihe sind alle Bilder gleich hoch und schließen rechts bündig ab.
   Ein Video ist ein Medium mit `"type": "video"` und `"mode"`: `"loop"` (stumme Schleife, Ton wird entfernt)
-  oder `"controls"` (mit Ton und Bedienelementen, startet nie von selbst).
+  oder `"controls"` (mit Ton und Bedienelementen, startet nie von selbst) oder `"auto"` (startet stumm von selbst, Bedienelemente für den Ton bleiben).
   `"clip": [Start, Dauer]` nimmt nur einen Ausschnitt in Sekunden. `"small": true` stellt zwei Bilder am Handy nebeneinander.
 - `links`: Liste aus `label` und `url`. Hier stehen auch die Vimeo-Links, solange ein Video nicht als Datei vorliegt.
 - `consent`: Hinweis zum Einverständnis gezeigter Personen. Erscheint nicht auf der Seite.

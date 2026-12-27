@@ -192,11 +192,17 @@ ul, ol { list-style: none; }
   .layer__media .solo :is(img, video) { max-height: none; width: 100%; }
 }
 /* Film bei Vimeo (vimeo.js): Standbild, nach dem Klick der Player in gleicher Größe */
-.vimeo { display: block; color: inherit; text-decoration: none; }
-.vimeo__play {
-  display: inline-block; padding: 0.75rem 0; min-height: 2.75rem;
-  font-family: var(--font-mono); font-size: var(--mono); text-decoration: underline; text-underline-offset: 0.3em;
+.vimeo { display: grid; justify-items: center; color: inherit; text-decoration: none; }
+.vimeo img, .vimeo__play { grid-area: 1 / 1; }
+.vimeo__play {                              /* große Schaltfläche mitten im Bild; beim Darüberfahren schwarz, damit der Mauszeiger sichtbar bleibt */
+  align-self: center; display: flex; align-items: center; gap: 0.6em; padding: 0.7em 1.1em; white-space: nowrap;
+  font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.2; letter-spacing: -0.01em;
+  background: var(--lilac); color: var(--black); transition: background-color 0.2s, color 0.2s;
 }
+.vimeo__play svg { width: 0.72em; height: 0.84em; fill: currentColor; }
+.vimeo__play small { font-family: var(--font-mono); font-size: var(--mono); letter-spacing: 0; }
+.vimeo:hover .vimeo__play, .vimeo:focus-visible .vimeo__play { background: var(--black); color: var(--white); }
+.vimeo__note { justify-self: start; padding-top: 0.5rem; font-family: var(--font-mono); font-size: var(--mono); }
 .vimeo-player { display: block; width: 100%; height: auto; border: 0; background: var(--black); }
 /* Schaltfläche von video.js: stumme Schleifen lassen sich anhalten */
 .video-toggle {

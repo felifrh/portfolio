@@ -34,8 +34,10 @@
       ],
       "media": [
         {
-          "file": "2024-06-27 FDZ Deutsche Museum_7798 Kopie.jpg",
-          "alt": "A visitor stands among stones hanging from the ceiling and holds one of them in both hands; on the floor in front, a round projection shows the digital stone."
+          "type": "video",
+          "file": "HumanAI-at-IC-Video.mov",
+          "mode": "auto",
+          "alt": "The installation at Innovative Citizen in Dortmund: stones hang above a round floor projection in which a digital stone slowly changes."
         }
       ]
     },
@@ -50,10 +52,8 @@
           "alt": "A stone hangs on a wire with a carabiner; behind it, out of focus, the overview of digital stones is visible in violet tones."
         },
         {
-          "type": "video",
-          "file": "HumanAI-at-IC-Video.mov",
-          "mode": "controls",
-          "alt": "The installation at Innovative Citizen in Dortmund: stones hang above a round floor projection in which a digital stone slowly changes."
+          "file": "2024-06-27 FDZ Deutsche Museum_7798 Kopie.jpg",
+          "alt": "A visitor stands among stones hanging from the ceiling and holds one of them in both hands; on the floor in front, a round projection shows the digital stone."
         }
       ]
     },

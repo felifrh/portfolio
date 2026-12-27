@@ -62,7 +62,8 @@ def vimeo(slug, item):
     """Film, der bei Vimeo liegt: zuerst nur ein eigenes Standbild mit Link. Erst beim Klick lädt vimeo.js den
     Player, vorher geht nichts an Vimeo. Ohne JavaScript öffnet der Link den Film auf vimeo.com."""
     return (f'<a class="vimeo" href="https://vimeo.com/{item["vimeo"]}" rel="noopener" data-vimeo="{item["vimeo"]}" data-title="{e(item["title"])}">'
-            f'{picture(slug, item, "(min-width: 900px) 55vw, 100vw")}<span class="vimeo__play">Play film (loads from Vimeo)</span></a>')
+            f'{picture(slug, item, "(min-width: 900px) 55vw, 100vw")}<span class="vimeo__play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg>Play film'
+            f'{f" <small>{e(item["length"])}</small>" if "length" in item else ""}</span><span class="vimeo__note">Loads from Vimeo</span></a>')
 
 def picture(slug, item, sizes, lazy=True):
     """<img> mit mehreren Breiten. Breite und Höhe stehen dabei, damit beim Laden nichts springt."""
@@ -76,10 +77,10 @@ def picture(slug, item, sizes, lazy=True):
 
 def video(slug, item):
     """<video>, das direkt auf der Seite läuft. Im HTML stehen immer die Bedienelemente des Browsers,
-    damit es auch ohne JavaScript bedienbar ist. video.js macht aus "loop" eine stumme Schleife."""
+    damit es auch ohne JavaScript bedienbar ist. video.js macht aus "loop" eine stumme Schleife, "auto" startet stumm von selbst und behält die Bedienelemente (für den Ton)."""
     info = MEDIA[f"{slug}/{item['file']}"]
     base = f"{{root}}assets/media/{slug}/{info['name']}"
-    loop = " muted loop" if item["mode"] == "loop" else ""
+    loop = " muted loop" if item["mode"] in ("loop", "auto") else ""
     return (f'<video data-mode="{item["mode"]}" controls playsinline preload="none"{loop} '
             f'poster="{base}-poster.webp" width="{info["w"]}" height="{info["h"]}" style="--ratio:{info["w"] / info["h"]:.4f}" '
             f'aria-label="{e(item["alt"])}"><source src="{base}.mp4" type="video/mp4"></video>')

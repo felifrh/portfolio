@@ -42,8 +42,11 @@
       ],
       "media": [
         {
-          "file": "auraticdigitalism-ganz.jpg",
-          "alt": "Four black steles in a white room carry the exhibits: a glowing yellow sphere, a phone, a monitor with a black box, and a VR headset."
+          "file": "auratic-digitalism-film.png",
+          "vimeo": "941021172",
+          "title": "Auratic Digitalism, film",
+          "alt": "Still from the film: the four exhibits on black plinths in front of a grey wall, above them the title Auratic Digitalism.",
+          "length": "2:17"
         }
       ]
     },
@@ -78,10 +81,8 @@
       ],
       "media": [
         {
-          "file": "auratic-digitalism-film.png",
-          "vimeo": "941021172",
-          "title": "Auratic Digitalism, film",
-          "alt": "Still from the film: the four exhibits on black plinths in front of a grey wall, above them the title Auratic Digitalism."
+          "file": "auraticdigitalism-ganz.jpg",
+          "alt": "Four black steles in a white room carry the exhibits: a glowing yellow sphere, a phone, a monitor with a black box, and a VR headset."
         },
         {
           "file": "auraticdigitalism-plakat 1.jpg",
