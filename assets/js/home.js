@@ -23,9 +23,10 @@ const stage = document.querySelector(".home__stage");
 // Die Rechnung ist dieselbe wie in covers.css: erst der Ausschnitt im Rahmen (ew × eh), dann der auf der Projektseite (fw × fh).
 function heroTransform(big, fw, fh, ew, eh) {
   if (!big.dataset.hero) return "none";
-  const [shape, zoom, x, y, at] = big.dataset.hero.split(" ").map(Number);
+  const [shape, zoom, wideX, wideY, at, wide, tallX, tallY] = big.dataset.hero.split(" ").map(Number);
+  const tall = fw <= fh, x = tall ? tallX : wideX, y = tall ? tallY : wideY;
   const clamp = (low, value, high) => Math.max(low, Math.min(high, value));
-  const w = Math.max(fw, fh * shape * zoom), h = w / shape;
+  const w = Math.max(fw * wide, fh * shape * zoom), h = w / shape;
   const left = clamp(fw - w, fw / 2 - x * w, 0), top = clamp(fh - h, at * fh - y * h, 0);
   const image = big.querySelector("img"), w0 = image.offsetWidth, h0 = image.offsetHeight;
   const left0 = (fw - ew) / 2 + image.offsetLeft, top0 = (fh - eh) / 2 + image.offsetTop;

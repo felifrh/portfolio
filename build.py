@@ -147,13 +147,16 @@ def hero_crop(project):
     """Eigener Ausschnitt für das große Bild oben auf der Projektseite ("cover.hero"), sonst None.
     point: Punkt im Bild (Pixel), at: Höhe im Rahmen, auf der er liegt (0 oben, 1 unten),
     zoom: Vergrößerung in hohen Rahmen (Handy), damit dort Spielraum zum Verschieben bleibt.
+    wide: dasselbe für breite Rahmen (Desktop), 1 heißt volle Bildbreite. tall: anderer Punkt für hohe Rahmen.
     Je kleiner 'at', desto länger bleibt das Motiv beim Scrollen sichtbar, bevor die nächste Ebene es verdeckt."""
     spec = project["cover"].get("hero")
     if not spec:
         return None
     info = MEDIA[f"{project['slug']}/{project['cover']['file']}"]
     x, y = spec["point"]
-    return info["w"] / info["h"], spec["zoom"], x / info["w"], y / info["h"], spec["at"]
+    tall_x, tall_y = spec.get("tall", spec["point"])
+    return (info["w"] / info["h"], spec["zoom"], x / info["w"], y / info["h"], spec["at"],
+            spec.get("wide", 1), tall_x / info["w"], tall_y / info["h"])
 
 
 def cover(project, sizes, lazy=True, extra=""):
@@ -597,11 +600,18 @@ def covers_css(projects):
   top: clamp(100cqh - var(--h), 50cqh - {cy:.4f} * var(--h), 0px);
 }}""")
         if hero_crop(p):
-            shape, zoom, x, y, at = hero_crop(p)
+            shape, zoom, x, y, at, wide, tall_x, tall_y = hero_crop(p)
             rules.append(f""".cover--{p['slug']}.hero img {{   /* cover.hero: das Motiv liegt höher */
-  --w: max(100cqw, 100cqh * {shape * zoom:.4f});
+  --w: max({wide * 100:.1f}cqw, 100cqh * {shape * zoom:.4f});
   left: clamp(100cqw - var(--w), 50cqw - {x:.4f} * var(--w), 0px);
   top: clamp(100cqh - var(--h), {at * 100:.1f}cqh - {y:.4f} * var(--h), 0px);
+}}""")
+            if (tall_x, tall_y) != (x, y):
+                rules.append(f"""@container (max-aspect-ratio: 1/1) {{
+  .cover--{p['slug']}.hero img {{
+    left: clamp(100cqw - var(--w), 50cqw - {tall_x:.4f} * var(--w), 0px);
+    top: clamp(100cqh - var(--h), {at * 100:.1f}cqh - {tall_y:.4f} * var(--h), 0px);
+  }}
 }}""")
     return "\n".join(rules) + "\n"
 

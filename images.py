@@ -31,7 +31,7 @@ def clean_name(filename):
 def apply_edit(image, change):
     """Zuschnitt und Tonwerte aus content/image-edits.json. Die Originale im Vault bleiben unverändert.
     crop: [x0, y0, x1, y1] · gain: Faktor für Rot, Grün, Blau · black, white: Tonwertgrenzen (0 bis 255)
-    gamma: über 1 hellt die Mitten auf · sat: Farbsättigung"""
+    gamma: über 1 hellt die Mitten auf · sat: Farbsättigung · widths: zusätzliche Breiten, wenn das Bild vergrößert gezeigt wird"""
     if "crop" in change:
         image = image.crop(change["crop"])
     if {"gain", "black", "white", "gamma", "sat"} & change.keys():
@@ -77,7 +77,7 @@ def main(source_dir):
             # deshalb zählt bei ihm nur die Breite, auch im Hochformat.
             is_cover = filename == project["cover"]["file"]
             limit = w if is_cover else min(w, int(MAX_EDGE * min(1, w / h)))
-            widths = sorted({min(x, limit) for x in WIDTHS})
+            widths = sorted({min(x, limit) for x in WIDTHS + change.get("widths", [])})
             # "version" hängt am Dateinamen, damit Browser nach einer Änderung nicht das alte Bild zeigen
             name = clean_name(filename) + (f"-{change['version']}" if "version" in change else "")
             for width in widths:

@@ -259,13 +259,14 @@
     ]
   },
   "from-gesture-to-object/Ferch_Felicitas_IMAGE.jpg": {
-    "name": "ferch-felicitas-image",
+    "name": "ferch-felicitas-image-b",
     "w": 4000,
-    "h": 3000,
+    "h": 2940,
     "widths": [
       640,
       1200,
-      2000
+      2000,
+      2800
     ]
   },
   "from-gesture-to-object/DSCF1823.jpg": {

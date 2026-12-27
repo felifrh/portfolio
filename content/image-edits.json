@@ -50,5 +50,17 @@
     "black": 6,
     "white": 172,
     "gamma": 1.65
+  },
+  "from-gesture-to-object/Ferch_Felicitas_IMAGE.jpg": {
+    "version": "b",
+    "crop": [
+      0,
+      0,
+      4000,
+      2940
+    ],
+    "widths": [
+      2800
+    ]
   }
 }

@@ -50,7 +50,7 @@ Texte ändern: nur Schritt 3 bis 5.
 - `sortKey` (jüngstes Jahr) und `order` bestimmen die Reihenfolge im Index, `homeOrder` die auf Home.
 - `tags`: höchstens zwei, mit den `id`s aus `content/site.json`.
 - `cover.focus`: Bildausschnitt als `[x0, y0, x1, y1]` in Pixeln des Bildes (nach einem Zuschnitt aus `image-edits.json`).
-- `cover.hero` (nur wenn nötig): eigener Ausschnitt für das große Bild oben auf der Projektseite. `point` ist der wichtige Punkt im Bild, `at` seine Höhe im Rahmen (0 oben, 1 unten), `zoom` die Vergrößerung am Handy. `cover.og`: eigener Ausschnitt für das Vorschaubild beim Teilen.
+- `cover.hero` (nur wenn nötig): eigener Ausschnitt für das große Bild oben auf der Projektseite. `point` ist der wichtige Punkt im Bild, `at` seine Höhe im Rahmen (0 oben, 1 unten), `zoom` die Vergrößerung am Handy, `wide` die am Desktop, `tall` ein anderer Punkt für das Handy. `cover.og`: eigener Ausschnitt für das Vorschaubild beim Teilen.
 - `exhibitions`: Text, oder `text` (verlinkt), `url` und `more` (Text dahinter).
 - In Texten wird `**so**` geschriebenes fett.
 - Film bei Vimeo: Standbild als `file`, dazu `vimeo` (Nummer) und `title`. Der Player lädt erst nach dem Klick (`vimeo.js`).
