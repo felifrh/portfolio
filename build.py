@@ -207,13 +207,13 @@ def shirts(slug, items):
     base = f"{{root}}assets/media/{slug}/shirts/"
     rows = "\n".join(
         f'          <li data-src="{base}{s["file"]}" data-kind="{"digital" if s.get("work") else "analogue"}"><b>{e(s["title"])}</b> '
-        f'<span>{e(s["topic"])}</span>{f" <i>{e(s['work'])}</i>" if s.get("work") else ""}</li>' for s in items)
+        f'<span>{e(s["topic"])}</span>{f" <i>{e(s['work'])}</i>" if s.get("work") else ""}{f" <small>{e(s['image'])}</small>" if s.get("image") else ""}</li>' for s in items)
     first = items[0]
     return f"""      <div class="shirts" hidden>
         <div class="shirts__kinds" role="group" aria-label="Kind of shirt"><button type="button" data-kind="analogue">Analogue</button><button type="button" data-kind="digital">Digital</button></div>
         <button type="button" class="shirts__frame" aria-label="Next shirt"><img class="shirts__back" alt="" width="1200" height="1190" hidden><img class="shirts__front" src="{base}{first["file"]}-640.webp" alt="" width="1200" height="1190" loading="lazy" decoding="async"></button>
         <div class="shirts__count"><button type="button" data-step="-1">Previous</button><p></p><button type="button" data-step="1">Next</button></div>
-        <div class="shirts__about"><h3></h3><p class="shirts__topic"></p><p class="shirts__work"></p></div>
+        <div class="shirts__about"><h3></h3><p class="shirts__topic"></p><p class="shirts__work"></p><p class="shirts__image"></p></div>
         <button type="button" class="shirts__stop">Pause</button>
       </div>
       <ol class="shirts-list">

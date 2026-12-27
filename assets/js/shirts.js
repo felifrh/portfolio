@@ -3,15 +3,15 @@
 // Ein Shirt nach dem anderen, von selbst und endlos: erst die analogen, dann die digitalen, nach dem letzten wieder
 // das erste. Analogue und Digital springen zum ersten Shirt der jeweiligen Art. Die Shirts sind so ausgerichtet, dass
 // die Klammern immer an derselben Stelle sitzen; beim Wechsel schwingt das neue kurz nach.
-// Titel, Thema und Funktion stehen im HTML als Liste (aus content/projects/active-wear.json). Ohne JavaScript bleibt
+// Titel, Thema, Funktion und Bildmotiv stehen im HTML als Liste (aus content/projects/active-wear.json). Ohne JavaScript bleibt
 // diese Liste stehen. Bei reduzierter Bewegung läuft nichts von selbst.
 
-const PAUSE = 4000;                                        // so lange bleibt ein Shirt stehen
+const PAUSE = 6000;                                        // so lange bleibt ein Shirt stehen
 const box = document.querySelector(".shirts"), list = document.querySelector(".shirts-list");
 const $ = (selector) => box.querySelector(selector);
 const text = (item, selector) => item.querySelector(selector)?.textContent ?? "";
 const shirts = [...list.children].map((item) => ({
-  src: item.dataset.src, kind: item.dataset.kind, title: text(item, "b"), topic: text(item, "span"), work: text(item, "i"),
+  src: item.dataset.src, kind: item.dataset.kind, title: text(item, "b"), topic: text(item, "span"), work: text(item, "i"), image: text(item, "small"),
 }));
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const frame = $(".shirts__frame"), front = $(".shirts__front"), back = $(".shirts__back");
@@ -51,6 +51,7 @@ async function show(step = 0) {
   $("h3").textContent = shirt.title;
   $(".shirts__topic").textContent = shirt.topic;
   $(".shirts__work").textContent = shirt.work;
+  $(".shirts__image").textContent = shirt.image && `Print: ${shirt.image}`;
   if (visible) load(shirts[(at + 1) % shirts.length]);     // das nächste schon holen
   wait();
 }
