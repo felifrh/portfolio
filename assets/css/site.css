@@ -417,7 +417,7 @@ ul, ol { list-style: none; }
 
 /* Handy: Titel des vorderen Bildes unten links, auf weißem Grund, damit er lesbar bleibt */
 .js-home .home__label {
-  display: block; position: absolute; z-index: 2000; left: var(--pad); bottom: calc(var(--pad) + 3.5rem);
+  display: block; position: absolute; z-index: 2000; left: var(--pad); bottom: calc(var(--pad) + 2.25rem);
   background: var(--white); padding: 0.4rem 0.6rem; pointer-events: none;
   font-size: 1.25rem; letter-spacing: -0.01em; line-height: 1.2; max-width: 80vw;
 }
@@ -429,6 +429,10 @@ ul, ol { list-style: none; }
 .js-home .home .footer {
   position: absolute; z-index: 2000; left: 0; right: 0; bottom: 0; padding: 0.25rem var(--pad) 1rem;
   background: var(--white);
+}
+@media (max-width: 899px) {   /* Handy: schmale Leiste; die Klickfläche von Legal ragt nach oben darüber hinaus */
+  .js-home .home .footer { padding-block: 0; height: 2.25rem; }
+  .js-home .home .footer a { align-self: flex-end; align-items: flex-end; height: 2.75rem; padding-bottom: 0.5625rem; }
 }
 
 /* ---------- Übergang von Home zur Projektseite ---------- */
