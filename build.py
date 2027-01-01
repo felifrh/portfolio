@@ -596,7 +596,6 @@ LEGAL_TEXT = """
 def legal_page():
     body = f"""  <main id="main" class="legal-doc">
     <h1>Legal</h1>
-    <p class="legal-doc__toc"><a href="#imprint">Imprint</a> · <a href="#privacy">Privacy</a></p>
 {LEGAL_TEXT.replace("{mail}", mail_entities())}
     {FOOTER}
   </main>"""

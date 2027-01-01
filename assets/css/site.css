@@ -55,9 +55,9 @@ ul, ol { list-style: none; }
 .skip {
   position: fixed; top: 0.5rem; left: 0.5rem; z-index: 30;
   padding: 0.5rem 0.75rem; background: var(--black); color: var(--white);
-  transform: translateY(-200%);
+  opacity: 0; pointer-events: none;   /* unsichtbar statt nach oben geschoben: sonst blitzt er auf, wenn man über den Seitenanfang hinaus scrollt */
 }
-.skip:focus { transform: none; }
+.skip:focus { opacity: 1; pointer-events: auto; }
 
 /* ---------- Navigation ---------- */
 /* Liegt fest über allem. 'difference' hält sie auf Weiß, Grau, Schwarz und Bildern lesbar. */
@@ -325,8 +325,9 @@ ul, ol { list-style: none; }
 .try__set button[aria-pressed="true"] { text-decoration-thickness: 2px; }
 
 /* ---------- Fußzeile ---------- */
-.footer { display: flex; gap: 1.5rem; padding: 3rem 0 1.5rem; }
+.footer { display: flex; align-items: center; gap: 1.5rem; padding: 2.5rem 0 1.5rem; }
 .footer span { margin-right: auto; }
+.footer a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; margin-right: -1rem; }   /* große Klickfläche (44 px), der Text bleibt am Rand */
 .index .footer, .stub .footer { padding-inline: 0; }
 
 /* ---------- Cover als Ausschnitt ---------- */
@@ -416,7 +417,7 @@ ul, ol { list-style: none; }
 
 /* Handy: Titel des vorderen Bildes unten links, auf weißem Grund, damit er lesbar bleibt */
 .js-home .home__label {
-  display: block; position: absolute; z-index: 2000; left: var(--pad); bottom: calc(var(--pad) + 2.5rem);
+  display: block; position: absolute; z-index: 2000; left: var(--pad); bottom: calc(var(--pad) + 3.5rem);
   background: var(--white); padding: 0.4rem 0.6rem; pointer-events: none;
   font-size: 1.25rem; letter-spacing: -0.01em; line-height: 1.2; max-width: 80vw;
 }
@@ -426,7 +427,7 @@ ul, ol { list-style: none; }
 }
 /* Fußzeile liegt unten in der Bühne, weil die Seite nicht scrollt */
 .js-home .home .footer {
-  position: absolute; z-index: 2000; left: 0; right: 0; bottom: 0; padding: 0.6rem var(--pad);
+  position: absolute; z-index: 2000; left: 0; right: 0; bottom: 0; padding: 0.25rem var(--pad) 1rem;
   background: var(--white);
 }
 
@@ -675,15 +676,22 @@ ul, ol { list-style: none; }
 .legal a { text-decoration: underline; text-underline-offset: 0.2em; }
 .legal .mono { font-family: var(--font-mono, "DM Mono", monospace); font-size: 0.85rem; }
 
-/* ---------- Legal (Imprint und Privacy auf einer Seite): alles klein, in Mono ---------- */
-.legal-doc { max-width: 44rem; margin-inline: 0; padding: calc(var(--nav-height) + 3rem) var(--pad) 0; }
-.legal-doc, .legal-doc h1, .legal-doc h2, .legal-doc h3, .legal-doc p {
-  font-family: var(--font-mono, "DM Mono", monospace); font-size: 0.8125rem; font-weight: 400; line-height: 1.65; letter-spacing: 0; }
-.legal-doc h1 { margin: 0 0 0.5rem; }
-.legal-doc h2 { margin: 3rem 0 0; padding-top: 1rem; border-top: 1px solid currentColor; scroll-margin-top: calc(var(--nav-height) + 1rem); }
-.legal-doc h3 { margin: 1.5rem 0 0.25rem; opacity: 0.6; }
-.legal-doc p { margin: 0; max-width: 40rem; }
-.legal-doc a { text-decoration: underline; text-underline-offset: 0.2em; }
-.legal-doc p.legal-doc__toc { margin-bottom: 0; }
-.legal-doc p.legal-doc__date { margin-top: 2rem; opacity: 0.6; }
-.legal-doc .footer { padding-inline: 0; }
+/* ---------- Legal (Imprint und Privacy auf einer Seite) ---------- */
+/* Gegliedert wird nur mit Größe und Abstand, ohne Linien. Am Desktop: Label links, Text rechts. */
+.legal-doc { padding: calc(var(--nav-height) + 3rem) var(--pad) 0; display: grid; }
+.legal-doc h1 { font-family: var(--font-mono); font-size: var(--mono); font-weight: 400; line-height: 1.5; letter-spacing: 0.01em; opacity: 0.6; }
+.legal-doc h2 { font-size: clamp(2.25rem, 5vw, 4rem); font-weight: 400; line-height: 1; letter-spacing: -0.03em; margin: 1rem 0 0.5rem; scroll-margin-top: calc(var(--nav-height) + 1rem); }
+.legal-doc p + h2 { margin-top: 6rem; }
+.legal-doc h3 { font-family: var(--font-mono); font-size: var(--mono); font-weight: 400; line-height: 1.5; letter-spacing: 0.01em; margin: 1.75rem 0 0.35rem; }
+.legal-doc p { font-size: 1.0625rem; line-height: 1.5; max-width: 38em; }
+.legal-doc a { text-decoration: none; }
+.legal-doc a:hover, .legal-doc a:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
+.legal-doc p.legal-doc__date { font-family: var(--font-mono); font-size: var(--mono); margin-top: 2.5rem; }
+.legal-doc .footer { margin-top: 3rem; }
+@media (min-width: 900px) {
+  .legal-doc { grid-template-columns: 1fr 2fr; column-gap: 2rem; }
+  .legal-doc h1, .legal-doc h2, .legal-doc .footer { grid-column: 1 / -1; }
+  .legal-doc h3 { margin: 2rem 0 0; padding-top: 0.25em; }
+  .legal-doc h3 + p { margin-top: 2rem; }
+  .legal-doc p { grid-column: 2; }
+}
